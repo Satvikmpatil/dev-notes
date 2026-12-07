@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOP Complete Notes - Java & Python</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #e4e4e7;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1.main-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #f97316, #22c55e, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .lang-tags {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .lang-tag {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .java-tag {
+            background: rgba(249, 115, 22, 0.2);
+            color: #f97316;
+            border: 1px solid rgba(249, 115, 22, 0.5);
+        }
+
+        .python-tag {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.5);
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 25px 35px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .toc h2 {
+            color: #22c55e;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .toc ul {
+            list-style: none;
+            columns: 2;
+            gap: 20px;
+        }
+
+        .toc li {
+            padding: 6px 0;
+        }
+
+        .toc a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toc a:hover {
+            color: #22c55e;
+            padding-left: 5px;
+        }
+
+        .toc a::before {
+            content: '▸';
+            color: #f97316;
+        }
+
+        /* Sections */
+        .section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #f97316, #22c55e, #3b82f6);
+        }
+
+        .section-number {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 3rem;
+            font-weight: 700;
+            color: rgba(34, 197, 94, 0.15);
+        }
+
+        .section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section h2 .emoji {
+            font-size: 1.4rem;
+        }
+
+        .section h3 {
+            color: #22c55e;
+            font-size: 1.15rem;
+            margin: 25px 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section p {
+            color: #94a3b8;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.3), rgba(249, 115, 22, 0.2));
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #22c55e;
+            font-weight: 500;
+        }
+
+        /* Code Blocks */
+        .code-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .code-block {
+            font-family: 'Fira Code', monospace;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .code-block.java {
+            border-top: 3px solid #f97316;
+        }
+
+        .code-block.python {
+            border-top: 3px solid #3b82f6;
+        }
+
+        .code-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            padding: 3px 10px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .code-label.java {
+            background: rgba(249, 115, 22, 0.2);
+            color: #f97316;
+        }
+
+        .code-label.python {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+
+        .code-block .keyword { color: #ff79c6; }
+        .code-block .class-name { color: #8be9fd; }
+        .code-block .string { color: #f1fa8c; }
+        .code-block .comment { color: #6272a4; }
+        .code-block .function { color: #50fa7b; }
+        .code-block .number { color: #bd93f9; }
+
+        /* Single code block for full width */
+        .code-block.full {
+            margin: 15px 0;
+        }
+
+        /* Diagrams */
+        .diagram {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+            overflow-x: auto;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin: 15px 0;
+            border-left: 4px solid;
+        }
+
+        .info-box.green {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: #22c55e;
+        }
+
+        .info-box.orange {
+            background: rgba(249, 115, 22, 0.1);
+            border-color: #f97316;
+        }
+
+        .info-box.blue {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: #3b82f6;
+        }
+
+        .info-box.purple {
+            background: rgba(168, 85, 247, 0.1);
+            border-color: #a855f7;
+        }
+
+        .info-box.pink {
+            background: rgba(236, 72, 153, 0.1);
+            border-color: #ec4899;
+        }
+
+        .info-box.yellow {
+            background: rgba(234, 179, 8, 0.1);
+            border-color: #eab308;
+        }
+
+        .info-box.red {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .data-table th {
+            background: linear-gradient(135deg, #22c55e, #3b82f6);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+        }
+
+        .data-table tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Comparison Boxes */
+        .comparison-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .compare-item {
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .compare-item h4 {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        .compare-item p {
+            font-size: 0.9rem;
+            margin: 5px 0;
+        }
+
+        /* Pillars */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .pillar {
+            padding: 20px 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .pillar h4 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .pillar p {
+            font-size: 0.8rem;
+            margin: 0;
+        }
+
+        /* Tip Box */
+        .tip-box {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 12px;
+            padding: 18px;
+            margin: 15px 0;
+        }
+
+        .tip-box strong {
+            color: #22c55e;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 12px;
+            padding: 18px;
+            margin: 15px 0;
+        }
+
+        .warning-box strong {
+            color: #ef4444;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-box, .code-container, .pillars {
+                grid-template-columns: 1fr;
+            }
+            .toc ul {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-title">Object-Oriented Programming</h1>
+        <p class="subtitle">Complete OOP Guide with Java & Python Examples</p>
+
+        <div class="lang-tags">
+            <span class="lang-tag java-tag">☕ Java</span>
+            <span class="lang-tag python-tag">🐍 Python</span>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h2>📋 Table of Contents</h2>
+            <ul>
+                <li><a href="#intro">What is OOP?</a></li>
+                <li><a href="#pillars">4 Pillars of OOP</a></li>
+                <li><a href="#class-object">Class & Object</a></li>
+                <li><a href="#encapsulation">Encapsulation</a></li>
+                <li><a href="#abstraction">Abstraction</a></li>
+                <li><a href="#inheritance">Inheritance</a></li>
+                <li><a href="#inheritance-types">Types of Inheritance</a></li>
+                <li><a href="#polymorphism">Polymorphism</a></li>
+                <li><a href="#overloading">Method Overloading</a></li>
+                <li><a href="#overriding">Method Overriding</a></li>
+                <li><a href="#constructor">Constructors</a></li>
+                <li><a href="#destructor">Destructors</a></li>
+                <li><a href="#access">Access Modifiers</a></li>
+                <li><a href="#static">Static Keyword</a></li>
+                <li><a href="#abstract-class">Abstract Class</a></li>
+                <li><a href="#interface">Interface</a></li>
+                <li><a href="#this-super">this & super Keywords</a></li>
+                <li><a href="#composition">Composition vs Inheritance</a></li>
+            </ul>
+        </div>
+
+        <!-- Section 1: Introduction -->
+        <div class="section" id="intro">
+            <div class="section-number">1</div>
+            <h2><span class="emoji">🎯</span> What is OOP?</h2>
+
+            <div class="info-box green">
+                <strong>Object-Oriented Programming (OOP):</strong> A programming paradigm that organizes software design around <strong>objects</strong> rather than functions and logic. Objects contain data (attributes) and code (methods) that operate on that data.
+            </div>
+
+            <div class="diagram">
+                <svg width="500" height="200" viewBox="0 0 500 200">
+                    <!-- Procedural -->
+                    <g transform="translate(30, 30)">
+                        <rect x="0" y="0" width="180" height="140" rx="10" fill="rgba(239, 68, 68, 0.1)" stroke="#ef4444" stroke-width="2"/>
+                        <text x="90" y="25" text-anchor="middle" fill="#ef4444" font-weight="bold" font-size="12">Procedural</text>
+
+                        <rect x="20" y="40" width="140" height="20" rx="3" fill="rgba(239, 68, 68, 0.3)"/>
+                        <text x="90" y="54" text-anchor="middle" fill="#ef4444" font-size="9">function1()</text>
+
+                        <rect x="20" y="65" width="140" height="20" rx="3" fill="rgba(239, 68, 68, 0.3)"/>
+                        <text x="90" y="79" text-anchor="middle" fill="#ef4444" font-size="9">function2()</text>
+
+                        <rect x="20" y="90" width="140" height="20" rx="3" fill="rgba(239, 68, 68, 0.3)"/>
+                        <text x="90" y="104" text-anchor="middle" fill="#ef4444" font-size="9">function3()</text>
+
+                        <text x="90" y="130" text-anchor="middle" fill="#94a3b8" font-size="9">Functions + Data (separate)</text>
+                    </g>
+
+                    <!-- OOP -->
+                    <g transform="translate(280, 30)">
+                        <rect x="0" y="0" width="180" height="140" rx="10" fill="rgba(34, 197, 94, 0.1)" stroke="#22c55e" stroke-width="2"/>
+                        <text x="90" y="25" text-anchor="middle" fill="#22c55e" font-weight="bold" font-size="12">Object-Oriented</text>
+
+                        <!-- Object 1 -->
+                        <rect x="15" y="40" width="70" height="80" rx="8" fill="rgba(59, 130, 246, 0.2)" stroke="#3b82f6"/>
+                        <text x="50" y="58" text-anchor="middle" fill="#3b82f6" font-size="9" font-weight="bold">Object</text>
+                        <line x1="20" y1="65" x2="80" y2="65" stroke="#3b82f6" stroke-width="0.5"/>
+                        <text x="50" y="80" text-anchor="middle" fill="#94a3b8" font-size="7">data</text>
+                        <text x="50" y="95" text-anchor="middle" fill="#94a3b8" font-size="7">methods()</text>
+
+                        <!-- Object 2 -->
+                        <rect x="95" y="40" width="70" height="80" rx="8" fill="rgba(249, 115, 22, 0.2)" stroke="#f97316"/>
+                        <text x="130" y="58" text-anchor="middle" fill="#f97316" font-size="9" font-weight="bold">Object</text>
+                        <line x1="100" y1="65" x2="160" y2="65" stroke="#f97316" stroke-width="0.5"/>
+                        <text x="130" y="80" text-anchor="middle" fill="#94a3b8" font-size="7">data</text>
+                        <text x="130" y="95" text-anchor="middle" fill="#94a3b8" font-size="7">methods()</text>
+
+                        <text x="90" y="135" text-anchor="middle" fill="#94a3b8" font-size="9">Data + Methods (together)</text>
+                    </g>
+
+                    <!-- Arrow -->
+                    <line x1="220" y1="100" x2="270" y2="100" stroke="#22c55e" stroke-width="2"/>
+                    <polygon points="270,95 280,100 270,105" fill="#22c55e"/>
+                </svg>
+            </div>
+
+            <h3>Why OOP?</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Benefit</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Modularity</span></td>
+                    <td>Code organized into self-contained objects</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Reusability</span></td>
+                    <td>Classes can be reused across projects</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Maintainability</span></td>
+                    <td>Easier to modify and debug</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Security</span></td>
+                    <td>Data hiding through encapsulation</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Scalability</span></td>
+                    <td>Easier to extend and scale applications</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 2: 4 Pillars -->
+        <div class="section" id="pillars">
+            <div class="section-number">2</div>
+            <h2><span class="emoji">🏛️</span> 4 Pillars of OOP</h2>
+
+            <div class="diagram">
+                <svg width="550" height="180" viewBox="0 0 550 180">
+                    <!-- Foundation -->
+                    <rect x="30" y="140" width="490" height="30" rx="5" fill="rgba(100, 100, 100, 0.3)" stroke="#94a3b8"/>
+                    <text x="275" y="160" text-anchor="middle" fill="#94a3b8" font-weight="bold" font-size="12">OBJECT-ORIENTED PROGRAMMING</text>
+
+                    <!-- Pillar 1: Encapsulation -->
+                    <rect x="45" y="30" width="100" height="105" rx="8" fill="rgba(34, 197, 94, 0.2)" stroke="#22c55e" stroke-width="2"/>
+                    <text x="95" y="55" text-anchor="middle" fill="#22c55e" font-weight="bold" font-size="11">Encapsulation</text>
+                    <text x="95" y="75" text-anchor="middle" fill="#94a3b8" font-size="9">Data Hiding</text>
+                    <text x="95" y="90" text-anchor="middle" fill="#94a3b8" font-size="9">Bundling</text>
+                    <text x="95" y="105" text-anchor="middle" fill="#94a3b8" font-size="9">Protection</text>
+                    <text x="95" y="125" text-anchor="middle" fill="#22c55e" font-size="20">🔒</text>
+
+                    <!-- Pillar 2: Abstraction -->
+                    <rect x="160" y="30" width="100" height="105" rx="8" fill="rgba(59, 130, 246, 0.2)" stroke="#3b82f6" stroke-width="2"/>
+                    <text x="210" y="55" text-anchor="middle" fill="#3b82f6" font-weight="bold" font-size="11">Abstraction</text>
+                    <text x="210" y="75" text-anchor="middle" fill="#94a3b8" font-size="9">Hide Complexity</text>
+                    <text x="210" y="90" text-anchor="middle" fill="#94a3b8" font-size="9">Show Essential</text>
+                    <text x="210" y="105" text-anchor="middle" fill="#94a3b8" font-size="9">Interface</text>
+                    <text x="210" y="125" text-anchor="middle" fill="#3b82f6" font-size="20">🎭</text>
+
+                    <!-- Pillar 3: Inheritance -->
+                    <rect x="275" y="30" width="100" height="105" rx="8" fill="rgba(249, 115, 22, 0.2)" stroke="#f97316" stroke-width="2"/>
+                    <text x="325" y="55" text-anchor="middle" fill="#f97316" font-weight="bold" font-size="11">Inheritance</text>
+                    <text x="325" y="75" text-anchor="middle" fill="#94a3b8" font-size="9">Code Reuse</text>
+                    <text x="325" y="90" text-anchor="middle" fill="#94a3b8" font-size="9">Parent-Child</text>
+                    <text x="325" y="105" text-anchor="middle" fill="#94a3b8" font-size="9">Hierarchy</text>
+                    <text x="325" y="125" text-anchor="middle" fill="#f97316" font-size="20">👨‍👦</text>
+
+                    <!-- Pillar 4: Polymorphism -->
+                    <rect x="390" y="30" width="100" height="105" rx="8" fill="rgba(168, 85, 247, 0.2)" stroke="#a855f7" stroke-width="2"/>
+                    <text x="440" y="55" text-anchor="middle" fill="#a855f7" font-weight="bold" font-size="11">Polymorphism</text>
+                    <text x="440" y="75" text-anchor="middle" fill="#94a3b8" font-size="9">Many Forms</text>
+                    <text x="440" y="90" text-anchor="middle" fill="#94a3b8" font-size="9">Overloading</text>
+                    <text x="440" y="105" text-anchor="middle" fill="#94a3b8" font-size="9">Overriding</text>
+                    <text x="440" y="125" text-anchor="middle" fill="#a855f7" font-size="20">🔀</text>
+                </svg>
+            </div>
+
+            <table class="data-table">
+                <tr>
+                    <th>Pillar</th>
+                    <th>Definition</th>
+                    <th>Key Concept</th>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Encapsulation</span></td>
+                    <td>Bundling data and methods, restricting direct access</td>
+                    <td>private + getters/setters</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Abstraction</span></td>
+                    <td>Hiding complexity, showing only essential features</td>
+                    <td>Abstract class, Interface</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Inheritance</span></td>
+                    <td>Child class inherits properties from parent class</td>
+                    <td>extends, super</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Polymorphism</span></td>
+                    <td>Same interface, different implementations</td>
+                    <td>Overloading, Overriding</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 3: Class & Object -->
+        <div class="section" id="class-object">
+            <div class="section-number">3</div>
+            <h2><span class="emoji">📦</span> Class & Object</h2>
+
+            <div class="comparison-box">
+                <div class="compare-item" style="background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.3);">
+                    <h4 style="color: #3b82f6;">Class (Blueprint)</h4>
+                    <p>• Template/blueprint for objects</p>
+                    <p>• Defines attributes & methods</p>
+                    <p>• <strong>Logical</strong> entity</p>
+                    <p>• No memory allocated</p>
+                    <p>• Example: Car blueprint</p>
+                </div>
+                <div class="compare-item" style="background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.3);">
+                    <h4 style="color: #22c55e;">Object (Instance)</h4>
+                    <p>• Instance of a class</p>
+                    <p>• Has actual values</p>
+                    <p>• <strong>Physical</strong> entity</p>
+                    <p>• Memory allocated on creation</p>
+                    <p>• Example: My Honda Civic</p>
+                </div>
+            </div>
+
+            <div class="diagram">
+                <svg width="450" height="150" viewBox="0 0 450 150">
+                    <!-- Class -->
+                    <rect x="30" y="20" width="150" height="110" rx="10" fill="rgba(59, 130, 246, 0.1)" stroke="#3b82f6" stroke-width="2"/>
+                    <text x="105" y="45" text-anchor="middle" fill="#3b82f6" font-weight="bold" font-size="12">Class: Student</text>
+                    <line x1="40" y1="55" x2="170" y2="55" stroke="#3b82f6"/>
+                    <text x="50" y="75" fill="#94a3b8" font-size="10">- name: String</text>
+                    <text x="50" y="92" fill="#94a3b8" font-size="10">- age: int</text>
+                    <text x="50" y="109" fill="#94a3b8" font-size="10">+ study()</text>
+
+                    <!-- Arrow -->
+                    <line x1="190" y1="75" x2="250" y2="45" stroke="#22c55e" stroke-width="2"/>
+                    <line x1="190" y1="75" x2="250" y2="105" stroke="#22c55e" stroke-width="2"/>
+                    <text x="220" y="78" fill="#22c55e" font-size="10">new</text>
+
+                    <!-- Object 1 -->
+                    <rect x="260" y="10" width="140" height="55" rx="8" fill="rgba(34, 197, 94, 0.2)" stroke="#22c55e" stroke-width="2"/>
+                    <text x="330" y="30" text-anchor="middle" fill="#22c55e" font-weight="bold" font-size="10">obj1: Student</text>
+                    <text x="330" y="50" text-anchor="middle" fill="#94a3b8" font-size="9">name="Rahul", age=20</text>
+
+                    <!-- Object 2 -->
+                    <rect x="260" y="75" width="140" height="55" rx="8" fill="rgba(249, 115, 22, 0.2)" stroke="#f97316" stroke-width="2"/>
+                    <text x="330" y="95" text-anchor="middle" fill="#f97316" font-weight="bold" font-size="10">obj2: Student</text>
+                    <text x="330" y="115" text-anchor="middle" fill="#94a3b8" font-size="9">name="Priya", age=21</text>
+                </svg>
+            </div>
+
+            <div class="code-container">
+                <div>
+                    <span class="code-label java">Java</span>
+                    <div class="code-block java">
+<span class="comment">// Class definition</span>
+<span class="keyword">class</span> <span class="class-name">Student</span> {
+    <span class="keyword">private</span> String name;
+    <span class="keyword">private int</span> age;
+
+    <span class="comment">// Constructor</span>
+    <span class="keyword">public</span> <span class="function">Student</span>(String name, <span class="keyword">int</span> age) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.age = age;
+    }
+
+    <span class="keyword">public void</span> <span class="function">study</span>() {
+        System.out.println(name + <span class="string">" is studying"</span>);
+    }
+}
+
+<span class="comment">// Creating objects</span>
+Student s1 = <span class="keyword">new</span> Student(<span class="string">"Rahul"</span>, <span class="number">20</span>);
+Student s2 = <span class="keyword">new</span> Student(<span class="string">"Priya"</span>, <span class="number">21</span>);
+s1.study(); <span class="comment">// Rahul is studying</span></div>
+                </div>
+                <div>
+                    <span class="code-label python">Python</span>
+                    <div class="code-block python">
+<span class="comment"># Class definition</span>
+<span class="keyword">class</span> <span class="class-name">Student</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, name, age):
+        self.name = name  <span class="comment"># Instance variable</span>
+        self.age = age
+
+    <span class="keyword">def</span> <span class="function">study</span>(self):
+        <span class="keyword">print</span>(f<span class="string">"{self.name} is studying"</span>)
+
+
+<span class="comment"># Creating objects</span>
+s1 = Student(<span class="string">"Rahul"</span>, <span class="number">20</span>)
+s2 = Student(<span class="string">"Priya"</span>, <span class="number">21</span>)
+s1.study()  <span class="comment"># Rahul is studying</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Encapsulation -->
+        <div class="section" id="encapsulation">
+            <div class="section-number">4</div>
+            <h2><span class="emoji">🔒</span> Encapsulation</h2>
+
+            <div class="info-box green">
+                <strong>Encapsulation:</strong> Bundling data (attributes) and methods that operate on that data within a single unit (class), and <strong>restricting direct access</strong> to some components. Data is accessed through public getter/setter methods.
+            </div>
+
+            <div class="diagram">
+                <svg width="400" height="180" viewBox="0 0 400 180">
+                    <!-- Capsule/Class -->
+                    <rect x="100" y="20" width="200" height="140" rx="20" fill="rgba(34, 197, 94, 0.1)" stroke="#22c55e" stroke-width="3"/>
+                    <text x="200" y="45" text-anchor="middle" fill="#22c55e" font-weight="bold" font-size="13">Class (Capsule)</text>
+
+                    <!-- Private Data -->
+                    <rect x="130" y="60" width="140" height="40" rx="8" fill="rgba(239, 68, 68, 0.2)" stroke="#ef4444" stroke-width="2"/>
+                    <text x="200" y="85" text-anchor="middle" fill="#ef4444" font-weight="bold" font-size="11">🔐 Private Data</text>
+
+                    <!-- Public Methods -->
+                    <rect x="130" y="110" width="140" height="35" rx="8" fill="rgba(59, 130, 246, 0.2)" stroke="#3b82f6" stroke-width="2"/>
+                    <text x="200" y="132" text-anchor="middle" fill="#3b82f6" font-size="10">Public Methods (get/set)</text>
+
+                    <!-- Outside -->
+                    <rect x="20" y="70" width="60" height="40" rx="5" fill="rgba(249, 115, 22, 0.2)" stroke="#f97316"/>
+                    <text x="50" y="95" text-anchor="middle" fill="#f97316" font-size="9">Outside</text>
+
+                    <!-- Arrow -->
+                    <line x1="85" y1="90" x2="125" y2="127" stroke="#3b82f6" stroke-width="2"/>
+                    <polygon points="125,122 135,127 125,132" fill="#3b82f6"/>
+                    <text x="90" y="115" fill="#3b82f6" font-size="8">via methods</text>
+
+                    <!-- Blocked arrow -->
+                    <line x1="85" y1="85" x2="115" y2="80" stroke="#ef4444" stroke-width="2" stroke-dasharray="4"/>
+                    <text x="90" y="70" fill="#ef4444" font-size="8">❌ blocked</text>
+                </svg>
+            </div>
+
+            <div class="code-container">
+                <div>
+                    <span class="code-label java">Java</span>
+                    <div class="code-block java">
+<span class="keyword">class</span> <span class="class-name">BankAccount</span> {
+    <span class="comment">// Private data - hidden</span>
+    <span class="keyword">private double</span> balance;
+
+    <span class="comment">// Public getter</span>
+    <span class="keyword">public double</span> <span class="function">getBalance</span>() {
+        <span class="keyword">return</span> balance;
+    }
+
+    <span class="comment">// Public setter with validation</span>
+    <span class="keyword">public void</span> <span class="function">deposit</span>(<span class="keyword">double</span> amount) {
+        <span class="keyword">if</span> (amount > <span class="number">0</span>) {
+            balance += amount;
+        }
+    }
+
+    <span class="keyword">public void</span> <span class="function">withdraw</span>(<span class="keyword">double</span> amount) {
+        <span class="keyword">if</span> (amount > <span class="number">0</span> && amount <= balance) {
+            balance -= amount;
+        }
+    }
+}</div>
+                </div>
+                <div>
+                    <span class="code-label python">Python</span>
+                    <div class="code-block python">
+<span class="keyword">class</span> <span class="class-name">BankAccount</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        <span class="comment"># Private data (convention: _)</span>
+        self.__balance = <span class="number">0</span>  <span class="comment"># __ = name mangling</span>
+
+    <span class="comment"># Getter using property</span>
+    @property
+    <span class="keyword">def</span> <span class="function">balance</span>(self):
+        <span class="keyword">return</span> self.__balance
+
+    <span class="comment"># Methods with validation</span>
+    <span class="keyword">def</span> <span class="function">deposit</span>(self, amount):
+        <span class="keyword">if</span> amount > <span class="number">0</span>:
+            self.__balance += amount
+
+    <span class="keyword">def</span> <span class="function">withdraw</span>(self, amount):
+        <span class="keyword">if</span> <span class="number">0</span> < amount <= self.__balance:
+            self.__balance -= amount</div>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>Benefits of Encapsulation:</strong><br>
+                • Data protection - prevents invalid modifications<br>
+                • Flexibility - change internal implementation without affecting users<br>
+                • Control - validate data before accepting<br>
+                • Easier maintenance and debugging
+            </div>
+        </div>
+
+        <!-- Section 5: Abstraction -->
+        <div class="section" id="abstraction">
+            <div class="section-number">5</div>
+            <h2><span class="emoji">🎭</span> Abstraction</h2>
+
+            <div class="info-box blue">
+                <strong>Abstraction:</strong> Hiding complex implementation details and showing only the <strong>essential features</strong>. Users interact with a simple interface without knowing the internal complexity.
+            </div>
+
+            <div class="diagram">
+                <svg width="450" height="150" viewBox="0 0 450 150">
+                    <!-- User -->
+                    <circle cx="60" cy="75" r="30" fill="rgba(249, 115, 22, 0.3)" stroke="#f97316" stroke-width="2"/>
+                    <text x="60" y="70" text-anchor="middle" fill="#f97316" font-size="20">👤</text>
+                    <text x="60" y="90" text-anchor="middle" fill="#f97316" font-size="9">User</text>
+
+                    <!-- Interface -->
+                    <rect x="130" y="40" width="100" height="70" rx="10" fill="rgba(34, 197, 94, 0.2)" stroke="#22c55e" stroke-width="2"/>
+                    <text x="180" y="65" text-anchor="middle" fill="#22c55e" font-weight="bold" font-size="11">Interface</text>
+                    <text x="180" y="85" text-anchor="middle" fill="#94a3b8" font-size="9">start(), stop()</text>
+                    <text x="180" y="100" text-anchor="middle" fill="#94a3b8" font-size="9">accelerate()</text>
+
+                    <!-- Hidden complexity -->
+                    <rect x="270" y="20" width="150" height="110" rx="10" fill="rgba(100, 100, 100, 0.2)" stroke="#6b7280" stroke-width="2" stroke-dasharray="5"/>
+                    <text x="345" y="45" text-anchor="middle" fill="#6b7280" font-weight="bold" font-size="11">Hidden Complexity</text>
+                    <text x="345" y="65" text-anchor="middle" fill="#6b7280" font-size="8">Engine combustion</text>
+                    <text x="345" y="80" text-anchor="middle" fill="#6b7280" font-size="8">Fuel injection</text>
+                    <text x="345" y="95" text-anchor="middle" fill="#6b7280" font-size="8">Gear mechanics</text>
+                    <text x="345" y="110" text-anchor="middle" fill="#6b7280" font-size="8">Electronic systems</text>
+
+                    <!-- Arrows -->
+                    <line x1="95" y1="75" x2="125" y2="75" stroke="#22c55e" stroke-width="2"/>
+                    <polygon points="125,70 135,75 125,80" fill="#22c55e"/>
+
+                    <line x1="235" y1="75" x2="265" y2="75" stroke="#6b7280" stroke-width="2" stroke-dasharray="4"/>
+                    <text x="250" y="90" fill="#ef4444" font-size="10">🔒</text>
+                </svg>
+            </div>
+
+            <h3>Real-World Example: ATM Machine</h3>
+            <div class="info-box purple">
+                <strong>What you see:</strong> Insert card → Enter PIN → Select amount → Get cash<br>
+                <strong>Hidden complexity:</strong> Server communication, encryption, transaction processing, balance verification, cash dispensing mechanism
+            </div>
+        </div>
+
+        <!-- Section 6: Inheritance -->
+        <div class="section" id="inheritance">
+            <div class="section-number">6</div>
+            <h2><span class="emoji">👨‍👦</span> Inheritance</h2>
+
+            <div class="info-box orange">
+                <strong>Inheritance:</strong> A mechanism where a <strong>child class</strong> (subclass) inherits properties and methods from a <strong>parent class</strong> (superclass). It enables code reuse and establishes a natural hierarchy.
+            </div>
+
+            <div class="diagram">
+                <svg width="400" height="200" viewBox="0 0 400 200">
+                    <!-- Parent Class -->
+                    <rect x="130" y="20" width="140" height="70" rx="10" fill="rgba(59, 130, 246, 0.2)" stroke="#3b82f6" stroke-width="2"/>
+                    <text x="200" y="45" text-anchor="middle" fill="#3b82f6" font-weight="bold" font-size="12">Animal (Parent)</text>
+                    <text x="200" y="65" text-anchor="middle" fill="#94a3b8" font-size="10">name, age</text>
+                    <text x="200" y="80" text-anchor="middle" fill="#94a3b8" font-size="10">eat(), sleep()</text>
+
+                    <!-- Inheritance arrow -->
+                    <line x1="200" y1="95" x2="200" y2="115" stroke="#22c55e" stroke-width="2"/>
+                    <polygon points="195,115 200,125 205,115" fill="#22c55e"/>
+                    <text x="230" y="110" fill="#22c55e" font-size="9">extends</text>
+
+                    <!-- Child Class -->
+                    <rect x="130" y="130" width="140" height="60" rx="10" fill="rgba(34, 197, 94, 0.2)" stroke="#22c55e" stroke-width="2"/>
+                    <text x="200" y="155" text-anchor="middle" fill="#22c55e" font-weight="bold" font-size="12">Dog (Child)</text>
+                    <text x="200" y="175" text-anchor="middle" fill="#94a3b8" font-size="10">bark() + inherited</text>
+                </svg>
+            </div>
+
+            <div class="code-container">
+                <div>
+                    <span class="code-label java">Java</span>
+                    <div class="code-block java">
+<span class="comment">// Parent class</span>
+<span class="keyword">class</span> <span class="class-name">Animal</span> {
+    String name;
+
+    <span class="keyword">void</span> <span class="function">eat</span>() {
+        System.out.println(name + <span class="string">" is eating"</span>);
+    }
+}
+
+<span class="comment">// Child class</span>
+<span class="keyword">class</span> <span class="class-name">Dog</span> <span class="keyword">extends</span> Animal {
+    <span class="keyword">void</span> <span class="function">bark</span>() {
+        System.out.println(name + <span class="string">" says Woof!"</span>);
+    }
+}
+
+<span class="comment">// Usage</span>
+Dog dog = <span class="keyword">new</span> Dog();
+dog.name = <span class="string">"Buddy"</span>;
+dog.eat();  <span class="comment">// Inherited</span>
+dog.bark(); <span class="comment">// Own method</span></div>
+                </div>
+                <div>
+                    <span class="code-label python">Python</span>
+                    <div class="code-block python">
+<span class="comment"># Parent class</span>
+<span class="keyword">class</span> <span class="class-name">Animal</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, name):
+        self.name = name
+
+    <span class="keyword">def</span> <span class="function">eat</span>(self):
+        <span class="keyword">print</span>(f<span class="string">"{self.name} is eating"</span>)
+
+<span class="comment"># Child class</span>
+<span class="keyword">class</span> <span class="class-name">Dog</span>(Animal):  <span class="comment"># Inherits Animal</span>
+    <span class="keyword">def</span> <span class="function">bark</span>(self):
+        <span class="keyword">print</span>(f<span class="string">"{self.name} says Woof!"</span>)
+
+<span class="comment"># Usage</span>
+dog = Dog(<span class="string">"Buddy"</span>)
+dog.eat()   <span class="comment"># Inherited</span>
+dog.bark()  <span class="comment"># Own method</span></div>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>IS-A Relationship:</strong> Dog IS-A Animal, Car IS-A Vehicle<br>
+                <strong>Keyword:</strong> <code>extends</code> in Java, parentheses <code>class Child(Parent)</code> in Python
+            </div>
+        </div>
+
+        <!-- Section 7: Types of Inheritance -->
+        <div class="section" id="inheritance-types">
+            <div class="section-number">7</div>
+            <h2><span class="emoji">🌳</span> Types of Inheritance</h2>
+
+            <div class="diagram">
+                <svg width="550" height="280" viewBox="0 0 550 280">
+                    <!-- Single -->
+                    <g transform="translate(20, 20)">
+                        <rect x="20" y="0" width="70" height="35" rx="5" fill="rgba(59, 130, 246, 0.3)" stroke="#3b82f6"/>
+                        <text x="55" y="22" text-anchor="middle" fill="#3b82f6" font-size="10">A</text>
+                        <line x1="55" y1="40" x2="55" y2="55" stroke="#94a3b8" stroke-width="2"/>
+                        <rect x="20" y="60" width="70" height="35" rx="5" fill="rgba(34, 197, 94, 0.3)" stroke="#22c55e"/>
+                        <text x="55" y="82" text-anchor="middle" fill="#22c55e" font-size="10">B</text>
+                        <text x="55" y="115" text-anchor="middle" fill="#94a3b8" font-size="9">Single</text>
+                    </g>
+
+                    <!-- Multilevel -->
+                    <g transform="translate(130, 20)">
+                        <rect x="20" y="0" width="70" height="30" rx="5" fill="rgba(59, 130, 246, 0.3)" stroke="#3b82f6"/>
+                        <text x="55" y="20" text-anchor="middle" fill="#3b82f6" font-size="10">A</text>
+                        <line x1="55" y1="35" x2="55" y2="45" stroke="#94a3b8" stroke-width="2"/>
+                        <rect x="20" y="50" width="70" height="30" rx="5" fill="rgba(249, 115, 22, 0.3)" stroke="#f97316"/>
+                        <text x="55" y="70" text-anchor="middle" fill="#f97316" font-size="10">B</text>
+                        <line x1="55" y1="85" x2="55" y2="95" stroke="#94a3b8" stroke-width="2"/>
+                        <rect x="20" y="100" width="70" height="30" rx="5" fill="rgba(34, 197, 94, 0.3)" stroke="#22c55e"/>
+                        <text x="55" y="120" text-anchor="middle" fill="#22c55e" font-size="10">C</text>
+                        <text x="55" y="150" text-anchor="middle" fill="#94a3b8" font-size="9">Multilevel</text>
+                    </g>
+
+                    <!-- Hierarchical -->
+                    <g transform="translate(240, 20)">
+                        <rect x="30" y="0" width="70" height="35" rx="5" fill="rgba(59, 130, 246, 0.3)" stroke="#3b82f6"/>
+                        <text x="65" y="22" text-anchor="middle" fill="#3b82f6" font-size="10">A</text>
+                        <line x1="50" y1="40" x2="30" y2="60" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="80" y1="40" x2="100" y2="60" stroke="#94a3b8" stroke-width="2"/>
+                        <rect x="0" y="65" width="60" height="35" rx="5" fill="rgba(34, 197, 94, 0.3)" stroke="#22c55e"/>
+                        <text x="30" y="87" text-anchor="middle" fill="#22c55e" font-size="10">B</text>
+                        <rect x="70" y="65" width="60" height="35" rx="5" fill="rgba(249, 115, 22, 0.3)" stroke="#f97316"/>
+                        <text x="100" y="87" text-anchor="middle" fill="#f97316" font-size="10">C</text>
+                        <text x="65" y="120" text-anchor="middle" fill="#94a3b8" font-size="9">Hierarchical</text>
+                    </g>
+
+                    <!-- Multiple -->
+                    <g transform="translate(380, 20)">
+                        <rect x="0" y="0" width="60" height="35" rx="5" fill="rgba(59, 130, 246, 0.3)" stroke="#3b82f6"/>
+                        <text x="30" y="22" text-anchor="middle" fill="#3b82f6" font-size="10">A</text>
+                        <rect x="70" y="0" width="60" height="35" rx="5" fill="rgba(249, 115, 22, 0.3)" stroke="#f97316"/>
+                        <text x="100" y="22" text-anchor="middle" fill="#f97316" font-size="10">B</text>
+                        <line x1="30" y1="40" x2="65" y2="60" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="100" y1="40" x2="65" y2="60" stroke="#94a3b8" stroke-width="2"/>
+                        <rect x="30" y="65" width="70" height="35" rx="5" fill="rgba(34, 197, 94, 0.3)" stroke="#22c55e"/>
+                        <text x="65" y="87" text-anchor="middle" fill="#22c55e" font-size="10">C</text>
+                        <text x="65" y="120" text-anchor="middle" fill="#94a3b8" font-size="9">Multiple</text>
+                    </g>
+
+                    <!-- Hybrid -->
+                    <g transform="translate(200, 170)">
+                        <rect x="50" y="0" width="60" height="30" rx="5" fill="rgba(59, 130, 246, 0.3)" stroke="#3b82f6"/>
+                        <text x="80" y="20" text-anchor="middle" fill="#3b82f6" font-size="10">A</text>
+                        <line x1="65" y1="35" x2="40" y2="50" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="95" y1="35" x2="120" y2="50" stroke="#94a3b8" stroke-width="2"/>
+                        <rect x="10" y="55" width="60" height="30" rx="5" fill="rgba(249, 115, 22, 0.3)" stroke="#f97316"/>
+                        <text x="40" y="75" text-anchor="middle" fill="#f97316" font-size="10">B</text>
+                        <rect x="90" y="55" width="60" height="30" rx="5" fill="rgba(168, 85, 247, 0.3)" stroke="#a855f7"/>
+                        <text x="120" y="75" text-anchor="middle" fill="#a855f7" font-size="10">C</text>
+                        <line x1="40" y1="90" x2="80" y2="105" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="120" y1="90" x2="80" y2="105" stroke="#94a3b8" stroke-width="2"/>
+                        <rect x="50" y="110" width="60" height="30" rx="5" fill="rgba(34, 197, 94, 0.3)" stroke="#22c55e"/>
+                        <text x="80" y="130" text-anchor="middle" fill="#22c55e" font-size="10">D</text>
+                        <text x="80" y="160" text-anchor="middle" fill="#94a3b8" font-size="9">Hybrid (Diamond)</text>
+                    </g>
+                </svg>
+            </div>
+
+            <table class="data-table">
+                <tr>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Java</th>
+                    <th>Python</th>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Single</span></td>
+                    <td>One child, one parent</td>
+                    <td>✅ Supported</td>
+                    <td>✅ Supported</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Multilevel</span></td>
+                    <td>Chain: A → B → C</td>
+                    <td>✅ Supported</td>
+                    <td>✅ Supported</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Hierarchical</span></td>
+                    <td>Multiple children, one parent</td>
+                    <td>✅ Supported</td>
+                    <td>✅ Supported</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Multiple</span></td>
+                    <td>One child, multiple parents</td>
+                    <td>❌ Via Interface only</td>
+                    <td>✅ Supported</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Hybrid</span></td>
+                    <td>Combination of types</td>
+                    <td>❌ Via Interface</td>
+                    <td>✅ MRO handles</td>
+                </tr>
+            </table>
+
+            <div class="warning-box">
+                <strong>Diamond Problem:</strong> In multiple inheritance, if two parent classes have the same method, which one does the child use? Python uses MRO (Method Resolution Order) to solve this. Java avoids it by not supporting multiple class inheritance.
+            </div>
+        </div>
+
+        <!-- Section 8: Polymorphism -->
+        <div class="section" id="polymorphism">
+            <div class="section-number">8</div>
+            <h2><span class="emoji">🔀</span> Polymorphism</h2>
+
+            <div class="info-box purple">
+                <strong>Polymorphism:</strong> "Many forms" - The ability of different objects to respond to the same method call in different ways. Same interface, different implementations.
+            </div>
+
+            <div class="diagram">
+                <svg width="450" height="180" viewBox="0 0 450 180">
+                    <!-- Method call -->
+                    <rect x="30" y="70" width="100" height="40" rx="8" fill="rgba(249, 115, 22, 0.3)" stroke="#f97316" stroke-width="2"/>
+                    <text x="80" y="95" text-anchor="middle" fill="#f97316" font-weight="bold" font-size="11">shape.draw()</text>
+
+                    <!-- Arrow splitting -->
+                    <line x1="135" y1="90" x2="180" y2="40" stroke="#22c55e" stroke-width="2"/>
+                    <line x1="135" y1="90" x2="180" y2="90" stroke="#22c55e" stroke-width="2"/>
+                    <line x1="135" y1="90" x2="180" y2="140" stroke="#22c55e" stroke-width="2"/>
+
+                    <!-- Different implementations -->
+                    <rect x="190" y="20" width="120" height="40" rx="8" fill="rgba(59, 130, 246, 0.2)" stroke="#3b82f6"/>
+                    <text x="250" y="35" text-anchor="middle" fill="#3b82f6" font-weight="bold" font-size="10">Circle</text>
+                    <text x="250" y="52" text-anchor="middle" fill="#94a3b8" font-size="9">draws circle</text>
+
+                    <rect x="190" y="70" width="120" height="40" rx="8" fill="rgba(34, 197, 94, 0.2)" stroke="#22c55e"/>
+                    <text x="250" y="85" text-anchor="middle" fill="#22c55e" font-weight="bold" font-size="10">Rectangle</text>
+                    <text x="250" y="102" text-anchor="middle" fill="#94a3b8" font-size="9">draws rectangle</text>
+
+                    <rect x="190" y="120" width="120" height="40" rx="8" fill="rgba(168, 85, 247, 0.2)" stroke="#a855f7"/>
+                    <text x="250" y="135" text-anchor="middle" fill="#a855f7" font-weight="bold" font-size="10">Triangle</text>
+                    <text x="250" y="152" text-anchor="middle" fill="#94a3b8" font-size="9">draws triangle</text>
+
+                    <!-- Shapes -->
+                    <circle cx="350" cy="40" r="15" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                    <rect x="330" y="75" width="40" height="30" fill="none" stroke="#22c55e" stroke-width="2"/>
+                    <polygon points="350,125 330,155 370,155" fill="none" stroke="#a855f7" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <h3>Types of Polymorphism</h3>
+            <div class="comparison-box">
+                <div class="compare-item" style="background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.3);">
+                    <h4 style="color: #3b82f6;">Compile-Time (Static)</h4>
+                    <p>• Resolved at <strong>compile time</strong></p>
+                    <p>• Method <strong>Overloading</strong></p>
+                    <p>• Same method name, different parameters</p>
+                    <p>• Early binding</p>
+                </div>
+                <div class="compare-item" style="background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.3);">
+                    <h4 style="color: #22c55e;">Runtime (Dynamic)</h4>
+                    <p>• Resolved at <strong>runtime</strong></p>
+                    <p>• Method <strong>Overriding</strong></p>
+                    <p>• Child redefines parent's method</p>
+                    <p>• Late binding</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 9: Method Overloading -->
+        <div class="section" id="overloading">
+            <div class="section-number">9</div>
+            <h2><span class="emoji">📚</span> Method Overloading (Compile-Time)</h2>
+
+            <div class="info-box blue">
+                <strong>Method Overloading:</strong> Multiple methods with the <strong>same name</strong> but <strong>different parameters</strong> (number, type, or order). The compiler decides which method to call based on arguments.
+            </div>
+
+            <div class="code-container">
+                <div>
+                    <span class="code-label java">Java - Supports Overloading</span>
+                    <div class="code-block java">
+<span class="keyword">class</span> <span class="class-name">Calculator</span> {
+    <span class="comment">// Same name, different parameters</span>
+
+    <span class="keyword">int</span> <span class="function">add</span>(<span class="keyword">int</span> a, <span class="keyword">int</span> b) {
+        <span class="keyword">return</span> a + b;
+    }
+
+    <span class="keyword">int</span> <span class="function">add</span>(<span class="keyword">int</span> a, <span class="keyword">int</span> b, <span class="keyword">int</span> c) {
+        <span class="keyword">return</span> a + b + c;
+    }
+
+    <span class="keyword">double</span> <span class="function">add</span>(<span class="keyword">double</span> a, <span class="keyword">double</span> b) {
+        <span class="keyword">return</span> a + b;
+    }
+}
+
+Calculator calc = <span class="keyword">new</span> Calculator();
+calc.add(<span class="number">2</span>, <span class="number">3</span>);       <span class="comment">// calls int add(int, int)</span>
+calc.add(<span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>);    <span class="comment">// calls int add(int, int, int)</span>
+calc.add(<span class="number">2.5</span>, <span class="number">3.5</span>);   <span class="comment">// calls double add(double, double)</span></div>
+                </div>
+                <div>
+                    <span class="code-label python">Python - Uses Default Args</span>
+                    <div class="code-block python">
+<span class="keyword">class</span> <span class="class-name">Calculator</span>:
+    <span class="comment"># Python doesn't have true overloading</span>
+    <span class="comment"># Use default arguments or *args</span>
+
+    <span class="keyword">def</span> <span class="function">add</span>(self, *args):
+        <span class="keyword">return</span> sum(args)
+
+    <span class="comment"># Or using default parameters</span>
+    <span class="keyword">def</span> <span class="function">add_nums</span>(self, a, b, c=<span class="number">0</span>):
+        <span class="keyword">return</span> a + b + c
+
+
+calc = Calculator()
+calc.add(<span class="number">2</span>, <span class="number">3</span>)        <span class="comment"># 5</span>
+calc.add(<span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>)     <span class="comment"># 9</span>
+calc.add(<span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>)  <span class="comment"># 14</span>
+
+calc.add_nums(<span class="number">2</span>, <span class="number">3</span>)     <span class="comment"># 5</span>
+calc.add_nums(<span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>)  <span class="comment"># 9</span></div>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>Overloading Rules (Java):</strong><br>
+                • Different number of parameters ✅<br>
+                • Different types of parameters ✅<br>
+                • Different order of parameters ✅<br>
+                • Only return type different ❌ (won't work)
+            </div>
+        </div>
+
+        <!-- Section 10: Method Overriding -->
+        <div class="section" id="overriding">
+            <div class="section-number">10</div>
+            <h2><span class="emoji">🔄</span> Method Overriding (Runtime)</h2>
+
+            <div class="info-box green">
+                <strong>Method Overriding:</strong> Child class provides its own implementation of a method that is already defined in the parent class. Same name, same parameters, different implementation.
+            </div>
+
+            <div class="code-container">
+                <div>
+                    <span class="code-label java">Java</span>
+                    <div class="code-block java">
+<span class="keyword">class</span> <span class="class-name">Animal</span> {
+    <span class="keyword">void</span> <span class="function">sound</span>() {
+        System.out.println(<span class="string">"Some sound"</span>);
+    }
+}
+
+<span class="keyword">class</span> <span class="class-name">Dog</span> <span class="keyword">extends</span> Animal {
+    <span class="keyword">@Override</span>  <span class="comment">// Optional but recommended</span>
+    <span class="keyword">void</span> <span class="function">sound</span>() {
+        System.out.println(<span class="string">"Woof!"</span>);
+    }
+}
+
+<span class="keyword">class</span> <span class="class-name">Cat</span> <span class="keyword">extends</span> Animal {
+    <span class="keyword">@Override</span>
+    <span class="keyword">void</span> <span class="function">sound</span>() {
+        System.out.println(<span class="string">"Meow!"</span>);
+    }
+}
+
+<span class="comment">// Runtime polymorphism</span>
+Animal a1 = <span class="keyword">new</span> Dog();
+Animal a2 = <span class="keyword">new</span> Cat();
+a1.sound();  <span class="comment">// Woof!</span>
+a2.sound();  <span class="comment">// Meow!</span></div>
+                </div>
+                <div>
+                    <span class="code-label python">Python</span>
+                    <div class="code-block python">
+<span class="keyword">class</span> <span class="class-name">Animal</span>:
+    <span class="keyword">def</span> <span class="function">sound</span>(self):
+        <span class="keyword">print</span>(<span class="string">"Some sound"</span>)
+
+
+<span class="keyword">class</span> <span class="class-name">Dog</span>(Animal):
+    <span class="keyword">def</span> <span class="function">sound</span>(self):  <span class="comment"># Override parent</span>
+        <span class="keyword">print</span>(<span class="string">"Woof!"</span>)
+
+
+<span class="keyword">class</span> <span class="class-name">Cat</span>(Animal):
+    <span class="keyword">def</span> <span class="function">sound</span>(self):  <span class="comment"># Override parent</span>
+        <span class="keyword">print</span>(<span class="string">"Meow!"</span>)
+
+
+<span class="comment"># Runtime polymorphism</span>
+animals = [Dog(), Cat()]
+<span class="keyword">for</span> animal <span class="keyword">in</span> animals:
+    animal.sound()
+<span class="comment"># Output: Woof! Meow!</span></div>
+                </div>
+            </div>
+
+            <h3>Overloading vs Overriding</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Aspect</th>
+                    <th>Overloading</th>
+                    <th>Overriding</th>
+                </tr>
+                <tr>
+                    <td>When</td>
+                    <td>Compile time</td>
+                    <td>Runtime</td>
+                </tr>
+                <tr>
+                    <td>Parameters</td>
+                    <td>Must be different</td>
+                    <td>Must be same</td>
+                </tr>
+                <tr>
+                    <td>Classes</td>
+                    <td>Same class</td>
+                    <td>Parent-child classes</td>
+                </tr>
+                <tr>
+                    <td>Purpose</td>
+                    <td>Add flexibility</td>
+                    <td>Change behavior</td>
+                </tr>
+                <tr>
+                    <td>Binding</td>
+                    <td>Static/Early</td>
+                    <td>Dynamic/Late</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 11: Constructors -->
+        <div class="section" id="constructor">
+            <div class="section-number">11</div>
+            <h2><span class="emoji">🏗️</span> Constructors</h2>
+
+            <div class="info-box orange">
+                <strong>Constructor:</strong> A special method that is <strong>automatically called</strong> when an object is created. Used to initialize object's state. Same name as class (Java) or <code>__init__</code> (Python).
+            </div>
+
+            <h3>Types of Constructors</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Default</span></td>
+                    <td>No parameters, initializes with default values</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Parameterized</span></td>
+                    <td>Takes parameters to initialize with specific values</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Copy</span></td>
+                    <td>Creates new object from existing object</td>
+                </tr>
+            </table>
+
+            <div class="code-container">
+                <div>
+                    <span class="code-label java">Java</span>
+                    <div class="code-block java">
+<span class="keyword">class</span> <span class="class-name">Student</span> {
+    String name;
+    <span class="keyword">int</span> age;
+
+    <span class="comment">// Default constructor</span>
+    <span class="keyword">public</span> <span class="function">Student</span>() {
+        name = <span class="string">"Unknown"</span>;
+        age = <span class="number">0</span>;
+    }
+
+    <span class="comment">// Parameterized constructor</span>
+    <span class="keyword">public</span> <span class="function">Student</span>(String name, <span class="keyword">int</span> age) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.age = age;
+    }
+
+    <span class="comment">// Copy constructor</span>
+    <span class="keyword">public</span> <span class="function">Student</span>(Student s) {
+        <span class="keyword">this</span>.name = s.name;
+        <span class="keyword">this</span>.age = s.age;
+    }
+}
+
+Student s1 = <span class="keyword">new</span> Student();
+Student s2 = <span class="keyword">new</span> Student(<span class="string">"Rahul"</span>, <span class="number">20</span>);
+Student s3 = <span class="keyword">new</span> Student(s2); <span class="comment">// Copy</span></div>
+                </div>
+                <div>
+                    <span class="code-label python">Python</span>
+                    <div class="code-block python">
+<span class="keyword">class</span> <span class="class-name">Student</span>:
+    <span class="comment"># Constructor (init method)</span>
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, name=<span class="string">"Unknown"</span>, age=<span class="number">0</span>):
+        self.name = name
+        self.age = age
+
+    <span class="comment"># Copy using classmethod</span>
+    @classmethod
+    <span class="keyword">def</span> <span class="function">copy</span>(cls, other):
+        <span class="keyword">return</span> cls(other.name, other.age)
+
+
+<span class="comment"># Default values</span>
+s1 = Student()
+
+<span class="comment"># Parameterized</span>
+s2 = Student(<span class="string">"Rahul"</span>, <span class="number">20</span>)
+
+<span class="comment"># Copy</span>
+s3 = Student.copy(s2)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 12: Destructor -->
+        <div class="section" id="destructor">
+            <div class="section-number">12</div>
+            <h2><span class="emoji">🗑️</span> Destructors</h2>
+
+            <div class="info-box pink">
+                <strong>Destructor:</strong> A special method called when an object is destroyed or garbage collected. Used to release resources (file handles, connections, etc.).
+            </div>
+
+            <div class="code-container">
+                <div>
+                    <span class="code-label java">Java - finalize() (Deprecated)</span>
+                    <div class="code-block java">
+<span class="keyword">class</span> <span class="class-name">Resource</span> {
+    <span class="comment">// Java uses garbage collection</span>
+    <span class="comment">// finalize() is deprecated in Java 9+</span>
+
+    <span class="comment">// Use try-with-resources instead</span>
+    <span class="keyword">void</span> <span class="function">close</span>() {
+        System.out.println(<span class="string">"Resource closed"</span>);
+    }
+
+    <span class="comment">// Or implement AutoCloseable</span>
+}
+
+<span class="comment">// Better approach: try-with-resources</span>
+<span class="keyword">try</span> (FileReader fr = <span class="keyword">new</span> FileReader(<span class="string">"file.txt"</span>)) {
+    <span class="comment">// Use resource</span>
+} <span class="comment">// Automatically closed</span></div>
+                </div>
+                <div>
+                    <span class="code-label python">Python - __del__()</span>
+                    <div class="code-block python">
+<span class="keyword">class</span> <span class="class-name">Resource</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, name):
+        self.name = name
+        <span class="keyword">print</span>(f<span class="string">"Resource {name} created"</span>)
+
+    <span class="keyword">def</span> <span class="function">__del__</span>(self):  <span class="comment"># Destructor</span>
+        <span class="keyword">print</span>(f<span class="string">"Resource {self.name} destroyed"</span>)
+
+
+r = Resource(<span class="string">"DB Connection"</span>)
+<span class="keyword">del</span> r  <span class="comment"># Explicitly delete</span>
+
+<span class="comment"># Better: use context manager</span>
+<span class="keyword">with</span> open(<span class="string">"file.txt"</span>) <span class="keyword">as</span> f:
+    <span class="comment"># Use file</span>
+<span class="comment"># Automatically closed</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 13: Access Modifiers -->
+        <div class="section" id="access">
+            <div class="section-number">13</div>
+            <h2><span class="emoji">🔐</span> Access Modifiers</h2>
+
+            <p>Access modifiers control the <span class="highlight">visibility</span> of classes, methods, and variables.</p>
+
+            <table class="data-table">
+                <tr>
+                    <th>Modifier</th>
+                    <th>Class</th>
+                    <th>Package</th>
+                    <th>Subclass</th>
+                    <th>World</th>
+                </tr>
+                <tr>
+                    <td><span class="highlight">public</span></td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">protected</span></td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>❌</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">default</span> (no modifier)</td>
+                    <td>✅</td>
+                    <td>✅</td>
+                    <td>❌</td>
+                    <td>❌</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">private</span></td>
+                    <td>✅</td>
+                    <td>❌</td>
+                    <td>❌</td>
+                    <td>❌</td>
+                </tr>
+            </table>
+
+            <div class="code-container">
+                <div>
+                    <span class="code-label java">Java</span>
+                    <div class="code-block java">
+<span class="keyword">class</span> <span class="class-name">Example</span> {
+    <span class="keyword">public</span> String publicVar;     <span class="comment">// Anywhere</span>
+    <span class="keyword">protected</span> String protectedVar; <span class="comment">// Package + subclass</span>
+    String defaultVar;           <span class="comment">// Package only</span>
+    <span class="keyword">private</span> String privateVar;   <span class="comment">// Class only</span>
+
+    <span class="keyword">public void</span> <span class="function">publicMethod</span>() { }
+    <span class="keyword">private void</span> <span class="function">privateMethod</span>() { }
+}</div>
+                </div>
+                <div>
+                    <span class="code-label python">Python (Convention-based)</span>
+                    <div class="code-block python">
+<span class="keyword">class</span> <span class="class-name">Example</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        self.public_var = <span class="string">"public"</span>    <span class="comment"># Public</span>
+        self._protected = <span class="string">"protected"</span> <span class="comment"># Protected (convention)</span>
+        self.__private = <span class="string">"private"</span>   <span class="comment"># Private (name mangling)</span>
+
+    <span class="keyword">def</span> <span class="function">public_method</span>(self):
+        <span class="keyword">pass</span>
+
+    <span class="keyword">def</span> <span class="function">_protected_method</span>(self):
+        <span class="keyword">pass</span>
+
+    <span class="keyword">def</span> <span class="function">__private_method</span>(self):
+        <span class="keyword">pass</span></div>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>Python Note:</strong><br>
+                • <code>_name</code> → Protected (convention, still accessible)<br>
+                • <code>__name</code> → Private (name mangling: becomes <code>_ClassName__name</code>)
+            </div>
+        </div>
+
+        <!-- Section 14: Static Keyword -->
+        <div class="section" id="static">
+            <div class="section-number">14</div>
+            <h2><span class="emoji">📌</span> Static Keyword</h2>
+
+            <div class="info-box blue">
+                <strong>Static:</strong> Belongs to the <strong>class</strong> rather than instances. Shared among all objects. Can be accessed without creating an object.
+            </div>
+
+            <div class="code-container">
+                <div>
+                    <span class="code-label java">Java</span>
+                    <div class="code-block java">
+<span class="keyword">class</span> <span class="class-name">Counter</span> {
+    <span class="keyword">static int</span> count = <span class="number">0</span>;  <span class="comment">// Class variable</span>
+    String name;             <span class="comment">// Instance variable</span>
+
+    <span class="keyword">public</span> <span class="function">Counter</span>(String name) {
+        <span class="keyword">this</span>.name = name;
+        count++;  <span class="comment">// Shared across all</span>
+    }
+
+    <span class="keyword">static void</span> <span class="function">showCount</span>() {
+        System.out.println(<span class="string">"Count: "</span> + count);
+    }
+}
+
+Counter c1 = <span class="keyword">new</span> Counter(<span class="string">"A"</span>);
+Counter c2 = <span class="keyword">new</span> Counter(<span class="string">"B"</span>);
+Counter.showCount();  <span class="comment">// Count: 2</span></div>
+                </div>
+                <div>
+                    <span class="code-label python">Python</span>
+                    <div class="code-block python">
+<span class="keyword">class</span> <span class="class-name">Counter</span>:
+    count = <span class="number">0</span>  <span class="comment"># Class variable</span>
+
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, name):
+        self.name = name  <span class="comment"># Instance variable</span>
+        Counter.count += <span class="number">1</span>
+
+    @staticmethod
+    <span class="keyword">def</span> <span class="function">show_count</span>():
+        <span class="keyword">print</span>(f<span class="string">"Count: {Counter.count}"</span>)
+
+    @classmethod
+    <span class="keyword">def</span> <span class="function">reset</span>(cls):
+        cls.count = <span class="number">0</span>
+
+
+c1 = Counter(<span class="string">"A"</span>)
+c2 = Counter(<span class="string">"B"</span>)
+Counter.show_count()  <span class="comment"># Count: 2</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 15: Abstract Class -->
+        <div class="section" id="abstract-class">
+            <div class="section-number">15</div>
+            <h2><span class="emoji">🎨</span> Abstract Class</h2>
+
+            <div class="info-box purple">
+                <strong>Abstract Class:</strong> A class that <strong>cannot be instantiated</strong> and may contain abstract methods (methods without implementation). Subclasses MUST implement abstract methods.
+            </div>
+
+            <div class="code-container">
+                <div>
+                    <span class="code-label java">Java</span>
+                    <div class="code-block java">
+<span class="keyword">abstract class</span> <span class="class-name">Shape</span> {
+    String color;
+
+    <span class="comment">// Abstract method (no body)</span>
+    <span class="keyword">abstract double</span> <span class="function">area</span>();
+
+    <span class="comment">// Concrete method</span>
+    <span class="keyword">void</span> <span class="function">display</span>() {
+        System.out.println(<span class="string">"Color: "</span> + color);
+    }
+}
+
+<span class="keyword">class</span> <span class="class-name">Circle</span> <span class="keyword">extends</span> Shape {
+    <span class="keyword">double</span> radius;
+
+    <span class="keyword">@Override</span>
+    <span class="keyword">double</span> <span class="function">area</span>() {
+        <span class="keyword">return</span> Math.PI * radius * radius;
+    }
+}
+
+<span class="comment">// Shape s = new Shape(); // ERROR!</span>
+Shape s = <span class="keyword">new</span> Circle();  <span class="comment">// OK</span></div>
+                </div>
+                <div>
+                    <span class="code-label python">Python (using ABC)</span>
+                    <div class="code-block python">
+<span class="keyword">from</span> abc <span class="keyword">import</span> ABC, abstractmethod
+
+<span class="keyword">class</span> <span class="class-name">Shape</span>(ABC):  <span class="comment"># Abstract Base Class</span>
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, color):
+        self.color = color
+
+    @abstractmethod
+    <span class="keyword">def</span> <span class="function">area</span>(self):  <span class="comment"># Must be implemented</span>
+        <span class="keyword">pass</span>
+
+    <span class="keyword">def</span> <span class="function">display</span>(self):  <span class="comment"># Concrete method</span>
+        <span class="keyword">print</span>(f<span class="string">"Color: {self.color}"</span>)
+
+
+<span class="keyword">class</span> <span class="class-name">Circle</span>(Shape):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, color, radius):
+        <span class="keyword">super</span>().__init__(color)
+        self.radius = radius
+
+    <span class="keyword">def</span> <span class="function">area</span>(self):
+        <span class="keyword">return</span> <span class="number">3.14</span> * self.radius ** <span class="number">2</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 16: Interface -->
+        <div class="section" id="interface">
+            <div class="section-number">16</div>
+            <h2><span class="emoji">📋</span> Interface</h2>
+
+            <div class="info-box yellow">
+                <strong>Interface:</strong> A <strong>contract</strong> that defines what methods a class must implement. Contains only abstract methods (Java 7-) or can have default methods (Java 8+). A class can implement multiple interfaces.
+            </div>
+
+            <div class="code-container">
+                <div>
+                    <span class="code-label java">Java</span>
+                    <div class="code-block java">
+<span class="keyword">interface</span> <span class="class-name">Drawable</span> {
+    <span class="keyword">void</span> <span class="function">draw</span>();  <span class="comment">// implicitly abstract</span>
+}
+
+<span class="keyword">interface</span> <span class="class-name">Resizable</span> {
+    <span class="keyword">void</span> <span class="function">resize</span>(<span class="keyword">int</span> factor);
+}
+
+<span class="comment">// Multiple interface implementation</span>
+<span class="keyword">class</span> <span class="class-name">Rectangle</span> <span class="keyword">implements</span> Drawable, Resizable {
+    <span class="keyword">@Override</span>
+    <span class="keyword">public void</span> <span class="function">draw</span>() {
+        System.out.println(<span class="string">"Drawing rectangle"</span>);
+    }
+
+    <span class="keyword">@Override</span>
+    <span class="keyword">public void</span> <span class="function">resize</span>(<span class="keyword">int</span> factor) {
+        System.out.println(<span class="string">"Resizing by "</span> + factor);
+    }
+}</div>
+                </div>
+                <div>
+                    <span class="code-label python">Python (Protocol/ABC)</span>
+                    <div class="code-block python">
+<span class="keyword">from</span> abc <span class="keyword">import</span> ABC, abstractmethod
+
+<span class="comment"># Interface-like using ABC</span>
+<span class="keyword">class</span> <span class="class-name">Drawable</span>(ABC):
+    @abstractmethod
+    <span class="keyword">def</span> <span class="function">draw</span>(self):
+        <span class="keyword">pass</span>
+
+<span class="keyword">class</span> <span class="class-name">Resizable</span>(ABC):
+    @abstractmethod
+    <span class="keyword">def</span> <span class="function">resize</span>(self, factor):
+        <span class="keyword">pass</span>
+
+<span class="comment"># Multiple inheritance for interfaces</span>
+<span class="keyword">class</span> <span class="class-name">Rectangle</span>(Drawable, Resizable):
+    <span class="keyword">def</span> <span class="function">draw</span>(self):
+        <span class="keyword">print</span>(<span class="string">"Drawing rectangle"</span>)
+
+    <span class="keyword">def</span> <span class="function">resize</span>(self, factor):
+        <span class="keyword">print</span>(f<span class="string">"Resizing by {factor}"</span>)</div>
+                </div>
+            </div>
+
+            <h3>Abstract Class vs Interface</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Aspect</th>
+                    <th>Abstract Class</th>
+                    <th>Interface</th>
+                </tr>
+                <tr>
+                    <td>Methods</td>
+                    <td>Abstract + concrete</td>
+                    <td>Abstract only (Java 7-)</td>
+                </tr>
+                <tr>
+                    <td>Variables</td>
+                    <td>Any type</td>
+                    <td>public static final only</td>
+                </tr>
+                <tr>
+                    <td>Inheritance</td>
+                    <td>Single (extends)</td>
+                    <td>Multiple (implements)</td>
+                </tr>
+                <tr>
+                    <td>Constructor</td>
+                    <td>Can have</td>
+                    <td>Cannot have</td>
+                </tr>
+                <tr>
+                    <td>Use case</td>
+                    <td>IS-A with shared code</td>
+                    <td>CAN-DO capability</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 17: this & super -->
+        <div class="section" id="this-super">
+            <div class="section-number">17</div>
+            <h2><span class="emoji">👆</span> this & super Keywords</h2>
+
+            <div class="comparison-box">
+                <div class="compare-item" style="background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.3);">
+                    <h4 style="color: #3b82f6;">this</h4>
+                    <p>• Reference to <strong>current object</strong></p>
+                    <p>• Access current class members</p>
+                    <p>• Call current class constructor</p>
+                    <p>• Pass current object as argument</p>
+                </div>
+                <div class="compare-item" style="background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.3);">
+                    <h4 style="color: #22c55e;">super</h4>
+                    <p>• Reference to <strong>parent class</strong></p>
+                    <p>• Access parent class members</p>
+                    <p>• Call parent class constructor</p>
+                    <p>• Call overridden methods</p>
+                </div>
+            </div>
+
+            <div class="code-container">
+                <div>
+                    <span class="code-label java">Java</span>
+                    <div class="code-block java">
+<span class="keyword">class</span> <span class="class-name">Animal</span> {
+    String name;
+
+    <span class="function">Animal</span>(String name) {
+        <span class="keyword">this</span>.name = name; <span class="comment">// this refers to current</span>
+    }
+}
+
+<span class="keyword">class</span> <span class="class-name">Dog</span> <span class="keyword">extends</span> Animal {
+    String breed;
+
+    <span class="function">Dog</span>(String name, String breed) {
+        <span class="keyword">super</span>(name);  <span class="comment">// Call parent constructor</span>
+        <span class="keyword">this</span>.breed = breed;
+    }
+
+    <span class="keyword">void</span> <span class="function">display</span>() {
+        System.out.println(<span class="keyword">super</span>.name);  <span class="comment">// Parent's field</span>
+        System.out.println(<span class="keyword">this</span>.breed);   <span class="comment">// Own field</span>
+    }
+}</div>
+                </div>
+                <div>
+                    <span class="code-label python">Python (self & super())</span>
+                    <div class="code-block python">
+<span class="keyword">class</span> <span class="class-name">Animal</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, name):
+        self.name = name  <span class="comment"># self = this</span>
+
+
+<span class="keyword">class</span> <span class="class-name">Dog</span>(Animal):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, name, breed):
+        <span class="keyword">super</span>().__init__(name)  <span class="comment"># Call parent</span>
+        self.breed = breed
+
+    <span class="keyword">def</span> <span class="function">display</span>(self):
+        <span class="keyword">print</span>(self.name)   <span class="comment"># Inherited</span>
+        <span class="keyword">print</span>(self.breed)  <span class="comment"># Own</span>
+
+
+dog = Dog(<span class="string">"Buddy"</span>, <span class="string">"Labrador"</span>)
+dog.display()</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 18: Composition vs Inheritance -->
+        <div class="section" id="composition">
+            <div class="section-number">18</div>
+            <h2><span class="emoji">🧩</span> Composition vs Inheritance</h2>
+
+            <div class="comparison-box">
+                <div class="compare-item" style="background: rgba(249, 115, 22, 0.1); border-color: rgba(249, 115, 22, 0.3);">
+                    <h4 style="color: #f97316;">Inheritance (IS-A)</h4>
+                    <p>• Dog <strong>IS-A</strong> Animal</p>
+                    <p>• Tight coupling</p>
+                    <p>• Child depends on parent</p>
+                    <p>• Changes in parent affect child</p>
+                    <p>• <code>class Dog extends Animal</code></p>
+                </div>
+                <div class="compare-item" style="background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.3);">
+                    <h4 style="color: #22c55e;">Composition (HAS-A)</h4>
+                    <p>• Car <strong>HAS-A</strong> Engine</p>
+                    <p>• Loose coupling</p>
+                    <p>• Objects are independent</p>
+                    <p>• More flexible, easier to change</p>
+                    <p>• <code>Engine engine = new Engine();</code></p>
+                </div>
+            </div>
+
+            <div class="code-container">
+                <div>
+                    <span class="code-label java">Java - Composition</span>
+                    <div class="code-block java">
+<span class="comment">// HAS-A relationship</span>
+<span class="keyword">class</span> <span class="class-name">Engine</span> {
+    <span class="keyword">void</span> <span class="function">start</span>() {
+        System.out.println(<span class="string">"Engine started"</span>);
+    }
+}
+
+<span class="keyword">class</span> <span class="class-name">Car</span> {
+    <span class="keyword">private</span> Engine engine;  <span class="comment">// HAS-A Engine</span>
+
+    <span class="function">Car</span>() {
+        engine = <span class="keyword">new</span> Engine();
+    }
+
+    <span class="keyword">void</span> <span class="function">start</span>() {
+        engine.start();  <span class="comment">// Delegate to engine</span>
+        System.out.println(<span class="string">"Car is ready"</span>);
+    }
+}</div>
+                </div>
+                <div>
+                    <span class="code-label python">Python - Composition</span>
+                    <div class="code-block python">
+<span class="comment"># HAS-A relationship</span>
+<span class="keyword">class</span> <span class="class-name">Engine</span>:
+    <span class="keyword">def</span> <span class="function">start</span>(self):
+        <span class="keyword">print</span>(<span class="string">"Engine started"</span>)
+
+
+<span class="keyword">class</span> <span class="class-name">Car</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(self):
+        self.engine = Engine()  <span class="comment"># HAS-A Engine</span>
+
+    <span class="keyword">def</span> <span class="function">start</span>(self):
+        self.engine.start()  <span class="comment"># Delegate</span>
+        <span class="keyword">print</span>(<span class="string">"Car is ready"</span>)
+
+
+car = Car()
+car.start()</div>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>Rule of Thumb:</strong><br>
+                • Use <strong>Inheritance</strong> for IS-A relationships where the child truly is a type of parent<br>
+                • Use <strong>Composition</strong> for HAS-A relationships and when you need flexibility<br>
+                • <strong>"Favor composition over inheritance"</strong> - GoF Design Patterns
+            </div>
+        </div>
+
+        <div style="text-align: center; padding: 40px 20px; margin-top: 20px;">
+            <p style="color: #94a3b8; font-size: 1.1rem;">🎯 OOP - Master the Fundamentals!</p>
+            <p style="color: #666; margin-top: 10px;">Happy Coding! 🚀</p>
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL & DBMS Complete Notes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #e4e4e7;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1.main-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00d4ff, #7c3aed, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 25px 35px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .toc h2 {
+            color: #00d4ff;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .toc ul {
+            list-style: none;
+            columns: 2;
+            gap: 20px;
+        }
+
+        .toc li {
+            padding: 6px 0;
+        }
+
+        .toc a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toc a:hover {
+            color: #00d4ff;
+            padding-left: 5px;
+        }
+
+        .toc a::before {
+            content: '▸';
+            color: #7c3aed;
+        }
+
+        /* Sections */
+        .section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00d4ff, #7c3aed, #f472b6);
+        }
+
+        .section-number {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 3rem;
+            font-weight: 700;
+            color: rgba(124, 58, 237, 0.15);
+        }
+
+        .section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section h2 .emoji {
+            font-size: 1.4rem;
+        }
+
+        .section h3 {
+            color: #00d4ff;
+            font-size: 1.15rem;
+            margin: 25px 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section p {
+            color: #94a3b8;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.3), rgba(0, 212, 255, 0.2));
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #00d4ff;
+            font-weight: 500;
+        }
+
+        /* Code Blocks */
+        .code-block {
+            font-family: 'Fira Code', monospace;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .code-block .keyword { color: #ff79c6; }
+        .code-block .function { color: #50fa7b; }
+        .code-block .string { color: #f1fa8c; }
+        .code-block .comment { color: #6272a4; }
+        .code-block .number { color: #bd93f9; }
+        .code-block .table-name { color: #8be9fd; }
+        .code-block .column { color: #ffb86c; }
+
+        /* Diagrams */
+        .diagram {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin: 15px 0;
+            border-left: 4px solid;
+        }
+
+        .info-box.blue {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: #00d4ff;
+        }
+
+        .info-box.purple {
+            background: rgba(124, 58, 237, 0.1);
+            border-color: #7c3aed;
+        }
+
+        .info-box.green {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: #10b981;
+        }
+
+        .info-box.yellow {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: #f59e0b;
+        }
+
+        .info-box.pink {
+            background: rgba(244, 114, 182, 0.1);
+            border-color: #f472b6;
+        }
+
+        .info-box.red {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .data-table th {
+            background: linear-gradient(135deg, #7c3aed, #00d4ff);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+        }
+
+        .data-table tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Comparison Boxes */
+        .comparison-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .compare-item {
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .compare-item.left {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .compare-item.right {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .compare-item h4 {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        .compare-item p {
+            font-size: 0.9rem;
+            margin: 5px 0;
+        }
+
+        /* Flow Container */
+        .flow-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .flow-box {
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .flow-arrow {
+            color: #00d4ff;
+            font-size: 1.5rem;
+        }
+
+        /* Tip Box */
+        .tip-box {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 12px;
+            padding: 18px;
+            margin: 15px 0;
+        }
+
+        .tip-box strong {
+            color: #10b981;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 12px;
+            padding: 18px;
+            margin: 15px 0;
+        }
+
+        .warning-box strong {
+            color: #f59e0b;
+        }
+
+        /* Result Output */
+        .result {
+            background: #0a0a0a;
+            border: 1px solid #22c55e;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin: 10px 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: #22c55e;
+        }
+
+        .result::before {
+            content: '▶ Result: ';
+            color: #22c55e;
+            font-weight: 600;
+        }
+
+        /* Join Diagrams */
+        .join-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            padding: 30px;
+            flex-wrap: wrap;
+        }
+
+        .join-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-box {
+                grid-template-columns: 1fr;
+            }
+            .toc ul {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-title">SQL & DBMS Complete Guide</h1>
+        <p class="subtitle">From Database Basics to Advanced Queries</p>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h2>📋 Table of Contents</h2>
+            <ul>
+                <li><a href="#intro">Introduction to Databases</a></li>
+                <li><a href="#sql-basics">What is SQL?</a></li>
+                <li><a href="#datatypes">SQL Data Types</a></li>
+                <li><a href="#commands">Types of SQL Commands</a></li>
+                <li><a href="#database-queries">Database Queries</a></li>
+                <li><a href="#table-queries">Table Queries</a></li>
+                <li><a href="#keys">Keys (Primary & Foreign)</a></li>
+                <li><a href="#constraints">Constraints</a></li>
+                <li><a href="#select">SELECT & WHERE</a></li>
+                <li><a href="#operators">SQL Operators</a></li>
+                <li><a href="#clauses">ORDER BY, LIMIT, DISTINCT</a></li>
+                <li><a href="#aggregate">Aggregate Functions</a></li>
+                <li><a href="#groupby">GROUP BY & HAVING</a></li>
+                <li><a href="#update-delete">UPDATE & DELETE</a></li>
+                <li><a href="#alter">ALTER Table</a></li>
+                <li><a href="#joins">SQL Joins</a></li>
+                <li><a href="#inner-join">Inner Join</a></li>
+                <li><a href="#outer-joins">Outer Joins</a></li>
+                <li><a href="#self-cross">Self & Cross Join</a></li>
+                <li><a href="#set-ops">Set Operations</a></li>
+                <li><a href="#subqueries">Subqueries</a></li>
+                <li><a href="#views">Views</a></li>
+                <li><a href="#transactions">Transactions (TCL)</a></li>
+                <li><a href="#dcl">DCL - Permissions</a></li>
+                <li><a href="#er-diagram">ER Diagrams</a></li>
+                <li><a href="#keys-detailed">Keys in Detail</a></li>
+                <li><a href="#functional-dep">Functional Dependencies</a></li>
+                <li><a href="#normalization">Normalization</a></li>
+                <li><a href="#transaction-states">Transaction States</a></li>
+                <li><a href="#schedules">Schedules & Serializability</a></li>
+                <li><a href="#relational-algebra">Relational Algebra</a></li>
+                <li><a href="#indexing">Indexing & File Structures</a></li>
+                <li><a href="#b-trees">B Trees & B+ Trees</a></li>
+            </ul>
+        </div>
+
+        <!-- Section 1: Introduction -->
+        <div class="section" id="intro">
+            <div class="section-number">1</div>
+            <h2><span class="emoji">🗄️</span> Introduction to Databases</h2>
+
+            <p>A <span class="highlight">Database</span> is a collection of data in a format that can be easily accessed and managed digitally.</p>
+
+            <div class="info-box blue">
+                <strong>DBMS (Database Management System)</strong><br>
+                A software application used to create, manage, and organize databases.<br>
+                Examples: MySQL, PostgreSQL, Oracle, SQL Server, MongoDB
+            </div>
+
+            <div class="diagram">
+                <svg width="500" height="200" viewBox="0 0 500 200">
+                    <!-- Application -->
+                    <rect x="30" y="70" width="100" height="60" rx="10" fill="#7c3aed"/>
+                    <text x="80" y="95" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Application</text>
+                    <text x="80" y="115" text-anchor="middle" fill="#ddd" font-size="10">(Frontend)</text>
+
+                    <!-- Arrow -->
+                    <line x1="135" y1="100" x2="175" y2="100" stroke="#00d4ff" stroke-width="3"/>
+                    <polygon points="175,95 185,100 175,105" fill="#00d4ff"/>
+
+                    <!-- DBMS -->
+                    <rect x="190" y="50" width="120" height="100" rx="12" fill="linear-gradient(135deg, #00d4ff, #7c3aed)" stroke="#00d4ff" stroke-width="2"/>
+                    <rect x="190" y="50" width="120" height="100" rx="12" fill="#0f3460"/>
+                    <text x="250" y="85" text-anchor="middle" fill="#00d4ff" font-size="14" font-weight="bold">DBMS</text>
+                    <text x="250" y="105" text-anchor="middle" fill="#94a3b8" font-size="10">SQL Queries</text>
+                    <text x="250" y="125" text-anchor="middle" fill="#94a3b8" font-size="10">Data Processing</text>
+
+                    <!-- Arrow -->
+                    <line x1="315" y1="100" x2="355" y2="100" stroke="#00d4ff" stroke-width="3"/>
+                    <polygon points="355,95 365,100 355,105" fill="#00d4ff"/>
+
+                    <!-- Database -->
+                    <ellipse cx="430" cy="80" rx="55" ry="25" fill="#10b981"/>
+                    <rect x="375" y="80" width="110" height="50" fill="#10b981"/>
+                    <ellipse cx="430" cy="130" rx="55" ry="25" fill="#059669"/>
+                    <ellipse cx="430" cy="80" rx="55" ry="25" fill="#10b981" stroke="#059669" stroke-width="2"/>
+                    <text x="430" y="110" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Database</text>
+
+                    <!-- Labels -->
+                    <text x="250" y="180" text-anchor="middle" fill="#94a3b8" font-size="11">Application → DBMS → Database (via SQL)</text>
+                </svg>
+            </div>
+
+            <h3>Types of Databases</h3>
+            <div class="comparison-box">
+                <div class="compare-item" style="background: rgba(0, 212, 255, 0.1); border-color: rgba(0, 212, 255, 0.3);">
+                    <h4 style="color: #00d4ff;">Relational (SQL)</h4>
+                    <p>• Data stored in <strong>tables</strong></p>
+                    <p>• Rows and columns structure</p>
+                    <p>• Uses SQL for queries</p>
+                    <p>• MySQL, PostgreSQL, Oracle</p>
+                </div>
+                <div class="compare-item" style="background: rgba(244, 114, 182, 0.1); border-color: rgba(244, 114, 182, 0.3);">
+                    <h4 style="color: #f472b6;">Non-Relational (NoSQL)</h4>
+                    <p>• Data NOT stored in tables</p>
+                    <p>• Document, Key-Value, Graph</p>
+                    <p>• Flexible schema</p>
+                    <p>• MongoDB, Redis, Neo4j</p>
+                </div>
+            </div>
+
+            <h3>Database Structure</h3>
+            <div class="diagram">
+                <svg width="450" height="180" viewBox="0 0 450 180">
+                    <!-- Database Container -->
+                    <rect x="20" y="20" width="410" height="140" rx="15" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="8,4"/>
+                    <text x="40" y="45" fill="#7c3aed" font-weight="bold" font-size="14">DATABASE</text>
+
+                    <!-- Table 1 -->
+                    <rect x="50" y="60" width="160" height="80" rx="8" fill="rgba(0, 212, 255, 0.2)" stroke="#00d4ff"/>
+                    <text x="130" y="85" text-anchor="middle" fill="#00d4ff" font-weight="bold" font-size="12">Table: Users</text>
+                    <line x1="60" y1="95" x2="200" y2="95" stroke="#00d4ff" stroke-width="1"/>
+                    <text x="70" y="112" fill="#94a3b8" font-size="10">id | name | email</text>
+                    <text x="70" y="128" fill="#94a3b8" font-size="10">1  | John | j@mail.com</text>
+
+                    <!-- Table 2 -->
+                    <rect x="240" y="60" width="160" height="80" rx="8" fill="rgba(16, 185, 129, 0.2)" stroke="#10b981"/>
+                    <text x="320" y="85" text-anchor="middle" fill="#10b981" font-weight="bold" font-size="12">Table: Orders</text>
+                    <line x1="250" y1="95" x2="390" y2="95" stroke="#10b981" stroke-width="1"/>
+                    <text x="260" y="112" fill="#94a3b8" font-size="10">order_id | user_id</text>
+                    <text x="260" y="128" fill="#94a3b8" font-size="10">101      | 1</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Section 2: SQL Basics -->
+        <div class="section" id="sql-basics">
+            <div class="section-number">2</div>
+            <h2><span class="emoji">📝</span> What is SQL?</h2>
+
+            <div class="info-box purple">
+                <strong>SQL = Structured Query Language</strong><br>
+                A programming language used to interact with relational databases.
+                It is used to perform CRUD operations.
+            </div>
+
+            <h3>CRUD Operations</h3>
+            <div class="diagram">
+                <svg width="500" height="100" viewBox="0 0 500 100">
+                    <rect x="20" y="25" width="100" height="50" rx="8" fill="#10b981"/>
+                    <text x="70" y="45" text-anchor="middle" fill="white" font-weight="bold" font-size="11">CREATE</text>
+                    <text x="70" y="62" text-anchor="middle" fill="#c8f7c5" font-size="9">INSERT</text>
+
+                    <rect x="140" y="25" width="100" height="50" rx="8" fill="#3b82f6"/>
+                    <text x="190" y="45" text-anchor="middle" fill="white" font-weight="bold" font-size="11">READ</text>
+                    <text x="190" y="62" text-anchor="middle" fill="#bfdbfe" font-size="9">SELECT</text>
+
+                    <rect x="260" y="25" width="100" height="50" rx="8" fill="#f59e0b"/>
+                    <text x="310" y="45" text-anchor="middle" fill="white" font-weight="bold" font-size="11">UPDATE</text>
+                    <text x="310" y="62" text-anchor="middle" fill="#fef3c7" font-size="9">UPDATE</text>
+
+                    <rect x="380" y="25" width="100" height="50" rx="8" fill="#ef4444"/>
+                    <text x="430" y="45" text-anchor="middle" fill="white" font-weight="bold" font-size="11">DELETE</text>
+                    <text x="430" y="62" text-anchor="middle" fill="#fecaca" font-size="9">DELETE</text>
+                </svg>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Note:</strong> SQL keywords are NOT case sensitive.<br>
+                <code>SELECT</code> is the same as <code>select</code>
+            </div>
+
+            <h3>SQL vs MySQL</h3>
+            <table class="data-table">
+                <tr>
+                    <th>SQL</th>
+                    <th>MySQL</th>
+                </tr>
+                <tr>
+                    <td>A language (Structured Query Language)</td>
+                    <td>A RDBMS software (Database system)</td>
+                </tr>
+                <tr>
+                    <td>Used to write queries</td>
+                    <td>Uses SQL to interact with data</td>
+                </tr>
+                <tr>
+                    <td>Standard for all RDBMS</td>
+                    <td>Open source, widely used</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 3: Data Types -->
+        <div class="section" id="datatypes">
+            <div class="section-number">3</div>
+            <h2><span class="emoji">📊</span> SQL Data Types</h2>
+
+            <p>Data types define the kind of data that can be stored in a column.</p>
+
+            <table class="data-table">
+                <tr>
+                    <th>Data Type</th>
+                    <th>Description</th>
+                    <th>Usage</th>
+                </tr>
+                <tr>
+                    <td><span class="highlight">CHAR(n)</span></td>
+                    <td>Fixed length string (0-255)</td>
+                    <td>CHAR(50)</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">VARCHAR(n)</span></td>
+                    <td>Variable length string (0-255)</td>
+                    <td>VARCHAR(100)</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">INT</span></td>
+                    <td>Integer (-2B to +2B)</td>
+                    <td>INT</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">BIGINT</span></td>
+                    <td>Large integer</td>
+                    <td>BIGINT</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">FLOAT</span></td>
+                    <td>Decimal (precision 23 digits)</td>
+                    <td>FLOAT</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">DOUBLE</span></td>
+                    <td>Decimal (precision 24-53 digits)</td>
+                    <td>DOUBLE</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">BOOLEAN</span></td>
+                    <td>True/False (0 or 1)</td>
+                    <td>BOOLEAN</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">DATE</span></td>
+                    <td>Date (YYYY-MM-DD)</td>
+                    <td>DATE</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">TIME</span></td>
+                    <td>Time (HH:MM:SS)</td>
+                    <td>TIME</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">BLOB</span></td>
+                    <td>Binary Large Object</td>
+                    <td>BLOB(1000)</td>
+                </tr>
+            </table>
+
+            <div class="info-box blue">
+                <strong>CHAR vs VARCHAR:</strong><br>
+                • CHAR is for <strong>fixed length</strong> strings (always uses full space)<br>
+                • VARCHAR is for <strong>variable length</strong> strings (uses only needed space)<br>
+                • Use VARCHAR for efficiency in most cases!
+            </div>
+
+            <h3>Signed vs Unsigned</h3>
+            <div class="code-block">
+<span class="comment">-- TINYINT Signed: -128 to 127</span>
+<span class="comment">-- TINYINT UNSIGNED: 0 to 255</span>
+
+<span class="keyword">CREATE TABLE</span> <span class="table-name">products</span> (
+    <span class="column">age</span> <span class="keyword">TINYINT UNSIGNED</span>,  <span class="comment">-- Only positive values</span>
+    <span class="column">quantity</span> <span class="keyword">INT UNSIGNED</span>
+);</div>
+        </div>
+
+        <!-- Section 4: Types of SQL Commands -->
+        <div class="section" id="commands">
+            <div class="section-number">4</div>
+            <h2><span class="emoji">⚡</span> Types of SQL Commands</h2>
+
+            <div class="diagram">
+                <svg width="550" height="320" viewBox="0 0 550 320">
+                    <!-- DDL -->
+                    <rect x="20" y="20" width="240" height="80" rx="10" fill="rgba(124, 58, 237, 0.2)" stroke="#7c3aed" stroke-width="2"/>
+                    <text x="140" y="45" text-anchor="middle" fill="#7c3aed" font-weight="bold" font-size="13">DDL - Data Definition</text>
+                    <text x="140" y="70" text-anchor="middle" fill="#94a3b8" font-size="11">CREATE, ALTER, DROP, TRUNCATE, RENAME</text>
+                    <text x="140" y="88" text-anchor="middle" fill="#666" font-size="10">Define database structure</text>
+
+                    <!-- DML -->
+                    <rect x="290" y="20" width="240" height="80" rx="10" fill="rgba(16, 185, 129, 0.2)" stroke="#10b981" stroke-width="2"/>
+                    <text x="410" y="45" text-anchor="middle" fill="#10b981" font-weight="bold" font-size="13">DML - Data Manipulation</text>
+                    <text x="410" y="70" text-anchor="middle" fill="#94a3b8" font-size="11">INSERT, UPDATE, DELETE</text>
+                    <text x="410" y="88" text-anchor="middle" fill="#666" font-size="10">Modify data in tables</text>
+
+                    <!-- DQL -->
+                    <rect x="20" y="120" width="240" height="80" rx="10" fill="rgba(0, 212, 255, 0.2)" stroke="#00d4ff" stroke-width="2"/>
+                    <text x="140" y="145" text-anchor="middle" fill="#00d4ff" font-weight="bold" font-size="13">DQL - Data Query</text>
+                    <text x="140" y="170" text-anchor="middle" fill="#94a3b8" font-size="11">SELECT</text>
+                    <text x="140" y="188" text-anchor="middle" fill="#666" font-size="10">Retrieve data from database</text>
+
+                    <!-- DCL -->
+                    <rect x="290" y="120" width="240" height="80" rx="10" fill="rgba(244, 114, 182, 0.2)" stroke="#f472b6" stroke-width="2"/>
+                    <text x="410" y="145" text-anchor="middle" fill="#f472b6" font-weight="bold" font-size="13">DCL - Data Control</text>
+                    <text x="410" y="170" text-anchor="middle" fill="#94a3b8" font-size="11">GRANT, REVOKE</text>
+                    <text x="410" y="188" text-anchor="middle" fill="#666" font-size="10">Control access permissions</text>
+
+                    <!-- TCL -->
+                    <rect x="155" y="220" width="240" height="80" rx="10" fill="rgba(245, 158, 11, 0.2)" stroke="#f59e0b" stroke-width="2"/>
+                    <text x="275" y="245" text-anchor="middle" fill="#f59e0b" font-weight="bold" font-size="13">TCL - Transaction Control</text>
+                    <text x="275" y="270" text-anchor="middle" fill="#94a3b8" font-size="11">COMMIT, ROLLBACK, SAVEPOINT</text>
+                    <text x="275" y="288" text-anchor="middle" fill="#666" font-size="10">Manage transactions</text>
+                </svg>
+            </div>
+
+            <table class="data-table">
+                <tr>
+                    <th>Command Type</th>
+                    <th>Commands</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><span class="highlight">DDL</span></td>
+                    <td>CREATE, ALTER, DROP, TRUNCATE, RENAME</td>
+                    <td>Define/modify database structure</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">DML</span></td>
+                    <td>INSERT, UPDATE, DELETE</td>
+                    <td>Manipulate data in tables</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">DQL</span></td>
+                    <td>SELECT</td>
+                    <td>Query/retrieve data</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">DCL</span></td>
+                    <td>GRANT, REVOKE</td>
+                    <td>Control user permissions</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">TCL</span></td>
+                    <td>COMMIT, ROLLBACK, SAVEPOINT</td>
+                    <td>Manage transactions</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 5: Database Queries -->
+        <div class="section" id="database-queries">
+            <div class="section-number">5</div>
+            <h2><span class="emoji">🗃️</span> Database Queries</h2>
+
+            <div class="code-block">
+<span class="comment">-- Create a new database</span>
+<span class="keyword">CREATE DATABASE</span> <span class="table-name">school</span>;
+
+<span class="comment">-- Create database if it doesn't exist</span>
+<span class="keyword">CREATE DATABASE IF NOT EXISTS</span> <span class="table-name">school</span>;
+
+<span class="comment">-- Delete a database</span>
+<span class="keyword">DROP DATABASE</span> <span class="table-name">school</span>;
+
+<span class="comment">-- Delete database if it exists</span>
+<span class="keyword">DROP DATABASE IF EXISTS</span> <span class="table-name">school</span>;
+
+<span class="comment">-- Show all databases</span>
+<span class="keyword">SHOW DATABASES</span>;
+
+<span class="comment">-- Use a specific database</span>
+<span class="keyword">USE</span> <span class="table-name">school</span>;
+
+<span class="comment">-- Show all tables in current database</span>
+<span class="keyword">SHOW TABLES</span>;</div>
+        </div>
+
+        <!-- Section 6: Table Queries -->
+        <div class="section" id="table-queries">
+            <div class="section-number">6</div>
+            <h2><span class="emoji">📋</span> Table Queries</h2>
+
+            <h3>CREATE Table</h3>
+            <div class="code-block">
+<span class="keyword">CREATE TABLE</span> <span class="table-name">students</span> (
+    <span class="column">id</span> <span class="keyword">INT PRIMARY KEY</span>,
+    <span class="column">name</span> <span class="keyword">VARCHAR</span>(<span class="number">50</span>) <span class="keyword">NOT NULL</span>,
+    <span class="column">age</span> <span class="keyword">INT</span>,
+    <span class="column">city</span> <span class="keyword">VARCHAR</span>(<span class="number">30</span>) <span class="keyword">DEFAULT</span> <span class="string">'Unknown'</span>,
+    <span class="column">marks</span> <span class="keyword">DECIMAL</span>(<span class="number">5</span>,<span class="number">2</span>)
+);</div>
+
+            <h3>INSERT Data</h3>
+            <div class="code-block">
+<span class="comment">-- Insert single row</span>
+<span class="keyword">INSERT INTO</span> <span class="table-name">students</span> (<span class="column">id</span>, <span class="column">name</span>, <span class="column">age</span>, <span class="column">city</span>, <span class="column">marks</span>)
+<span class="keyword">VALUES</span> (<span class="number">1</span>, <span class="string">'Rahul'</span>, <span class="number">20</span>, <span class="string">'Delhi'</span>, <span class="number">85.5</span>);
+
+<span class="comment">-- Insert multiple rows</span>
+<span class="keyword">INSERT INTO</span> <span class="table-name">students</span> (<span class="column">id</span>, <span class="column">name</span>, <span class="column">age</span>, <span class="column">city</span>, <span class="column">marks</span>)
+<span class="keyword">VALUES</span>
+    (<span class="number">2</span>, <span class="string">'Priya'</span>, <span class="number">21</span>, <span class="string">'Mumbai'</span>, <span class="number">92.0</span>),
+    (<span class="number">3</span>, <span class="string">'Amit'</span>, <span class="number">19</span>, <span class="string">'Delhi'</span>, <span class="number">78.5</span>),
+    (<span class="number">4</span>, <span class="string">'Sara'</span>, <span class="number">22</span>, <span class="string">'Pune'</span>, <span class="number">88.0</span>);</div>
+
+            <h3>SELECT Data</h3>
+            <div class="code-block">
+<span class="comment">-- Select all columns</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>;
+
+<span class="comment">-- Select specific columns</span>
+<span class="keyword">SELECT</span> <span class="column">name</span>, <span class="column">marks</span> <span class="keyword">FROM</span> <span class="table-name">students</span>;
+
+<span class="comment">-- Select with alias</span>
+<span class="keyword">SELECT</span> <span class="column">name</span> <span class="keyword">AS</span> <span class="string">"Student Name"</span>, <span class="column">marks</span> <span class="keyword">AS</span> <span class="string">"Score"</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span>;</div>
+        </div>
+
+        <!-- Section 7: Keys -->
+        <div class="section" id="keys">
+            <div class="section-number">7</div>
+            <h2><span class="emoji">🔑</span> Keys in SQL</h2>
+
+            <div class="comparison-box">
+                <div class="compare-item" style="background: rgba(0, 212, 255, 0.1); border-color: rgba(0, 212, 255, 0.3);">
+                    <h4 style="color: #00d4ff;">Primary Key (PK)</h4>
+                    <p>• Uniquely identifies each row</p>
+                    <p>• Cannot be NULL</p>
+                    <p>• Only ONE per table</p>
+                    <p>• Must be unique</p>
+                </div>
+                <div class="compare-item" style="background: rgba(244, 114, 182, 0.1); border-color: rgba(244, 114, 182, 0.3);">
+                    <h4 style="color: #f472b6;">Foreign Key (FK)</h4>
+                    <p>• References PK of another table</p>
+                    <p>• Can have NULL values</p>
+                    <p>• Can have duplicates</p>
+                    <p>• Multiple FKs allowed</p>
+                </div>
+            </div>
+
+            <div class="diagram">
+                <svg width="550" height="200" viewBox="0 0 550 200">
+                    <!-- Students Table -->
+                    <rect x="30" y="30" width="200" height="140" rx="10" fill="rgba(0, 212, 255, 0.1)" stroke="#00d4ff" stroke-width="2"/>
+                    <text x="130" y="55" text-anchor="middle" fill="#00d4ff" font-weight="bold" font-size="13">Students</text>
+                    <line x1="40" y1="65" x2="220" y2="65" stroke="#00d4ff" stroke-width="1"/>
+
+                    <text x="50" y="90" fill="#f59e0b" font-size="11" font-weight="bold">🔑 student_id (PK)</text>
+                    <text x="50" y="115" fill="#94a3b8" font-size="11">name</text>
+                    <text x="50" y="140" fill="#94a3b8" font-size="11">city</text>
+
+                    <!-- Arrow -->
+                    <line x1="235" y1="90" x2="310" y2="90" stroke="#f472b6" stroke-width="2" stroke-dasharray="5"/>
+                    <polygon points="310,85 320,90 310,95" fill="#f472b6"/>
+                    <text x="275" y="80" text-anchor="middle" fill="#f472b6" font-size="10">References</text>
+
+                    <!-- Courses Table -->
+                    <rect x="320" y="30" width="200" height="140" rx="10" fill="rgba(244, 114, 182, 0.1)" stroke="#f472b6" stroke-width="2"/>
+                    <text x="420" y="55" text-anchor="middle" fill="#f472b6" font-weight="bold" font-size="13">Courses</text>
+                    <line x1="330" y1="65" x2="510" y2="65" stroke="#f472b6" stroke-width="1"/>
+
+                    <text x="340" y="90" fill="#f59e0b" font-size="11" font-weight="bold">🔗 student_id (FK)</text>
+                    <text x="340" y="115" fill="#94a3b8" font-size="11">course_name</text>
+                    <text x="340" y="140" fill="#94a3b8" font-size="11">grade</text>
+                </svg>
+            </div>
+
+            <div class="code-block">
+<span class="comment">-- Creating Primary Key</span>
+<span class="keyword">CREATE TABLE</span> <span class="table-name">students</span> (
+    <span class="column">student_id</span> <span class="keyword">INT PRIMARY KEY</span>,
+    <span class="column">name</span> <span class="keyword">VARCHAR</span>(<span class="number">50</span>)
+);
+
+<span class="comment">-- Creating Foreign Key</span>
+<span class="keyword">CREATE TABLE</span> <span class="table-name">courses</span> (
+    <span class="column">course_id</span> <span class="keyword">INT PRIMARY KEY</span>,
+    <span class="column">student_id</span> <span class="keyword">INT</span>,
+    <span class="column">course_name</span> <span class="keyword">VARCHAR</span>(<span class="number">50</span>),
+    <span class="keyword">FOREIGN KEY</span> (<span class="column">student_id</span>) <span class="keyword">REFERENCES</span> <span class="table-name">students</span>(<span class="column">student_id</span>)
+);</div>
+
+            <h3>Cascading for FK</h3>
+            <div class="code-block">
+<span class="comment">-- ON DELETE CASCADE: Delete child when parent deleted</span>
+<span class="comment">-- ON UPDATE CASCADE: Update child when parent updated</span>
+
+<span class="keyword">CREATE TABLE</span> <span class="table-name">orders</span> (
+    <span class="column">order_id</span> <span class="keyword">INT PRIMARY KEY</span>,
+    <span class="column">customer_id</span> <span class="keyword">INT</span>,
+    <span class="keyword">FOREIGN KEY</span> (<span class="column">customer_id</span>) <span class="keyword">REFERENCES</span> <span class="table-name">customers</span>(<span class="column">id</span>)
+        <span class="keyword">ON DELETE CASCADE</span>
+        <span class="keyword">ON UPDATE CASCADE</span>
+);</div>
+        </div>
+
+        <!-- Section 8: Constraints -->
+        <div class="section" id="constraints">
+            <div class="section-number">8</div>
+            <h2><span class="emoji">🔒</span> SQL Constraints</h2>
+
+            <p>Constraints are rules applied to columns to ensure data integrity.</p>
+
+            <table class="data-table">
+                <tr>
+                    <th>Constraint</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><span class="highlight">NOT NULL</span></td>
+                    <td>Column cannot have NULL value</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">UNIQUE</span></td>
+                    <td>All values in column must be different</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">PRIMARY KEY</span></td>
+                    <td>UNIQUE + NOT NULL (identifies each row)</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">FOREIGN KEY</span></td>
+                    <td>Links two tables together</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">DEFAULT</span></td>
+                    <td>Sets default value if none provided</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">CHECK</span></td>
+                    <td>Ensures values meet a specific condition</td>
+                </tr>
+            </table>
+
+            <div class="code-block">
+<span class="keyword">CREATE TABLE</span> <span class="table-name">employees</span> (
+    <span class="column">id</span> <span class="keyword">INT PRIMARY KEY</span>,
+    <span class="column">name</span> <span class="keyword">VARCHAR</span>(<span class="number">50</span>) <span class="keyword">NOT NULL</span>,
+    <span class="column">email</span> <span class="keyword">VARCHAR</span>(<span class="number">100</span>) <span class="keyword">UNIQUE</span>,
+    <span class="column">salary</span> <span class="keyword">DECIMAL</span>(<span class="number">10</span>,<span class="number">2</span>) <span class="keyword">DEFAULT</span> <span class="number">30000.00</span>,
+    <span class="column">age</span> <span class="keyword">INT CHECK</span>(<span class="column">age</span> >= <span class="number">18</span> <span class="keyword">AND</span> <span class="column">age</span> <= <span class="number">65</span>),
+    <span class="column">dept_id</span> <span class="keyword">INT</span>,
+    <span class="keyword">FOREIGN KEY</span>(<span class="column">dept_id</span>) <span class="keyword">REFERENCES</span> <span class="table-name">departments</span>(<span class="column">id</span>)
+);</div>
+        </div>
+
+        <!-- Section 9: SELECT & WHERE -->
+        <div class="section" id="select">
+            <div class="section-number">9</div>
+            <h2><span class="emoji">🔍</span> SELECT & WHERE Clause</h2>
+
+            <div class="code-block">
+<span class="comment">-- Basic SELECT</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>;
+
+<span class="comment">-- SELECT with WHERE condition</span>
+<span class="keyword">SELECT</span> <span class="column">name</span>, <span class="column">marks</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">marks</span> > <span class="number">80</span>;
+
+<span class="comment">-- Multiple conditions with AND</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">city</span> = <span class="string">'Delhi'</span> <span class="keyword">AND</span> <span class="column">marks</span> >= <span class="number">75</span>;
+
+<span class="comment">-- Multiple conditions with OR</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">city</span> = <span class="string">'Delhi'</span> <span class="keyword">OR</span> <span class="column">city</span> = <span class="string">'Mumbai'</span>;
+
+<span class="comment">-- NOT condition</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE NOT</span> <span class="column">city</span> = <span class="string">'Delhi'</span>;</div>
+        </div>
+
+        <!-- Section 10: Operators -->
+        <div class="section" id="operators">
+            <div class="section-number">10</div>
+            <h2><span class="emoji">⚙️</span> SQL Operators</h2>
+
+            <h3>Comparison Operators</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Operator</th>
+                    <th>Description</th>
+                    <th>Example</th>
+                </tr>
+                <tr><td>=</td><td>Equal to</td><td>WHERE age = 25</td></tr>
+                <tr><td>!= or <></td><td>Not equal</td><td>WHERE city != 'Delhi'</td></tr>
+                <tr><td>></td><td>Greater than</td><td>WHERE marks > 80</td></tr>
+                <tr><td><</td><td>Less than</td><td>WHERE age < 30</td></tr>
+                <tr><td>>=</td><td>Greater than or equal</td><td>WHERE marks >= 75</td></tr>
+                <tr><td><=</td><td>Less than or equal</td><td>WHERE age <= 25</td></tr>
+            </table>
+
+            <h3>Special Operators</h3>
+            <div class="code-block">
+<span class="comment">-- BETWEEN: Select range of values</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">marks</span> <span class="keyword">BETWEEN</span> <span class="number">70</span> <span class="keyword">AND</span> <span class="number">90</span>;
+
+<span class="comment">-- IN: Match any value in a list</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">city</span> <span class="keyword">IN</span> (<span class="string">'Delhi'</span>, <span class="string">'Mumbai'</span>, <span class="string">'Pune'</span>);
+
+<span class="comment">-- NOT IN: Exclude values in list</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">city</span> <span class="keyword">NOT IN</span> (<span class="string">'Delhi'</span>, <span class="string">'Mumbai'</span>);
+
+<span class="comment">-- IS NULL: Check for NULL values</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">email</span> <span class="keyword">IS NULL</span>;
+
+<span class="comment">-- IS NOT NULL</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">email</span> <span class="keyword">IS NOT NULL</span>;</div>
+
+            <h3>LIKE Operator (Pattern Matching)</h3>
+            <div class="info-box green">
+                <strong>Wildcards:</strong><br>
+                • <code>%</code> - Zero or more characters<br>
+                • <code>_</code> - Exactly one character
+            </div>
+
+            <div class="code-block">
+<span class="comment">-- Names starting with 'A'</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">name</span> <span class="keyword">LIKE</span> <span class="string">'A%'</span>;
+
+<span class="comment">-- Names ending with 'a'</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">name</span> <span class="keyword">LIKE</span> <span class="string">'%a'</span>;
+
+<span class="comment">-- Names containing 'am'</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">name</span> <span class="keyword">LIKE</span> <span class="string">'%am%'</span>;
+
+<span class="comment">-- Names with 'a' in second position</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">name</span> <span class="keyword">LIKE</span> <span class="string">'_a%'</span>;
+
+<span class="comment">-- Names with exactly 5 characters</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">name</span> <span class="keyword">LIKE</span> <span class="string">'_____'</span>;</div>
+        </div>
+
+        <!-- Section 11: ORDER BY, LIMIT, DISTINCT -->
+        <div class="section" id="clauses">
+            <div class="section-number">11</div>
+            <h2><span class="emoji">📊</span> ORDER BY, LIMIT, DISTINCT</h2>
+
+            <h3>ORDER BY - Sorting Results</h3>
+            <div class="code-block">
+<span class="comment">-- Sort by marks ascending (default)</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">ORDER BY</span> <span class="column">marks</span> <span class="keyword">ASC</span>;
+
+<span class="comment">-- Sort by marks descending</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">ORDER BY</span> <span class="column">marks</span> <span class="keyword">DESC</span>;
+
+<span class="comment">-- Sort by multiple columns</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">ORDER BY</span> <span class="column">city</span> <span class="keyword">ASC</span>, <span class="column">marks</span> <span class="keyword">DESC</span>;</div>
+
+            <h3>LIMIT - Restrict Number of Rows</h3>
+            <div class="code-block">
+<span class="comment">-- Get first 5 rows</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">LIMIT</span> <span class="number">5</span>;
+
+<span class="comment">-- Get top 3 students by marks</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">ORDER BY</span> <span class="column">marks</span> <span class="keyword">DESC</span>
+<span class="keyword">LIMIT</span> <span class="number">3</span>;
+
+<span class="comment">-- Pagination: Skip first 5, get next 5</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">LIMIT</span> <span class="number">5</span> <span class="keyword">OFFSET</span> <span class="number">5</span>;</div>
+
+            <h3>DISTINCT - Remove Duplicates</h3>
+            <div class="code-block">
+<span class="comment">-- Get unique cities</span>
+<span class="keyword">SELECT DISTINCT</span> <span class="column">city</span> <span class="keyword">FROM</span> <span class="table-name">students</span>;
+
+<span class="comment">-- Count unique cities</span>
+<span class="keyword">SELECT COUNT</span>(<span class="keyword">DISTINCT</span> <span class="column">city</span>) <span class="keyword">FROM</span> <span class="table-name">students</span>;</div>
+        </div>
+
+        <!-- Section 12: Aggregate Functions -->
+        <div class="section" id="aggregate">
+            <div class="section-number">12</div>
+            <h2><span class="emoji">📈</span> Aggregate Functions</h2>
+
+            <p>Aggregate functions perform calculations on a set of values and return a single result.</p>
+
+            <div class="diagram">
+                <svg width="550" height="100" viewBox="0 0 550 100">
+                    <rect x="20" y="25" width="90" height="50" rx="8" fill="#7c3aed"/>
+                    <text x="65" y="55" text-anchor="middle" fill="white" font-weight="bold" font-size="11">COUNT()</text>
+
+                    <rect x="130" y="25" width="90" height="50" rx="8" fill="#00d4ff"/>
+                    <text x="175" y="55" text-anchor="middle" fill="white" font-weight="bold" font-size="11">SUM()</text>
+
+                    <rect x="240" y="25" width="90" height="50" rx="8" fill="#10b981"/>
+                    <text x="285" y="55" text-anchor="middle" fill="white" font-weight="bold" font-size="11">AVG()</text>
+
+                    <rect x="350" y="25" width="90" height="50" rx="8" fill="#f59e0b"/>
+                    <text x="395" y="55" text-anchor="middle" fill="white" font-weight="bold" font-size="11">MAX()</text>
+
+                    <rect x="460" y="25" width="70" height="50" rx="8" fill="#ef4444"/>
+                    <text x="495" y="55" text-anchor="middle" fill="white" font-weight="bold" font-size="11">MIN()</text>
+                </svg>
+            </div>
+
+            <div class="code-block">
+<span class="comment">-- COUNT: Count number of rows</span>
+<span class="keyword">SELECT COUNT</span>(*) <span class="keyword">FROM</span> <span class="table-name">students</span>;
+<span class="keyword">SELECT COUNT</span>(<span class="column">marks</span>) <span class="keyword">FROM</span> <span class="table-name">students</span>;
+
+<span class="comment">-- SUM: Sum of all values</span>
+<span class="keyword">SELECT SUM</span>(<span class="column">marks</span>) <span class="keyword">FROM</span> <span class="table-name">students</span>;
+
+<span class="comment">-- AVG: Average of all values</span>
+<span class="keyword">SELECT AVG</span>(<span class="column">marks</span>) <span class="keyword">FROM</span> <span class="table-name">students</span>;
+
+<span class="comment">-- MAX: Maximum value</span>
+<span class="keyword">SELECT MAX</span>(<span class="column">marks</span>) <span class="keyword">FROM</span> <span class="table-name">students</span>;
+
+<span class="comment">-- MIN: Minimum value</span>
+<span class="keyword">SELECT MIN</span>(<span class="column">marks</span>) <span class="keyword">FROM</span> <span class="table-name">students</span>;
+
+<span class="comment">-- Multiple aggregates</span>
+<span class="keyword">SELECT</span>
+    <span class="keyword">COUNT</span>(*) <span class="keyword">AS</span> total_students,
+    <span class="keyword">AVG</span>(<span class="column">marks</span>) <span class="keyword">AS</span> average_marks,
+    <span class="keyword">MAX</span>(<span class="column">marks</span>) <span class="keyword">AS</span> highest_marks,
+    <span class="keyword">MIN</span>(<span class="column">marks</span>) <span class="keyword">AS</span> lowest_marks
+<span class="keyword">FROM</span> <span class="table-name">students</span>;</div>
+        </div>
+
+        <!-- Section 13: GROUP BY & HAVING -->
+        <div class="section" id="groupby">
+            <div class="section-number">13</div>
+            <h2><span class="emoji">📊</span> GROUP BY & HAVING</h2>
+
+            <div class="info-box blue">
+                <strong>GROUP BY:</strong> Groups rows with same values into summary rows.<br>
+                <strong>HAVING:</strong> Filters groups (like WHERE but for groups).
+            </div>
+
+            <div class="code-block">
+<span class="comment">-- Count students in each city</span>
+<span class="keyword">SELECT</span> <span class="column">city</span>, <span class="keyword">COUNT</span>(*) <span class="keyword">AS</span> student_count
+<span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">GROUP BY</span> <span class="column">city</span>;
+
+<span class="comment">-- Average marks by city</span>
+<span class="keyword">SELECT</span> <span class="column">city</span>, <span class="keyword">AVG</span>(<span class="column">marks</span>) <span class="keyword">AS</span> avg_marks
+<span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">GROUP BY</span> <span class="column">city</span>;
+
+<span class="comment">-- Max marks by city where max > 90</span>
+<span class="keyword">SELECT</span> <span class="column">city</span>, <span class="keyword">MAX</span>(<span class="column">marks</span>) <span class="keyword">AS</span> max_marks
+<span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">GROUP BY</span> <span class="column">city</span>
+<span class="keyword">HAVING</span> <span class="keyword">MAX</span>(<span class="column">marks</span>) > <span class="number">90</span>;</div>
+
+            <h3>Complete Query Order</h3>
+            <div class="code-block">
+<span class="keyword">SELECT</span> <span class="column">column(s)</span>
+<span class="keyword">FROM</span> <span class="table-name">table_name</span>
+<span class="keyword">WHERE</span> <span class="column">condition</span>           <span class="comment">-- Filter rows BEFORE grouping</span>
+<span class="keyword">GROUP BY</span> <span class="column">column(s)</span>        <span class="comment">-- Group the data</span>
+<span class="keyword">HAVING</span> <span class="column">condition</span>          <span class="comment">-- Filter groups AFTER grouping</span>
+<span class="keyword">ORDER BY</span> <span class="column">column(s)</span>        <span class="comment">-- Sort the results</span>
+<span class="keyword">LIMIT</span> <span class="number">number</span>;              <span class="comment">-- Limit results</span></div>
+
+            <div class="warning-box">
+                <strong>⚠️ WHERE vs HAVING:</strong><br>
+                • <strong>WHERE</strong> - Filters rows BEFORE grouping (can't use aggregate functions)<br>
+                • <strong>HAVING</strong> - Filters groups AFTER grouping (can use aggregate functions)
+            </div>
+        </div>
+
+        <!-- Section 14: UPDATE & DELETE -->
+        <div class="section" id="update-delete">
+            <div class="section-number">14</div>
+            <h2><span class="emoji">✏️</span> UPDATE & DELETE</h2>
+
+            <h3>UPDATE - Modify Data</h3>
+            <div class="code-block">
+<span class="comment">-- Update single column</span>
+<span class="keyword">UPDATE</span> <span class="table-name">students</span>
+<span class="keyword">SET</span> <span class="column">marks</span> = <span class="number">95</span>
+<span class="keyword">WHERE</span> <span class="column">id</span> = <span class="number">1</span>;
+
+<span class="comment">-- Update multiple columns</span>
+<span class="keyword">UPDATE</span> <span class="table-name">students</span>
+<span class="keyword">SET</span> <span class="column">marks</span> = <span class="number">88</span>, <span class="column">city</span> = <span class="string">'Bangalore'</span>
+<span class="keyword">WHERE</span> <span class="column">name</span> = <span class="string">'Rahul'</span>;
+
+<span class="comment">-- Update with calculation</span>
+<span class="keyword">UPDATE</span> <span class="table-name">students</span>
+<span class="keyword">SET</span> <span class="column">marks</span> = <span class="column">marks</span> + <span class="number">5</span>
+<span class="keyword">WHERE</span> <span class="column">city</span> = <span class="string">'Delhi'</span>;</div>
+
+            <h3>DELETE - Remove Data</h3>
+            <div class="code-block">
+<span class="comment">-- Delete specific row</span>
+<span class="keyword">DELETE FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">id</span> = <span class="number">5</span>;
+
+<span class="comment">-- Delete multiple rows</span>
+<span class="keyword">DELETE FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">marks</span> < <span class="number">40</span>;
+
+<span class="comment">-- Delete ALL rows (table structure remains)</span>
+<span class="keyword">DELETE FROM</span> <span class="table-name">students</span>;
+
+<span class="comment">-- TRUNCATE - Delete all rows faster (resets auto-increment)</span>
+<span class="keyword">TRUNCATE TABLE</span> <span class="table-name">students</span>;</div>
+
+            <div class="warning-box">
+                <strong>⚠️ Always use WHERE with UPDATE/DELETE!</strong><br>
+                Without WHERE, ALL rows will be affected!
+            </div>
+        </div>
+
+        <!-- Section 15: ALTER Table -->
+        <div class="section" id="alter">
+            <div class="section-number">15</div>
+            <h2><span class="emoji">🔧</span> ALTER Table</h2>
+
+            <div class="code-block">
+<span class="comment">-- ADD new column</span>
+<span class="keyword">ALTER TABLE</span> <span class="table-name">students</span>
+<span class="keyword">ADD COLUMN</span> <span class="column">email</span> <span class="keyword">VARCHAR</span>(<span class="number">100</span>);
+
+<span class="comment">-- DROP column</span>
+<span class="keyword">ALTER TABLE</span> <span class="table-name">students</span>
+<span class="keyword">DROP COLUMN</span> <span class="column">email</span>;
+
+<span class="comment">-- MODIFY column (change datatype/constraint)</span>
+<span class="keyword">ALTER TABLE</span> <span class="table-name">students</span>
+<span class="keyword">MODIFY COLUMN</span> <span class="column">name</span> <span class="keyword">VARCHAR</span>(<span class="number">100</span>) <span class="keyword">NOT NULL</span>;
+
+<span class="comment">-- RENAME column</span>
+<span class="keyword">ALTER TABLE</span> <span class="table-name">students</span>
+<span class="keyword">CHANGE COLUMN</span> <span class="column">marks</span> <span class="column">score</span> <span class="keyword">DECIMAL</span>(<span class="number">5</span>,<span class="number">2</span>);
+
+<span class="comment">-- RENAME table</span>
+<span class="keyword">ALTER TABLE</span> <span class="table-name">students</span>
+<span class="keyword">RENAME TO</span> <span class="table-name">student_records</span>;
+
+<span class="comment">-- DROP table</span>
+<span class="keyword">DROP TABLE</span> <span class="table-name">students</span>;
+
+<span class="comment">-- DROP table if exists</span>
+<span class="keyword">DROP TABLE IF EXISTS</span> <span class="table-name">students</span>;</div>
+        </div>
+
+        <!-- Section 16: Joins Overview -->
+        <div class="section" id="joins">
+            <div class="section-number">16</div>
+            <h2><span class="emoji">🔗</span> SQL Joins - Overview</h2>
+
+            <p>Joins are used to <span class="highlight">combine rows from two or more tables</span> based on a related column.</p>
+
+            <div class="diagram">
+                <svg width="550" height="200" viewBox="0 0 550 200">
+                    <!-- Inner Join -->
+                    <g transform="translate(30, 30)">
+                        <circle cx="45" cy="50" r="40" fill="rgba(0, 212, 255, 0.3)" stroke="#00d4ff"/>
+                        <circle cx="85" cy="50" r="40" fill="rgba(244, 114, 182, 0.3)" stroke="#f472b6"/>
+                        <text x="65" y="55" text-anchor="middle" fill="white" font-size="10" font-weight="bold">∩</text>
+                        <text x="65" y="115" text-anchor="middle" fill="#94a3b8" font-size="11">INNER JOIN</text>
+                    </g>
+
+                    <!-- Left Join -->
+                    <g transform="translate(170, 30)">
+                        <circle cx="45" cy="50" r="40" fill="rgba(0, 212, 255, 0.5)" stroke="#00d4ff"/>
+                        <circle cx="85" cy="50" r="40" fill="rgba(244, 114, 182, 0.2)" stroke="#f472b6"/>
+                        <text x="65" y="115" text-anchor="middle" fill="#94a3b8" font-size="11">LEFT JOIN</text>
+                    </g>
+
+                    <!-- Right Join -->
+                    <g transform="translate(310, 30)">
+                        <circle cx="45" cy="50" r="40" fill="rgba(0, 212, 255, 0.2)" stroke="#00d4ff"/>
+                        <circle cx="85" cy="50" r="40" fill="rgba(244, 114, 182, 0.5)" stroke="#f472b6"/>
+                        <text x="65" y="115" text-anchor="middle" fill="#94a3b8" font-size="11">RIGHT JOIN</text>
+                    </g>
+
+                    <!-- Full Join -->
+                    <g transform="translate(450, 30)">
+                        <circle cx="45" cy="50" r="40" fill="rgba(0, 212, 255, 0.5)" stroke="#00d4ff"/>
+                        <circle cx="85" cy="50" r="40" fill="rgba(244, 114, 182, 0.5)" stroke="#f472b6"/>
+                        <text x="65" y="115" text-anchor="middle" fill="#94a3b8" font-size="11">FULL JOIN</text>
+                    </g>
+
+                    <!-- Legend -->
+                    <text x="275" y="180" text-anchor="middle" fill="#00d4ff" font-size="10">● Table A</text>
+                    <text x="275" y="195" text-anchor="middle" fill="#f472b6" font-size="10">● Table B</text>
+                </svg>
+            </div>
+
+            <table class="data-table">
+                <tr>
+                    <th>Join Type</th>
+                    <th>Returns</th>
+                </tr>
+                <tr>
+                    <td><span class="highlight">INNER JOIN</span></td>
+                    <td>Only matching rows from both tables</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">LEFT JOIN</span></td>
+                    <td>All from left table + matching from right</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">RIGHT JOIN</span></td>
+                    <td>All from right table + matching from left</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">FULL JOIN</span></td>
+                    <td>All rows from both tables</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">CROSS JOIN</span></td>
+                    <td>Cartesian product (all combinations)</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">SELF JOIN</span></td>
+                    <td>Table joined with itself</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 17: Inner Join -->
+        <div class="section" id="inner-join">
+            <div class="section-number">17</div>
+            <h2><span class="emoji">🎯</span> INNER JOIN</h2>
+
+            <p>Returns only the rows that have <span class="highlight">matching values in both tables</span>.</p>
+
+            <div class="code-block">
+<span class="comment">-- Sample tables: students (id, name) and courses (student_id, course_name)</span>
+
+<span class="keyword">SELECT</span> <span class="table-name">students</span>.<span class="column">name</span>, <span class="table-name">courses</span>.<span class="column">course_name</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">INNER JOIN</span> <span class="table-name">courses</span>
+<span class="keyword">ON</span> <span class="table-name">students</span>.<span class="column">id</span> = <span class="table-name">courses</span>.<span class="column">student_id</span>;
+
+<span class="comment">-- Using table aliases</span>
+<span class="keyword">SELECT</span> s.<span class="column">name</span>, c.<span class="column">course_name</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span> <span class="keyword">AS</span> s
+<span class="keyword">INNER JOIN</span> <span class="table-name">courses</span> <span class="keyword">AS</span> c
+<span class="keyword">ON</span> s.<span class="column">id</span> = c.<span class="column">student_id</span>;</div>
+
+            <div class="diagram">
+                <svg width="500" height="180" viewBox="0 0 500 180">
+                    <!-- Students Table -->
+                    <rect x="20" y="20" width="180" height="130" rx="8" fill="rgba(0, 212, 255, 0.1)" stroke="#00d4ff"/>
+                    <text x="110" y="45" text-anchor="middle" fill="#00d4ff" font-weight="bold" font-size="12">students</text>
+                    <line x1="30" y1="55" x2="190" y2="55" stroke="#00d4ff"/>
+                    <text x="40" y="75" fill="#94a3b8" font-size="10">id | name</text>
+                    <text x="40" y="95" fill="#10b981" font-size="10">1  | Alice</text>
+                    <text x="40" y="115" fill="#10b981" font-size="10">2  | Bob</text>
+                    <text x="40" y="135" fill="#666" font-size="10">3  | Carol</text>
+
+                    <!-- Result -->
+                    <rect x="250" y="40" width="230" height="90" rx="8" fill="rgba(16, 185, 129, 0.1)" stroke="#10b981" stroke-width="2"/>
+                    <text x="365" y="65" text-anchor="middle" fill="#10b981" font-weight="bold" font-size="12">Result (INNER JOIN)</text>
+                    <line x1="260" y1="75" x2="470" y2="75" stroke="#10b981"/>
+                    <text x="270" y="95" fill="#94a3b8" font-size="10">name   | course</text>
+                    <text x="270" y="115" fill="#10b981" font-size="10">Alice  | Math</text>
+
+                    <!-- Arrow -->
+                    <line x1="205" y1="80" x2="245" y2="80" stroke="#10b981" stroke-width="2"/>
+                    <polygon points="245,75 255,80 245,85" fill="#10b981"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Section 18: Outer Joins -->
+        <div class="section" id="outer-joins">
+            <div class="section-number">18</div>
+            <h2><span class="emoji">↔️</span> LEFT, RIGHT & FULL JOIN</h2>
+
+            <h3>LEFT JOIN</h3>
+            <div class="info-box blue">
+                Returns <strong>ALL rows from the left table</strong> and matching rows from right table.
+                Non-matching rows get NULL.
+            </div>
+
+            <div class="code-block">
+<span class="keyword">SELECT</span> s.<span class="column">name</span>, c.<span class="column">course_name</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span> s
+<span class="keyword">LEFT JOIN</span> <span class="table-name">courses</span> c
+<span class="keyword">ON</span> s.<span class="column">id</span> = c.<span class="column">student_id</span>;</div>
+
+            <div class="result">Alice | Math, Bob | NULL, Carol | NULL</div>
+
+            <h3>RIGHT JOIN</h3>
+            <div class="info-box pink">
+                Returns <strong>ALL rows from the right table</strong> and matching rows from left table.
+            </div>
+
+            <div class="code-block">
+<span class="keyword">SELECT</span> s.<span class="column">name</span>, c.<span class="column">course_name</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span> s
+<span class="keyword">RIGHT JOIN</span> <span class="table-name">courses</span> c
+<span class="keyword">ON</span> s.<span class="column">id</span> = c.<span class="column">student_id</span>;</div>
+
+            <h3>FULL OUTER JOIN</h3>
+            <div class="info-box purple">
+                Returns <strong>ALL rows from both tables</strong>. Non-matching rows get NULL.
+                <br><em>Note: MySQL doesn't support FULL JOIN directly - use UNION of LEFT and RIGHT.</em>
+            </div>
+
+            <div class="code-block">
+<span class="comment">-- FULL JOIN in MySQL (using UNION)</span>
+<span class="keyword">SELECT</span> s.<span class="column">name</span>, c.<span class="column">course_name</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span> s
+<span class="keyword">LEFT JOIN</span> <span class="table-name">courses</span> c <span class="keyword">ON</span> s.<span class="column">id</span> = c.<span class="column">student_id</span>
+
+<span class="keyword">UNION</span>
+
+<span class="keyword">SELECT</span> s.<span class="column">name</span>, c.<span class="column">course_name</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span> s
+<span class="keyword">RIGHT JOIN</span> <span class="table-name">courses</span> c <span class="keyword">ON</span> s.<span class="column">id</span> = c.<span class="column">student_id</span>;</div>
+
+            <h3>Exclusive Joins</h3>
+            <div class="code-block">
+<span class="comment">-- LEFT EXCLUSIVE: Rows in left table ONLY (not in right)</span>
+<span class="keyword">SELECT</span> s.<span class="column">name</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span> s
+<span class="keyword">LEFT JOIN</span> <span class="table-name">courses</span> c <span class="keyword">ON</span> s.<span class="column">id</span> = c.<span class="column">student_id</span>
+<span class="keyword">WHERE</span> c.<span class="column">student_id</span> <span class="keyword">IS NULL</span>;
+
+<span class="comment">-- RIGHT EXCLUSIVE: Rows in right table ONLY (not in left)</span>
+<span class="keyword">SELECT</span> c.<span class="column">course_name</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span> s
+<span class="keyword">RIGHT JOIN</span> <span class="table-name">courses</span> c <span class="keyword">ON</span> s.<span class="column">id</span> = c.<span class="column">student_id</span>
+<span class="keyword">WHERE</span> s.<span class="column">id</span> <span class="keyword">IS NULL</span>;</div>
+        </div>
+
+        <!-- Section 19: Self & Cross Join -->
+        <div class="section" id="self-cross">
+            <div class="section-number">19</div>
+            <h2><span class="emoji">🔄</span> SELF JOIN & CROSS JOIN</h2>
+
+            <h3>SELF JOIN</h3>
+            <p>A table joined with itself. Used to find relationships within the same table.</p>
+
+            <div class="code-block">
+<span class="comment">-- Employees table: id, name, manager_id</span>
+<span class="comment">-- Find employee and their manager name</span>
+
+<span class="keyword">SELECT</span>
+    e1.<span class="column">name</span> <span class="keyword">AS</span> <span class="string">Employee</span>,
+    e2.<span class="column">name</span> <span class="keyword">AS</span> <span class="string">Manager</span>
+<span class="keyword">FROM</span> <span class="table-name">employees</span> e1
+<span class="keyword">JOIN</span> <span class="table-name">employees</span> e2
+<span class="keyword">ON</span> e1.<span class="column">manager_id</span> = e2.<span class="column">id</span>;</div>
+
+            <h3>CROSS JOIN</h3>
+            <p>Returns Cartesian product - every row from table A combined with every row from table B.</p>
+
+            <div class="code-block">
+<span class="comment">-- Students: Alice, Bob | Courses: Math, Science</span>
+<span class="comment">-- Result: 2 × 2 = 4 combinations</span>
+
+<span class="keyword">SELECT</span> s.<span class="column">name</span>, c.<span class="column">course_name</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span> s
+<span class="keyword">CROSS JOIN</span> <span class="table-name">courses</span> c;</div>
+
+            <div class="result">
+Alice | Math, Alice | Science, Bob | Math, Bob | Science
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Warning:</strong> Cross join can produce HUGE result sets!<br>
+                100 rows × 100 rows = 10,000 rows
+            </div>
+        </div>
+
+        <!-- Section 20: Set Operations -->
+        <div class="section" id="set-ops">
+            <div class="section-number">20</div>
+            <h2><span class="emoji">∪</span> Set Operations</h2>
+
+            <p>Combine results from multiple SELECT statements.</p>
+
+            <div class="diagram">
+                <svg width="500" height="100" viewBox="0 0 500 100">
+                    <rect x="20" y="25" width="100" height="50" rx="8" fill="#7c3aed"/>
+                    <text x="70" y="55" text-anchor="middle" fill="white" font-weight="bold" font-size="11">UNION</text>
+
+                    <rect x="140" y="25" width="100" height="50" rx="8" fill="#00d4ff"/>
+                    <text x="190" y="55" text-anchor="middle" fill="white" font-weight="bold" font-size="11">UNION ALL</text>
+
+                    <rect x="260" y="25" width="100" height="50" rx="8" fill="#10b981"/>
+                    <text x="310" y="55" text-anchor="middle" fill="white" font-weight="bold" font-size="11">INTERSECT</text>
+
+                    <rect x="380" y="25" width="100" height="50" rx="8" fill="#f59e0b"/>
+                    <text x="430" y="55" text-anchor="middle" fill="white" font-weight="bold" font-size="11">EXCEPT</text>
+                </svg>
+            </div>
+
+            <div class="code-block">
+<span class="comment">-- UNION: Combine results, remove duplicates</span>
+<span class="keyword">SELECT</span> <span class="column">name</span> <span class="keyword">FROM</span> <span class="table-name">customers</span>
+<span class="keyword">UNION</span>
+<span class="keyword">SELECT</span> <span class="column">name</span> <span class="keyword">FROM</span> <span class="table-name">suppliers</span>;
+
+<span class="comment">-- UNION ALL: Combine results, keep duplicates</span>
+<span class="keyword">SELECT</span> <span class="column">name</span> <span class="keyword">FROM</span> <span class="table-name">customers</span>
+<span class="keyword">UNION ALL</span>
+<span class="keyword">SELECT</span> <span class="column">name</span> <span class="keyword">FROM</span> <span class="table-name">suppliers</span>;
+
+<span class="comment">-- INTERSECT: Only common rows</span>
+<span class="keyword">SELECT</span> <span class="column">name</span> <span class="keyword">FROM</span> <span class="table-name">customers</span>
+<span class="keyword">INTERSECT</span>
+<span class="keyword">SELECT</span> <span class="column">name</span> <span class="keyword">FROM</span> <span class="table-name">suppliers</span>;
+
+<span class="comment">-- EXCEPT (MINUS): Rows in first but not in second</span>
+<span class="keyword">SELECT</span> <span class="column">name</span> <span class="keyword">FROM</span> <span class="table-name">customers</span>
+<span class="keyword">EXCEPT</span>
+<span class="keyword">SELECT</span> <span class="column">name</span> <span class="keyword">FROM</span> <span class="table-name">suppliers</span>;</div>
+
+            <div class="tip-box">
+                <strong>Requirements for Set Operations:</strong><br>
+                • Same number of columns in both SELECTs<br>
+                • Columns must have compatible data types<br>
+                • Columns should be in same order
+            </div>
+        </div>
+
+        <!-- Section 21: Subqueries -->
+        <div class="section" id="subqueries">
+            <div class="section-number">21</div>
+            <h2><span class="emoji">📦</span> Subqueries (Nested Queries)</h2>
+
+            <p>A subquery is a <span class="highlight">query within another query</span>. The inner query runs first.</p>
+
+            <div class="code-block">
+<span class="comment">-- Find students who scored more than average</span>
+<span class="keyword">SELECT</span> <span class="column">name</span>, <span class="column">marks</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">marks</span> > (
+    <span class="keyword">SELECT AVG</span>(<span class="column">marks</span>) <span class="keyword">FROM</span> <span class="table-name">students</span>
+);
+
+<span class="comment">-- Find students who have enrolled in courses</span>
+<span class="keyword">SELECT</span> <span class="column">name</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">id</span> <span class="keyword">IN</span> (
+    <span class="keyword">SELECT</span> <span class="column">student_id</span> <span class="keyword">FROM</span> <span class="table-name">courses</span>
+);
+
+<span class="comment">-- Subquery in FROM clause</span>
+<span class="keyword">SELECT</span> <span class="keyword">MAX</span>(<span class="column">marks</span>)
+<span class="keyword">FROM</span> (
+    <span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">students</span>
+    <span class="keyword">WHERE</span> <span class="column">city</span> = <span class="string">'Delhi'</span>
+) <span class="keyword">AS</span> <span class="table-name">delhi_students</span>;
+
+<span class="comment">-- Find students with even roll numbers</span>
+<span class="keyword">SELECT</span> <span class="column">name</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">id</span> <span class="keyword">IN</span> (
+    <span class="keyword">SELECT</span> <span class="column">id</span> <span class="keyword">FROM</span> <span class="table-name">students</span>
+    <span class="keyword">WHERE</span> <span class="column">id</span> % <span class="number">2</span> = <span class="number">0</span>
+);</div>
+        </div>
+
+        <!-- Section 22: Views -->
+        <div class="section" id="views">
+            <div class="section-number">22</div>
+            <h2><span class="emoji">👁️</span> SQL Views</h2>
+
+            <div class="info-box green">
+                A <strong>View</strong> is a virtual table based on the result of a SQL query.
+                It doesn't store data - it shows up-to-date data from base tables every time queried.
+            </div>
+
+            <div class="code-block">
+<span class="comment">-- Create a view</span>
+<span class="keyword">CREATE VIEW</span> <span class="table-name">top_students</span> <span class="keyword">AS</span>
+<span class="keyword">SELECT</span> <span class="column">name</span>, <span class="column">marks</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">marks</span> > <span class="number">80</span>
+<span class="keyword">ORDER BY</span> <span class="column">marks</span> <span class="keyword">DESC</span>;
+
+<span class="comment">-- Use the view like a table</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> <span class="table-name">top_students</span>;
+
+<span class="comment">-- Update a view</span>
+<span class="keyword">CREATE OR REPLACE VIEW</span> <span class="table-name">top_students</span> <span class="keyword">AS</span>
+<span class="keyword">SELECT</span> <span class="column">name</span>, <span class="column">marks</span>, <span class="column">city</span>
+<span class="keyword">FROM</span> <span class="table-name">students</span>
+<span class="keyword">WHERE</span> <span class="column">marks</span> > <span class="number">85</span>;
+
+<span class="comment">-- Delete a view</span>
+<span class="keyword">DROP VIEW</span> <span class="table-name">top_students</span>;</div>
+
+            <div class="tip-box">
+                <strong>Benefits of Views:</strong><br>
+                • Simplify complex queries<br>
+                • Security - hide certain columns from users<br>
+                • Data abstraction<br>
+                • Always shows latest data
+            </div>
+        </div>
+
+        <!-- Section 23: Transactions -->
+        <div class="section" id="transactions">
+            <div class="section-number">23</div>
+            <h2><span class="emoji">💫</span> Transactions (TCL)</h2>
+
+            <p>A transaction is a sequence of operations performed as a <span class="highlight">single logical unit of work</span>.</p>
+
+            <div class="info-box blue">
+                <strong>ACID Properties:</strong><br>
+                • <strong>Atomicity</strong> - All or nothing<br>
+                • <strong>Consistency</strong> - Valid state to valid state<br>
+                • <strong>Isolation</strong> - Transactions don't interfere<br>
+                • <strong>Durability</strong> - Changes are permanent
+            </div>
+
+            <div class="code-block">
+<span class="comment">-- Start a transaction</span>
+<span class="keyword">START TRANSACTION</span>;
+
+<span class="comment">-- Perform operations</span>
+<span class="keyword">UPDATE</span> <span class="table-name">accounts</span>
+<span class="keyword">SET</span> <span class="column">balance</span> = <span class="column">balance</span> - <span class="number">500</span>
+<span class="keyword">WHERE</span> <span class="column">id</span> = <span class="number">1</span>;
+
+<span class="keyword">UPDATE</span> <span class="table-name">accounts</span>
+<span class="keyword">SET</span> <span class="column">balance</span> = <span class="column">balance</span> + <span class="number">500</span>
+<span class="keyword">WHERE</span> <span class="column">id</span> = <span class="number">2</span>;
+
+<span class="comment">-- If all good, make permanent</span>
+<span class="keyword">COMMIT</span>;
+
+<span class="comment">-- If error, undo all changes</span>
+<span class="keyword">ROLLBACK</span>;</div>
+
+            <h3>SAVEPOINT</h3>
+            <div class="code-block">
+<span class="keyword">START TRANSACTION</span>;
+
+<span class="keyword">UPDATE</span> <span class="table-name">inventory</span> <span class="keyword">SET</span> <span class="column">qty</span> = <span class="column">qty</span> - <span class="number">10</span> <span class="keyword">WHERE</span> <span class="column">id</span> = <span class="number">1</span>;
+
+<span class="keyword">SAVEPOINT</span> before_payment;
+
+<span class="keyword">UPDATE</span> <span class="table-name">accounts</span> <span class="keyword">SET</span> <span class="column">balance</span> = <span class="column">balance</span> - <span class="number">100</span> <span class="keyword">WHERE</span> <span class="column">id</span> = <span class="number">1</span>;
+
+<span class="comment">-- Something went wrong with payment</span>
+<span class="keyword">ROLLBACK TO</span> before_payment;
+
+<span class="comment">-- First update is still applied</span>
+<span class="keyword">COMMIT</span>;</div>
+        </div>
+
+        <!-- Section 24: DCL -->
+        <div class="section" id="dcl">
+            <div class="section-number">24</div>
+            <h2><span class="emoji">🔐</span> DCL - Data Control Language</h2>
+
+            <p>Control access and permissions to database objects.</p>
+
+            <div class="code-block">
+<span class="comment">-- GRANT: Give permissions</span>
+<span class="keyword">GRANT SELECT, INSERT</span>
+<span class="keyword">ON</span> <span class="table-name">employees</span>
+<span class="keyword">TO</span> <span class="string">'analyst'</span>;
+
+<span class="comment">-- Grant all privileges</span>
+<span class="keyword">GRANT ALL PRIVILEGES</span>
+<span class="keyword">ON</span> <span class="table-name">database_name</span>.*
+<span class="keyword">TO</span> <span class="string">'admin'</span>@<span class="string">'localhost'</span>;
+
+<span class="comment">-- REVOKE: Remove permissions</span>
+<span class="keyword">REVOKE SELECT</span>
+<span class="keyword">ON</span> <span class="table-name">employees</span>
+<span class="keyword">FROM</span> <span class="string">'analyst'</span>;
+
+<span class="comment">-- Revoke all privileges</span>
+<span class="keyword">REVOKE ALL PRIVILEGES</span>
+<span class="keyword">ON</span> <span class="table-name">database_name</span>.*
+<span class="keyword">FROM</span> <span class="string">'user'</span>@<span class="string">'localhost'</span>;</div>
+
+            <table class="data-table">
+                <tr>
+                    <th>Permission</th>
+                    <th>Allows</th>
+                </tr>
+                <tr><td>SELECT</td><td>Read data</td></tr>
+                <tr><td>INSERT</td><td>Add new data</td></tr>
+                <tr><td>UPDATE</td><td>Modify existing data</td></tr>
+                <tr><td>DELETE</td><td>Remove data</td></tr>
+                <tr><td>CREATE</td><td>Create tables/databases</td></tr>
+                <tr><td>DROP</td><td>Delete tables/databases</td></tr>
+                <tr><td>ALL PRIVILEGES</td><td>All permissions</td></tr>
+            </table>
+        </div>
+
+        <!-- Section 25: ER Diagrams -->
+        <div class="section" id="er-diagram">
+            <div class="section-number">25</div>
+            <h2><span class="emoji">📐</span> ER Diagrams (Entity-Relationship)</h2>
+
+            <p>An <span class="highlight">ER Diagram</span> is a conceptual model that gives graphical representation of the logical structure of the database.</p>
+
+            <div class="diagram">
+                <svg width="550" height="280" viewBox="0 0 550 280">
+                    <!-- Entity (Rectangle) -->
+                    <rect x="30" y="30" width="120" height="50" rx="5" fill="rgba(0, 212, 255, 0.2)" stroke="#00d4ff" stroke-width="2"/>
+                    <text x="90" y="60" text-anchor="middle" fill="#00d4ff" font-weight="bold" font-size="12">STUDENT</text>
+                    <text x="90" y="100" text-anchor="middle" fill="#94a3b8" font-size="10">Entity (Rectangle)</text>
+
+                    <!-- Attribute (Ellipse) -->
+                    <ellipse cx="230" cy="55" rx="50" ry="25" fill="rgba(16, 185, 129, 0.2)" stroke="#10b981" stroke-width="2"/>
+                    <text x="230" y="60" text-anchor="middle" fill="#10b981" font-weight="bold" font-size="11">Name</text>
+                    <text x="230" y="100" text-anchor="middle" fill="#94a3b8" font-size="10">Attribute (Ellipse)</text>
+
+                    <!-- Primary Key Attribute -->
+                    <ellipse cx="370" cy="55" rx="50" ry="25" fill="rgba(245, 158, 11, 0.2)" stroke="#f59e0b" stroke-width="2"/>
+                    <text x="370" y="60" text-anchor="middle" fill="#f59e0b" font-weight="bold" font-size="11" text-decoration="underline">Roll_No</text>
+                    <text x="370" y="100" text-anchor="middle" fill="#94a3b8" font-size="10">Key (Underlined)</text>
+
+                    <!-- Relationship (Diamond) -->
+                    <polygon points="90,180 140,210 90,240 40,210" fill="rgba(244, 114, 182, 0.2)" stroke="#f472b6" stroke-width="2"/>
+                    <text x="90" y="215" text-anchor="middle" fill="#f472b6" font-weight="bold" font-size="10">ENROLLS</text>
+                    <text x="90" y="265" text-anchor="middle" fill="#94a3b8" font-size="10">Relationship (Diamond)</text>
+
+                    <!-- Weak Entity (Double Rectangle) -->
+                    <rect x="200" y="175" width="100" height="40" rx="3" fill="none" stroke="#7c3aed" stroke-width="2"/>
+                    <rect x="205" y="180" width="90" height="30" rx="3" fill="rgba(124, 58, 237, 0.2)" stroke="#7c3aed" stroke-width="1"/>
+                    <text x="250" y="200" text-anchor="middle" fill="#7c3aed" font-weight="bold" font-size="10">DEPENDENT</text>
+                    <text x="250" y="235" text-anchor="middle" fill="#94a3b8" font-size="10">Weak Entity</text>
+
+                    <!-- Multi-valued Attribute -->
+                    <ellipse cx="400" cy="195" rx="45" ry="22" fill="none" stroke="#ef4444" stroke-width="2"/>
+                    <ellipse cx="400" cy="195" rx="38" ry="17" fill="rgba(239, 68, 68, 0.2)" stroke="#ef4444" stroke-width="1"/>
+                    <text x="400" y="200" text-anchor="middle" fill="#ef4444" font-weight="bold" font-size="10">Phone</text>
+                    <text x="400" y="235" text-anchor="middle" fill="#94a3b8" font-size="10">Multi-valued</text>
+
+                    <!-- Derived Attribute -->
+                    <ellipse cx="500" cy="195" rx="40" ry="20" fill="rgba(124, 58, 237, 0.1)" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3"/>
+                    <text x="500" y="200" text-anchor="middle" fill="#7c3aed" font-weight="bold" font-size="10">Age</text>
+                    <text x="500" y="235" text-anchor="middle" fill="#94a3b8" font-size="10">Derived (Dashed)</text>
+                </svg>
+            </div>
+
+            <h3>Entity Types</h3>
+            <div class="comparison-box">
+                <div class="compare-item" style="background: rgba(0, 212, 255, 0.1); border-color: rgba(0, 212, 255, 0.3);">
+                    <h4 style="color: #00d4ff;">Strong Entity</h4>
+                    <p>• Has a Primary Key</p>
+                    <p>• Can identify itself uniquely</p>
+                    <p>• Single rectangle</p>
+                    <p>• Example: STUDENT, EMPLOYEE</p>
+                </div>
+                <div class="compare-item" style="background: rgba(124, 58, 237, 0.1); border-color: rgba(124, 58, 237, 0.3);">
+                    <h4 style="color: #7c3aed;">Weak Entity</h4>
+                    <p>• No Primary Key</p>
+                    <p>• Has Partial Key (Discriminator)</p>
+                    <p>• Double rectangle</p>
+                    <p>• Example: DEPENDENT of EMPLOYEE</p>
+                </div>
+            </div>
+
+            <h3>Attribute Types</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Type</th>
+                    <th>Symbol</th>
+                    <th>Example</th>
+                </tr>
+                <tr><td>Simple</td><td>Ellipse</td><td>Age, Name</td></tr>
+                <tr><td>Composite</td><td>Ellipse with sub-ellipses</td><td>Address (Street, City, PIN)</td></tr>
+                <tr><td>Multi-valued</td><td>Double Ellipse</td><td>Phone Numbers, Email IDs</td></tr>
+                <tr><td>Derived</td><td>Dashed Ellipse</td><td>Age (from DOB)</td></tr>
+                <tr><td>Key</td><td>Underlined Ellipse</td><td>Roll_No, Emp_ID</td></tr>
+            </table>
+
+            <h3>Cardinality (Relationship Types)</h3>
+            <div class="diagram">
+                <svg width="500" height="180" viewBox="0 0 500 180">
+                    <!-- 1:1 -->
+                    <g transform="translate(20, 20)">
+                        <rect x="0" y="20" width="40" height="30" rx="3" fill="rgba(0, 212, 255, 0.3)" stroke="#00d4ff"/>
+                        <text x="20" y="40" text-anchor="middle" fill="white" font-size="10">A</text>
+                        <line x1="45" y1="35" x2="75" y2="35" stroke="#f472b6" stroke-width="2"/>
+                        <text x="60" y="28" text-anchor="middle" fill="#f472b6" font-size="9">1</text>
+                        <text x="60" y="50" text-anchor="middle" fill="#f472b6" font-size="9">1</text>
+                        <rect x="80" y="20" width="40" height="30" rx="3" fill="rgba(16, 185, 129, 0.3)" stroke="#10b981"/>
+                        <text x="100" y="40" text-anchor="middle" fill="white" font-size="10">B</text>
+                        <text x="60" y="70" text-anchor="middle" fill="#94a3b8" font-size="10">One-to-One</text>
+                    </g>
+
+                    <!-- 1:M -->
+                    <g transform="translate(140, 20)">
+                        <rect x="0" y="20" width="40" height="30" rx="3" fill="rgba(0, 212, 255, 0.3)" stroke="#00d4ff"/>
+                        <text x="20" y="40" text-anchor="middle" fill="white" font-size="10">A</text>
+                        <line x1="45" y1="35" x2="75" y2="35" stroke="#f472b6" stroke-width="2"/>
+                        <text x="60" y="28" text-anchor="middle" fill="#f472b6" font-size="9">1</text>
+                        <text x="60" y="50" text-anchor="middle" fill="#f472b6" font-size="9">M</text>
+                        <rect x="80" y="20" width="40" height="30" rx="3" fill="rgba(16, 185, 129, 0.3)" stroke="#10b981"/>
+                        <text x="100" y="40" text-anchor="middle" fill="white" font-size="10">B</text>
+                        <text x="60" y="70" text-anchor="middle" fill="#94a3b8" font-size="10">One-to-Many</text>
+                    </g>
+
+                    <!-- M:1 -->
+                    <g transform="translate(260, 20)">
+                        <rect x="0" y="20" width="40" height="30" rx="3" fill="rgba(0, 212, 255, 0.3)" stroke="#00d4ff"/>
+                        <text x="20" y="40" text-anchor="middle" fill="white" font-size="10">A</text>
+                        <line x1="45" y1="35" x2="75" y2="35" stroke="#f472b6" stroke-width="2"/>
+                        <text x="60" y="28" text-anchor="middle" fill="#f472b6" font-size="9">M</text>
+                        <text x="60" y="50" text-anchor="middle" fill="#f472b6" font-size="9">1</text>
+                        <rect x="80" y="20" width="40" height="30" rx="3" fill="rgba(16, 185, 129, 0.3)" stroke="#10b981"/>
+                        <text x="100" y="40" text-anchor="middle" fill="white" font-size="10">B</text>
+                        <text x="60" y="70" text-anchor="middle" fill="#94a3b8" font-size="10">Many-to-One</text>
+                    </g>
+
+                    <!-- M:M -->
+                    <g transform="translate(380, 20)">
+                        <rect x="0" y="20" width="40" height="30" rx="3" fill="rgba(0, 212, 255, 0.3)" stroke="#00d4ff"/>
+                        <text x="20" y="40" text-anchor="middle" fill="white" font-size="10">A</text>
+                        <line x1="45" y1="35" x2="75" y2="35" stroke="#f472b6" stroke-width="2"/>
+                        <text x="60" y="28" text-anchor="middle" fill="#f472b6" font-size="9">M</text>
+                        <text x="60" y="50" text-anchor="middle" fill="#f472b6" font-size="9">N</text>
+                        <rect x="80" y="20" width="40" height="30" rx="3" fill="rgba(16, 185, 129, 0.3)" stroke="#10b981"/>
+                        <text x="100" y="40" text-anchor="middle" fill="white" font-size="10">B</text>
+                        <text x="60" y="70" text-anchor="middle" fill="#94a3b8" font-size="10">Many-to-Many</text>
+                    </g>
+
+                    <!-- Examples -->
+                    <text x="60" y="120" text-anchor="middle" fill="#666" font-size="9">Person-Passport</text>
+                    <text x="200" y="120" text-anchor="middle" fill="#666" font-size="9">Dept-Employee</text>
+                    <text x="320" y="120" text-anchor="middle" fill="#666" font-size="9">Student-Dept</text>
+                    <text x="440" y="120" text-anchor="middle" fill="#666" font-size="9">Student-Course</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Section 26: Keys in Detail -->
+        <div class="section" id="keys-detailed">
+            <div class="section-number">26</div>
+            <h2><span class="emoji">🗝️</span> Types of Keys (Detailed)</h2>
+
+            <table class="data-table">
+                <tr>
+                    <th>Key Type</th>
+                    <th>Description</th>
+                    <th>Properties</th>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Super Key</span></td>
+                    <td>Set of attributes that can uniquely identify a tuple</td>
+                    <td>May have extra attributes</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Candidate Key</span></td>
+                    <td>Minimal super key (no redundant attributes)</td>
+                    <td>Unique + Minimal</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Primary Key</span></td>
+                    <td>Chosen candidate key for the table</td>
+                    <td>Unique + NOT NULL</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Alternate Key</span></td>
+                    <td>Candidate keys not chosen as primary key</td>
+                    <td>Could be primary key</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Foreign Key</span></td>
+                    <td>References primary key of another table</td>
+                    <td>Can be NULL, can have duplicates</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Composite Key</span></td>
+                    <td>Primary key with multiple attributes</td>
+                    <td>Combined uniqueness</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Unique Key</span></td>
+                    <td>Ensures uniqueness but allows ONE NULL</td>
+                    <td>Unique + allows NULL</td>
+                </tr>
+            </table>
+
+            <div class="diagram">
+                <svg width="500" height="180" viewBox="0 0 500 180">
+                    <!-- Super Key outer -->
+                    <ellipse cx="250" cy="90" rx="220" ry="80" fill="rgba(124, 58, 237, 0.1)" stroke="#7c3aed" stroke-width="2"/>
+                    <text x="250" y="25" text-anchor="middle" fill="#7c3aed" font-weight="bold" font-size="12">SUPER KEY</text>
+
+                    <!-- Candidate Key -->
+                    <ellipse cx="250" cy="100" rx="140" ry="50" fill="rgba(0, 212, 255, 0.15)" stroke="#00d4ff" stroke-width="2"/>
+                    <text x="250" y="60" text-anchor="middle" fill="#00d4ff" font-weight="bold" font-size="11">CANDIDATE KEY</text>
+
+                    <!-- Primary Key -->
+                    <ellipse cx="200" cy="110" rx="60" ry="30" fill="rgba(16, 185, 129, 0.2)" stroke="#10b981" stroke-width="2"/>
+                    <text x="200" y="115" text-anchor="middle" fill="#10b981" font-weight="bold" font-size="10">PRIMARY KEY</text>
+
+                    <!-- Alternate Key -->
+                    <ellipse cx="310" cy="110" rx="55" ry="28" fill="rgba(244, 114, 182, 0.2)" stroke="#f472b6" stroke-width="2"/>
+                    <text x="310" y="115" text-anchor="middle" fill="#f472b6" font-weight="bold" font-size="10">ALTERNATE</text>
+
+                    <!-- Legend -->
+                    <text x="250" y="165" text-anchor="middle" fill="#94a3b8" font-size="10">Super Key ⊇ Candidate Key ⊇ Primary Key</text>
+                </svg>
+            </div>
+
+            <div class="info-box green">
+                <strong>Example:</strong> In a Student table with (Roll_No, Aadhar_No, Name, Email)<br>
+                • <strong>Super Keys:</strong> {Roll_No}, {Aadhar_No}, {Roll_No, Name}, {Roll_No, Aadhar_No}...<br>
+                • <strong>Candidate Keys:</strong> {Roll_No}, {Aadhar_No} (minimal)<br>
+                • <strong>Primary Key:</strong> {Roll_No} (chosen one)<br>
+                • <strong>Alternate Key:</strong> {Aadhar_No}
+            </div>
+        </div>
+
+        <!-- Section 27: Functional Dependencies -->
+        <div class="section" id="functional-dep">
+            <div class="section-number">27</div>
+            <h2><span class="emoji">➡️</span> Functional Dependencies</h2>
+
+            <div class="info-box blue">
+                <strong>Functional Dependency (X → Y):</strong><br>
+                If two tuples have the same value for attribute X, they must have the same value for attribute Y.<br>
+                "X functionally determines Y" or "Y is functionally dependent on X"
+            </div>
+
+            <h3>Types of Functional Dependencies</h3>
+            <div class="comparison-box">
+                <div class="compare-item" style="background: rgba(0, 212, 255, 0.1); border-color: rgba(0, 212, 255, 0.3);">
+                    <h4 style="color: #00d4ff;">Trivial FD</h4>
+                    <p>X → Y where Y ⊆ X</p>
+                    <p>RHS is subset of LHS</p>
+                    <p>Example: {A, B} → A</p>
+                    <p>Always holds true</p>
+                </div>
+                <div class="compare-item" style="background: rgba(244, 114, 182, 0.1); border-color: rgba(244, 114, 182, 0.3);">
+                    <h4 style="color: #f472b6;">Non-Trivial FD</h4>
+                    <p>X → Y where Y ⊄ X</p>
+                    <p>At least one attr in Y not in X</p>
+                    <p>Example: Roll_No → Name</p>
+                    <p>Must be verified</p>
+                </div>
+            </div>
+
+            <h3>Closure of Attribute Set</h3>
+            <p>The <span class="highlight">closure</span> of attribute set X (denoted X⁺) is the set of all attributes that can be functionally determined from X.</p>
+
+            <div class="info-box purple">
+                <strong>Algorithm to find X⁺:</strong><br>
+                1. Start with X⁺ = X<br>
+                2. For each FD (A → B): if A ⊆ X⁺, add B to X⁺<br>
+                3. Repeat until no change<br><br>
+                <strong>Use:</strong> If X⁺ contains all attributes → X is a super key
+            </div>
+        </div>
+
+        <!-- Section 28: Normalization -->
+        <div class="section" id="normalization">
+            <div class="section-number">28</div>
+            <h2><span class="emoji">📊</span> Normalization</h2>
+
+            <p>Normalization is the process of organizing data to <span class="highlight">reduce redundancy</span> and <span class="highlight">ensure data integrity</span>.</p>
+
+            <div class="diagram">
+                <svg width="550" height="120" viewBox="0 0 550 120">
+                    <rect x="20" y="35" width="80" height="50" rx="8" fill="#ef4444"/>
+                    <text x="60" y="65" text-anchor="middle" fill="white" font-weight="bold" font-size="12">1NF</text>
+
+                    <line x1="105" y1="60" x2="130" y2="60" stroke="#00d4ff" stroke-width="2"/>
+                    <polygon points="130,55 140,60 130,65" fill="#00d4ff"/>
+
+                    <rect x="145" y="35" width="80" height="50" rx="8" fill="#f59e0b"/>
+                    <text x="185" y="65" text-anchor="middle" fill="white" font-weight="bold" font-size="12">2NF</text>
+
+                    <line x1="230" y1="60" x2="255" y2="60" stroke="#00d4ff" stroke-width="2"/>
+                    <polygon points="255,55 265,60 255,65" fill="#00d4ff"/>
+
+                    <rect x="270" y="35" width="80" height="50" rx="8" fill="#10b981"/>
+                    <text x="310" y="65" text-anchor="middle" fill="white" font-weight="bold" font-size="12">3NF</text>
+
+                    <line x1="355" y1="60" x2="380" y2="60" stroke="#00d4ff" stroke-width="2"/>
+                    <polygon points="380,55 390,60 380,65" fill="#00d4ff"/>
+
+                    <rect x="395" y="35" width="80" height="50" rx="8" fill="#7c3aed"/>
+                    <text x="435" y="65" text-anchor="middle" fill="white" font-weight="bold" font-size="12">BCNF</text>
+
+                    <text x="60" y="105" text-anchor="middle" fill="#94a3b8" font-size="9">Atomic</text>
+                    <text x="185" y="105" text-anchor="middle" fill="#94a3b8" font-size="9">No Partial</text>
+                    <text x="310" y="105" text-anchor="middle" fill="#94a3b8" font-size="9">No Transitive</text>
+                    <text x="435" y="105" text-anchor="middle" fill="#94a3b8" font-size="9">LHS = Super Key</text>
+                </svg>
+            </div>
+
+            <h3>1NF - First Normal Form</h3>
+            <div class="info-box blue">
+                <strong>Rule:</strong> Each cell contains only <strong>atomic (single) values</strong>. No multi-valued attributes.
+            </div>
+
+            <h3>2NF - Second Normal Form</h3>
+            <div class="info-box green">
+                <strong>Rules:</strong><br>
+                • Must be in 1NF<br>
+                • No <strong>partial dependency</strong> (non-prime attribute depends on part of candidate key)<br>
+                • A → B is partial if A is subset of candidate key and B is non-prime
+            </div>
+
+            <h3>3NF - Third Normal Form</h3>
+            <div class="info-box yellow">
+                <strong>Rules:</strong><br>
+                • Must be in 2NF<br>
+                • No <strong>transitive dependency</strong> for non-prime attributes<br>
+                • A → B is transitive if A is NOT a super key and B is non-prime
+            </div>
+
+            <h3>BCNF - Boyce-Codd Normal Form</h3>
+            <div class="info-box purple">
+                <strong>Rules:</strong><br>
+                • Must be in 3NF<br>
+                • For every non-trivial FD (A → B), A must be a <strong>super key</strong><br>
+                • Stricter than 3NF
+            </div>
+
+            <div class="warning-box">
+                <strong>Quick Check:</strong><br>
+                • 1NF: No multi-valued cells?<br>
+                • 2NF: 1NF + No partial dependency?<br>
+                • 3NF: 2NF + No transitive dependency?<br>
+                • BCNF: 3NF + LHS of every FD is super key?
+            </div>
+        </div>
+
+        <!-- Section 29: Transaction States -->
+        <div class="section" id="transaction-states">
+            <div class="section-number">29</div>
+            <h2><span class="emoji">🔄</span> Transaction States</h2>
+
+            <p>A <span class="highlight">Transaction</span> is a single logical unit of work formed by a set of operations.</p>
+
+            <div class="diagram">
+                <svg width="550" height="280" viewBox="0 0 550 280">
+                    <!-- Active -->
+                    <rect x="220" y="20" width="110" height="45" rx="8" fill="#3b82f6"/>
+                    <text x="275" y="48" text-anchor="middle" fill="white" font-weight="bold" font-size="11">ACTIVE</text>
+
+                    <!-- Arrow to Partially Committed -->
+                    <line x1="275" y1="70" x2="275" y2="95" stroke="#10b981" stroke-width="2"/>
+                    <polygon points="270,95 275,105 280,95" fill="#10b981"/>
+
+                    <!-- Partially Committed -->
+                    <rect x="200" y="110" width="150" height="45" rx="8" fill="#f59e0b"/>
+                    <text x="275" y="138" text-anchor="middle" fill="white" font-weight="bold" font-size="11">PARTIALLY COMMITTED</text>
+
+                    <!-- Arrow to Committed -->
+                    <line x1="355" y1="132" x2="400" y2="132" stroke="#10b981" stroke-width="2"/>
+                    <polygon points="400,127 410,132 400,137" fill="#10b981"/>
+
+                    <!-- Committed -->
+                    <rect x="415" y="110" width="110" height="45" rx="8" fill="#10b981"/>
+                    <text x="470" y="138" text-anchor="middle" fill="white" font-weight="bold" font-size="11">COMMITTED</text>
+
+                    <!-- Arrow to Failed (from Active) -->
+                    <line x1="220" y1="42" x2="130" y2="90" stroke="#ef4444" stroke-width="2"/>
+
+                    <!-- Arrow to Failed (from Partially Committed) -->
+                    <line x1="200" y1="140" x2="130" y2="140" stroke="#ef4444" stroke-width="2"/>
+
+                    <!-- Failed -->
+                    <rect x="25" y="110" width="100" height="45" rx="8" fill="#ef4444"/>
+                    <text x="75" y="138" text-anchor="middle" fill="white" font-weight="bold" font-size="11">FAILED</text>
+
+                    <!-- Arrow to Aborted -->
+                    <line x1="75" y1="160" x2="75" y2="185" stroke="#ef4444" stroke-width="2"/>
+                    <polygon points="70,185 75,195 80,185" fill="#ef4444"/>
+
+                    <!-- Aborted -->
+                    <rect x="25" y="200" width="100" height="45" rx="8" fill="#7c3aed"/>
+                    <text x="75" y="228" text-anchor="middle" fill="white" font-weight="bold" font-size="11">ABORTED</text>
+
+                    <!-- Terminated -->
+                    <rect x="220" y="200" width="110" height="45" rx="8" fill="#6b7280"/>
+                    <text x="275" y="228" text-anchor="middle" fill="white" font-weight="bold" font-size="11">TERMINATED</text>
+
+                    <!-- Arrows to Terminated -->
+                    <line x1="130" y1="222" x2="215" y2="222" stroke="#6b7280" stroke-width="2"/>
+                    <line x1="470" y1="160" x2="470" y2="200" stroke="#6b7280" stroke-width="1.5"/>
+                    <line x1="470" y1="200" x2="335" y2="222" stroke="#6b7280" stroke-width="1.5"/>
+
+                    <!-- Labels -->
+                    <text x="275" y="270" text-anchor="middle" fill="#94a3b8" font-size="10">Transaction State Diagram</text>
+                </svg>
+            </div>
+
+            <table class="data-table">
+                <tr>
+                    <th>State</th>
+                    <th>Description</th>
+                </tr>
+                <tr><td><span style="color:#3b82f6">Active</span></td><td>Transaction is executing</td></tr>
+                <tr><td><span style="color:#f59e0b">Partially Committed</span></td><td>Last instruction executed, changes in buffer</td></tr>
+                <tr><td><span style="color:#10b981">Committed</span></td><td>Changes written to database permanently</td></tr>
+                <tr><td><span style="color:#ef4444">Failed</span></td><td>Execution cannot continue</td></tr>
+                <tr><td><span style="color:#7c3aed">Aborted</span></td><td>Rolled back, changes undone</td></tr>
+                <tr><td><span style="color:#6b7280">Terminated</span></td><td>Transaction ends (after commit/abort)</td></tr>
+            </table>
+
+            <h3>ACID Properties</h3>
+            <div class="diagram">
+                <svg width="500" height="80" viewBox="0 0 500 80">
+                    <rect x="20" y="15" width="100" height="50" rx="8" fill="#ef4444"/>
+                    <text x="70" y="35" text-anchor="middle" fill="white" font-weight="bold" font-size="11">Atomicity</text>
+                    <text x="70" y="52" text-anchor="middle" fill="#fecaca" font-size="9">All or Nothing</text>
+
+                    <rect x="140" y="15" width="100" height="50" rx="8" fill="#f59e0b"/>
+                    <text x="190" y="35" text-anchor="middle" fill="white" font-weight="bold" font-size="11">Consistency</text>
+                    <text x="190" y="52" text-anchor="middle" fill="#fef3c7" font-size="9">Valid State</text>
+
+                    <rect x="260" y="15" width="100" height="50" rx="8" fill="#10b981"/>
+                    <text x="310" y="35" text-anchor="middle" fill="white" font-weight="bold" font-size="11">Isolation</text>
+                    <text x="310" y="52" text-anchor="middle" fill="#c8f7c5" font-size="9">No Interference</text>
+
+                    <rect x="380" y="15" width="100" height="50" rx="8" fill="#7c3aed"/>
+                    <text x="430" y="35" text-anchor="middle" fill="white" font-weight="bold" font-size="11">Durability</text>
+                    <text x="430" y="52" text-anchor="middle" fill="#ddd6fe" font-size="9">Permanent</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Section 30: Schedules -->
+        <div class="section" id="schedules">
+            <div class="section-number">30</div>
+            <h2><span class="emoji">📅</span> Schedules & Serializability</h2>
+
+            <p>A <span class="highlight">Schedule</span> is the order in which operations of multiple transactions appear for execution.</p>
+
+            <div class="comparison-box">
+                <div class="compare-item" style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3);">
+                    <h4 style="color: #10b981;">Serial Schedule</h4>
+                    <p>• Transactions execute one after another</p>
+                    <p>• No interleaving</p>
+                    <p>• Always consistent</p>
+                    <p>• T1 → T2 → T3 ...</p>
+                </div>
+                <div class="compare-item" style="background: rgba(244, 114, 182, 0.1); border-color: rgba(244, 114, 182, 0.3);">
+                    <h4 style="color: #f472b6;">Non-Serial Schedule</h4>
+                    <p>• Operations are interleaved</p>
+                    <p>• Concurrent execution</p>
+                    <p>• May or may not be consistent</p>
+                    <p>• T1, T2, T1, T2 ...</p>
+                </div>
+            </div>
+
+            <h3>Serializability</h3>
+            <div class="info-box blue">
+                A non-serial schedule is <strong>serializable</strong> if it is equivalent to some serial schedule.<br>
+                Serializable schedules are always consistent.
+            </div>
+
+            <table class="data-table">
+                <tr>
+                    <th>Type</th>
+                    <th>Definition</th>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Conflict Serializable</span></td>
+                    <td>Can be converted to serial by swapping non-conflicting operations</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">View Serializable</span></td>
+                    <td>View equivalent to some serial schedule</td>
+                </tr>
+            </table>
+
+            <h3>Recoverable vs Irrecoverable</h3>
+            <div class="comparison-box">
+                <div class="compare-item right">
+                    <h4 style="color: #10b981;">Recoverable</h4>
+                    <p>T2 reads from T1 → T2 commits AFTER T1 commits</p>
+                </div>
+                <div class="compare-item left">
+                    <h4 style="color: #ef4444;">Irrecoverable</h4>
+                    <p>T2 reads from T1 → T2 commits BEFORE T1 commits</p>
+                </div>
+            </div>
+
+            <h3>Types of Recoverable Schedules</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Type</th>
+                    <th>Rule</th>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Cascading</span></td>
+                    <td>Failure of T1 causes rollback of dependent transactions</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Cascadeless</span></td>
+                    <td>T2 reads X only after T1 (which wrote X) commits</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Strict</span></td>
+                    <td>T2 reads/writes X only after T1 (which wrote X) commits</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 31: Relational Algebra -->
+        <div class="section" id="relational-algebra">
+            <div class="section-number">31</div>
+            <h2><span class="emoji">🧮</span> Relational Algebra</h2>
+
+            <p>Relational Algebra is a <span class="highlight">procedural query language</span> that takes relations as input and produces relations as output.</p>
+
+            <h3>Basic Operators</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Operator</th>
+                    <th>Symbol</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Selection</td>
+                    <td><span class="highlight">σ</span> (sigma)</td>
+                    <td>Select rows based on condition (horizontal filter)</td>
+                </tr>
+                <tr>
+                    <td>Projection</td>
+                    <td><span class="highlight">π</span> (pi)</td>
+                    <td>Select columns (vertical filter)</td>
+                </tr>
+                <tr>
+                    <td>Cross Product</td>
+                    <td><span class="highlight">×</span></td>
+                    <td>Cartesian product (m × n rows)</td>
+                </tr>
+                <tr>
+                    <td>Union</td>
+                    <td><span class="highlight">∪</span></td>
+                    <td>All tuples in R1 or R2</td>
+                </tr>
+                <tr>
+                    <td>Minus/Difference</td>
+                    <td><span class="highlight">−</span></td>
+                    <td>Tuples in R1 but not in R2</td>
+                </tr>
+                <tr>
+                    <td>Rename</td>
+                    <td><span class="highlight">ρ</span> (rho)</td>
+                    <td>Rename relation or attributes</td>
+                </tr>
+            </table>
+
+            <h3>Extended Operators</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Operator</th>
+                    <th>Symbol</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Intersection</td>
+                    <td><span class="highlight">∩</span></td>
+                    <td>Tuples in both R1 and R2</td>
+                </tr>
+                <tr>
+                    <td>Natural Join</td>
+                    <td><span class="highlight">⋈</span></td>
+                    <td>Join on common attributes (removes duplicates)</td>
+                </tr>
+                <tr>
+                    <td>Left Outer Join</td>
+                    <td><span class="highlight">⟕</span></td>
+                    <td>All from left + matching from right</td>
+                </tr>
+                <tr>
+                    <td>Right Outer Join</td>
+                    <td><span class="highlight">⟖</span></td>
+                    <td>All from right + matching from left</td>
+                </tr>
+                <tr>
+                    <td>Full Outer Join</td>
+                    <td><span class="highlight">⟗</span></td>
+                    <td>All from both tables</td>
+                </tr>
+                <tr>
+                    <td>Division</td>
+                    <td><span class="highlight">÷</span></td>
+                    <td>Tuples in A associated with ALL tuples in B</td>
+                </tr>
+            </table>
+
+            <div class="info-box green">
+                <strong>Examples:</strong><br>
+                • σ<sub>age>20</sub>(Student) → Select students where age > 20<br>
+                • π<sub>name,city</sub>(Student) → Project only name and city columns<br>
+                • Student ⋈ Course → Natural join on common attributes
+            </div>
+        </div>
+
+        <!-- Section 32: Indexing -->
+        <div class="section" id="indexing">
+            <div class="section-number">32</div>
+            <h2><span class="emoji">📇</span> Indexing & File Structures</h2>
+
+            <p>Indexing is a technique to <span class="highlight">speed up data retrieval</span> by creating a smaller, organized structure pointing to data.</p>
+
+            <table class="data-table">
+                <tr>
+                    <th>Index Type</th>
+                    <th>Description</th>
+                    <th>Use Case</th>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Primary Index</span></td>
+                    <td>Created on primary key (ordered file)</td>
+                    <td>Main access path</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Clustering Index</span></td>
+                    <td>Created on non-key field (ordered on that field)</td>
+                    <td>Range queries on non-key</td>
+                </tr>
+                <tr>
+                    <td><span class="highlight">Secondary Index</span></td>
+                    <td>Additional index on any attribute</td>
+                    <td>Alternate search paths</td>
+                </tr>
+            </table>
+
+            <div class="info-box blue">
+                <strong>Index Search Cost:</strong><br>
+                Average block accesses = log<sub>2</sub>(B<sub>i</sub>) + 1<br>
+                where B<sub>i</sub> = number of index blocks
+            </div>
+
+            <h3>Dense vs Sparse Index</h3>
+            <div class="comparison-box">
+                <div class="compare-item" style="background: rgba(0, 212, 255, 0.1); border-color: rgba(0, 212, 255, 0.3);">
+                    <h4 style="color: #00d4ff;">Dense Index</h4>
+                    <p>• Entry for EVERY record</p>
+                    <p>• Faster search</p>
+                    <p>• More space needed</p>
+                </div>
+                <div class="compare-item" style="background: rgba(244, 114, 182, 0.1); border-color: rgba(244, 114, 182, 0.3);">
+                    <h4 style="color: #f472b6;">Sparse Index</h4>
+                    <p>• Entry for some records (blocks)</p>
+                    <p>• Less space needed</p>
+                    <p>• Requires ordered data</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 33: B Trees & B+ Trees -->
+        <div class="section" id="b-trees">
+            <div class="section-number">33</div>
+            <h2><span class="emoji">🌲</span> B Trees & B+ Trees</h2>
+
+            <h3>B Tree</h3>
+            <div class="info-box blue">
+                <strong>Properties of B-Tree (Order P):</strong><br>
+                • Root can have 2 to P children<br>
+                • Internal nodes have ⌈P/2⌉ to P children<br>
+                • Internal nodes have ⌈P/2⌉-1 to P-1 keys<br>
+                • All leaves at same level<br>
+                • Keys and data pointers at ALL levels
+            </div>
+
+            <div class="diagram">
+                <svg width="450" height="150" viewBox="0 0 450 150">
+                    <!-- Root -->
+                    <rect x="175" y="10" width="100" height="35" rx="5" fill="rgba(124, 58, 237, 0.3)" stroke="#7c3aed" stroke-width="2"/>
+                    <text x="225" y="32" text-anchor="middle" fill="#7c3aed" font-weight="bold" font-size="12">30 | 60</text>
+
+                    <!-- Children -->
+                    <rect x="30" y="70" width="90" height="35" rx="5" fill="rgba(0, 212, 255, 0.3)" stroke="#00d4ff" stroke-width="2"/>
+                    <text x="75" y="92" text-anchor="middle" fill="#00d4ff" font-weight="bold" font-size="11">10 | 20</text>
+
+                    <rect x="180" y="70" width="90" height="35" rx="5" fill="rgba(0, 212, 255, 0.3)" stroke="#00d4ff" stroke-width="2"/>
+                    <text x="225" y="92" text-anchor="middle" fill="#00d4ff" font-weight="bold" font-size="11">40 | 50</text>
+
+                    <rect x="330" y="70" width="90" height="35" rx="5" fill="rgba(0, 212, 255, 0.3)" stroke="#00d4ff" stroke-width="2"/>
+                    <text x="375" y="92" text-anchor="middle" fill="#00d4ff" font-weight="bold" font-size="11">70 | 80</text>
+
+                    <!-- Lines -->
+                    <line x1="195" y1="45" x2="75" y2="70" stroke="#94a3b8" stroke-width="1"/>
+                    <line x1="225" y1="45" x2="225" y2="70" stroke="#94a3b8" stroke-width="1"/>
+                    <line x1="255" y1="45" x2="375" y2="70" stroke="#94a3b8" stroke-width="1"/>
+
+                    <!-- Label -->
+                    <text x="225" y="130" text-anchor="middle" fill="#94a3b8" font-size="11">B-Tree (Order 3) - Keys & Data at all levels</text>
+                </svg>
+            </div>
+
+            <h3>B+ Tree</h3>
+            <div class="info-box green">
+                <strong>Differences from B-Tree:</strong><br>
+                • Data pointers ONLY at leaf nodes<br>
+                • Internal nodes have only keys (more keys per node)<br>
+                • Leaf nodes are linked (sequential access)<br>
+                • Faster search (less depth)<br>
+                • Better for range queries
+            </div>
+
+            <div class="diagram">
+                <svg width="500" height="170" viewBox="0 0 500 170">
+                    <!-- Root (index) -->
+                    <rect x="175" y="10" width="150" height="35" rx="5" fill="rgba(124, 58, 237, 0.3)" stroke="#7c3aed" stroke-width="2"/>
+                    <text x="250" y="32" text-anchor="middle" fill="#7c3aed" font-weight="bold" font-size="12">30 | 60 (Index)</text>
+
+                    <!-- Internal nodes -->
+                    <rect x="30" y="65" width="100" height="30" rx="5" fill="rgba(245, 158, 11, 0.3)" stroke="#f59e0b" stroke-width="2"/>
+                    <text x="80" y="85" text-anchor="middle" fill="#f59e0b" font-size="11">10 | 20</text>
+
+                    <rect x="200" y="65" width="100" height="30" rx="5" fill="rgba(245, 158, 11, 0.3)" stroke="#f59e0b" stroke-width="2"/>
+                    <text x="250" y="85" text-anchor="middle" fill="#f59e0b" font-size="11">40 | 50</text>
+
+                    <rect x="370" y="65" width="100" height="30" rx="5" fill="rgba(245, 158, 11, 0.3)" stroke="#f59e0b" stroke-width="2"/>
+                    <text x="420" y="85" text-anchor="middle" fill="#f59e0b" font-size="11">70 | 80</text>
+
+                    <!-- Leaf nodes with data -->
+                    <rect x="30" y="115" width="100" height="30" rx="5" fill="rgba(16, 185, 129, 0.3)" stroke="#10b981" stroke-width="2"/>
+                    <text x="80" y="135" text-anchor="middle" fill="#10b981" font-size="10">10* 20* 30*</text>
+
+                    <rect x="200" y="115" width="100" height="30" rx="5" fill="rgba(16, 185, 129, 0.3)" stroke="#10b981" stroke-width="2"/>
+                    <text x="250" y="135" text-anchor="middle" fill="#10b981" font-size="10">40* 50* 60*</text>
+
+                    <rect x="370" y="115" width="100" height="30" rx="5" fill="rgba(16, 185, 129, 0.3)" stroke="#10b981" stroke-width="2"/>
+                    <text x="420" y="135" text-anchor="middle" fill="#10b981" font-size="10">70* 80*</text>
+
+                    <!-- Linked list arrows between leaves -->
+                    <line x1="135" y1="130" x2="195" y2="130" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3"/>
+                    <line x1="305" y1="130" x2="365" y2="130" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3"/>
+
+                    <!-- Lines from root -->
+                    <line x1="195" y1="45" x2="80" y2="65" stroke="#94a3b8" stroke-width="1"/>
+                    <line x1="250" y1="45" x2="250" y2="65" stroke="#94a3b8" stroke-width="1"/>
+                    <line x1="305" y1="45" x2="420" y2="65" stroke="#94a3b8" stroke-width="1"/>
+
+                    <!-- Lines to leaves -->
+                    <line x1="80" y1="95" x2="80" y2="115" stroke="#94a3b8" stroke-width="1"/>
+                    <line x1="250" y1="95" x2="250" y2="115" stroke="#94a3b8" stroke-width="1"/>
+                    <line x1="420" y1="95" x2="420" y2="115" stroke="#94a3b8" stroke-width="1"/>
+
+                    <text x="250" y="160" text-anchor="middle" fill="#94a3b8" font-size="10">B+ Tree - Data (*) only at leaves, leaves are linked</text>
+                </svg>
+            </div>
+
+            <h3>B-Tree vs B+ Tree</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Feature</th>
+                    <th>B-Tree</th>
+                    <th>B+ Tree</th>
+                </tr>
+                <tr>
+                    <td>Data Pointers</td>
+                    <td>At all nodes</td>
+                    <td>Only at leaves</td>
+                </tr>
+                <tr>
+                    <td>Leaf Links</td>
+                    <td>No</td>
+                    <td>Yes (linked list)</td>
+                </tr>
+                <tr>
+                    <td>Search Time</td>
+                    <td>Variable</td>
+                    <td>Always O(log n)</td>
+                </tr>
+                <tr>
+                    <td>Range Queries</td>
+                    <td>Slower</td>
+                    <td>Faster (sequential)</td>
+                </tr>
+                <tr>
+                    <td>Keys per Node</td>
+                    <td>Fewer</td>
+                    <td>More (no data ptr)</td>
+                </tr>
+            </table>
+        </div>
+
+        <div style="text-align: center; padding: 40px 20px; margin-top: 20px;">
+            <p style="color: #94a3b8; font-size: 1.1rem;">📝 Open <strong>sql-examples.sql</strong> to practice these queries!</p>
+            <p style="color: #666; margin-top: 10px;">Happy Learning! 🚀</p>
+        </div>
+
+    </div>
+</body>
+</html>

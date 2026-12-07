@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Advanced Concepts Notes</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@500&family=Fira+Code&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Patrick Hand', cursive;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1.main-title {
+      text-align: center;
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .notebook {
+      background: #fff;
+      background-image:
+        linear-gradient(#e8e8e8 1px, transparent 1px);
+      background-size: 100% 32px;
+      border-radius: 10px;
+      padding: 20px 30px 20px 60px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      position: relative;
+      border-left: 4px solid #ff6b6b;
+    }
+
+    .notebook::before {
+      content: '';
+      position: absolute;
+      left: 40px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #ffcccc;
+    }
+
+    .section-title {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+      padding: 10px 25px;
+      border-radius: 25px;
+      display: inline-block;
+      margin: -40px 0 20px -20px;
+      box-shadow: 3px 3px 0 #cc4444;
+      position: relative;
+    }
+
+    .section-title::before,
+    .section-title::after {
+      content: '✦';
+      position: absolute;
+      color: #ffeb3b;
+    }
+
+    .section-title::before { left: -20px; }
+    .section-title::after { right: -20px; }
+
+    .concept {
+      font-size: 1.3rem;
+      color: #2c3e50;
+      margin: 15px 0;
+      line-height: 1.8;
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, #fff9c4, #fff59d);
+      border: 2px dashed #ffc107;
+      border-radius: 15px;
+      padding: 15px 20px;
+      margin: 15px 0;
+      position: relative;
+    }
+
+    .highlight-box.green {
+      background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+      border-color: #4caf50;
+    }
+
+    .highlight-box.blue {
+      background: linear-gradient(135deg, #bbdefb, #90caf9);
+      border-color: #2196f3;
+    }
+
+    .highlight-box.pink {
+      background: linear-gradient(135deg, #f8bbd9, #f48fb1);
+      border-color: #e91e63;
+    }
+
+    .highlight-box.purple {
+      background: linear-gradient(135deg, #e1bee7, #ce93d8);
+      border-color: #9c27b0;
+    }
+
+    .highlight-box.orange {
+      background: linear-gradient(135deg, #ffe0b2, #ffcc80);
+      border-color: #ff9800;
+    }
+
+    .code-block {
+      font-family: 'Fira Code', monospace;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 15px 20px;
+      border-radius: 10px;
+      margin: 15px 0;
+      font-size: 0.95rem;
+      overflow-x: auto;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .code-block .keyword { color: #569cd6; }
+    .code-block .string { color: #ce9178; }
+    .code-block .function { color: #dcdcaa; }
+    .code-block .comment { color: #6a9955; }
+    .code-block .number { color: #b5cea8; }
+    .code-block .variable { color: #9cdcfe; }
+
+    .arrow {
+      color: #e91e63;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    .output {
+      background: #263238;
+      color: #80cbc4;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-family: 'Fira Code', monospace;
+      margin: 10px 0;
+      border-left: 4px solid #4caf50;
+    }
+
+    .output::before {
+      content: '▶ Output: ';
+      color: #4caf50;
+    }
+
+    .diagram {
+      background: #fff;
+      border: 2px solid #333;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 15px 0;
+      text-align: center;
+    }
+
+    .diagram-box {
+      display: inline-block;
+      border: 2px solid #333;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .diagram-box.memory { background: #bbdefb; }
+    .diagram-box.code { background: #c8e6c9; }
+    .diagram-box.stack { background: #fff9c4; }
+    .diagram-box.heap { background: #f8bbd9; }
+    .diagram-box.queue { background: #e1bee7; }
+
+    .chain {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .chain-item {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .chain-arrow {
+      color: #ff5722;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .important {
+      color: #d32f2f;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .note {
+      background: #fff3e0;
+      border-left: 4px solid #ff9800;
+      padding: 10px 15px;
+      margin: 10px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin: 15px 0;
+    }
+
+    .vs-box {
+      padding: 15px;
+      border-radius: 10px;
+      border: 2px solid;
+    }
+
+    .vs-box.left {
+      background: #ffebee;
+      border-color: #f44336;
+    }
+
+    .vs-box.right {
+      background: #e8f5e9;
+      border-color: #4caf50;
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+
+    th, td {
+      border: 2px solid #333;
+      padding: 12px;
+      text-align: left;
+    }
+
+    th {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background: #f5f5f5;
+    }
+
+    .emoji {
+      font-size: 1.5rem;
+    }
+
+    .flow-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 20px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+      border-radius: 15px;
+      margin: 15px 0;
+      border: 2px solid #ddd;
+    }
+
+    .flow-box {
+      background: white;
+      border: 3px solid #333;
+      padding: 15px 20px;
+      border-radius: 12px;
+      text-align: center;
+      min-width: 120px;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .flow-box:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Enhanced Arrow Styles */
+    .arrow-right {
+      font-size: 2rem;
+      color: #667eea;
+      animation: pulse 1.5s infinite;
+    }
+
+    .arrow-down {
+      font-size: 2rem;
+      color: #667eea;
+      display: block;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* Visual Diagram Container */
+    .visual-diagram {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      border-radius: 15px;
+      padding: 25px;
+      margin: 20px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual-diagram::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #f5576c);
+    }
+
+    .visual-diagram .title {
+      color: #fff;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* Stack Diagram */
+    .stack-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stack-frame {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 12px 40px;
+      border-radius: 8px;
+      font-weight: bold;
+      min-width: 180px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    .stack-frame.global {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+    }
+
+    .stack-frame.current {
+      background: linear-gradient(135deg, #11998e, #38ef7d);
+      box-shadow: 0 4px 15px rgba(17, 153, 142, 0.4);
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 4px 15px rgba(17, 153, 142, 0.4); }
+      to { box-shadow: 0 4px 25px rgba(17, 153, 142, 0.8); }
+    }
+
+    .stack-label {
+      color: #888;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    /* Memory Diagram */
+    .memory-diagram {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .memory-section {
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 15px;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    .memory-section .header {
+      color: #fff;
+      font-weight: bold;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed rgba(255,255,255,0.3);
+    }
+
+    .memory-section.memory .header { color: #90caf9; }
+    .memory-section.code .header { color: #a5d6a7; }
+
+    .memory-item {
+      color: #ccc;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.9rem;
+      padding: 3px 0;
+    }
+
+    /* Event Loop Diagram */
+    .event-loop-diagram {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .el-box {
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      border: 2px solid;
+      position: relative;
+    }
+
+    .el-box.callstack {
+      border-color: #90caf9;
+      grid-row: span 2;
+    }
+
+    .el-box.webapi {
+      border-color: #a5d6a7;
+    }
+
+    .el-box.callback {
+      border-color: #fff9c4;
+    }
+
+    .el-box.microtask {
+      border-color: #f8bbd9;
+    }
+
+    .el-box .el-title {
+      color: #fff;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .el-box .el-items {
+      color: #aaa;
+      font-size: 0.85rem;
+    }
+
+    .el-arrow {
+      position: absolute;
+      color: #667eea;
+      font-size: 1.5rem;
+    }
+
+    /* Promise State Diagram */
+    .promise-states {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .state-box {
+      padding: 20px 30px;
+      border-radius: 50px;
+      font-weight: bold;
+      text-align: center;
+      min-width: 120px;
+      position: relative;
+    }
+
+    .state-box.pending {
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      color: #8b4513;
+      border: 3px solid #fcb69f;
+    }
+
+    .state-box.fulfilled {
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      color: #2e7d32;
+      border: 3px solid #4caf50;
+    }
+
+    .state-box.rejected {
+      background: linear-gradient(135deg, #ff9a9e, #fecfef);
+      color: #c62828;
+      border: 3px solid #f44336;
+    }
+
+    .state-arrow {
+      font-size: 2rem;
+      color: #667eea;
+    }
+
+    /* Prototype Chain */
+    .prototype-chain {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .proto-box {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-weight: bold;
+      min-width: 150px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .proto-box.null {
+      background: linear-gradient(135deg, #f44336, #e91e63);
+    }
+
+    .proto-arrow {
+      color: #667eea;
+      font-size: 1.5rem;
+    }
+
+    /* Scope Chain Visual */
+    .scope-chain-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      padding: 20px;
+    }
+
+    .scope-box {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 25px;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .scope-box.local { background: linear-gradient(135deg, #11998e, #38ef7d); }
+    .scope-box.parent { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .scope-box.global { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .scope-box.null { background: linear-gradient(135deg, #434343, #000000); }
+
+    .toc {
+      background: white;
+      border-radius: 10px;
+      padding: 20px 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .toc h2 {
+      color: #667eea;
+      margin-bottom: 15px;
+    }
+
+    .toc ul {
+      list-style: none;
+      columns: 2;
+    }
+
+    .toc li {
+      padding: 5px 0;
+    }
+
+    .toc a {
+      color: #333;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+
+    .toc a:hover {
+      color: #667eea;
+    }
+
+    .toc a::before {
+      content: '📌 ';
+    }
+
+    @media (max-width: 600px) {
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+      .toc ul {
+        columns: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="main-title">📚 JavaScript Advanced Concepts 📚</h1>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+      <h2>📋 Table of Contents</h2>
+      <ul>
+        <li><a href="#execution-context">Execution Context</a></li>
+        <li><a href="#call-stack">Call Stack</a></li>
+        <li><a href="#hoisting">Hoisting</a></li>
+        <li><a href="#scope-chain">Scope Chain</a></li>
+        <li><a href="#tdz">Temporal Dead Zone</a></li>
+        <li><a href="#block-scope">Block Scope & Shadowing</a></li>
+        <li><a href="#closures">Closures</a></li>
+        <li><a href="#settimeout-loop">setTimeout in Loops</a></li>
+        <li><a href="#functions">Functions Types</a></li>
+        <li><a href="#callbacks">Callbacks</a></li>
+        <li><a href="#event-loop">Event Loop</a></li>
+        <li><a href="#js-runtime">JS Runtime & V8</a></li>
+        <li><a href="#hof">Higher Order Functions</a></li>
+        <li><a href="#map">Array.map()</a></li>
+        <li><a href="#filter">Array.filter()</a></li>
+        <li><a href="#reduce">Array.reduce()</a></li>
+        <li><a href="#callback-hell">Callback Hell</a></li>
+        <li><a href="#promises">Promises</a></li>
+        <li><a href="#promise-chaining">Promise Chaining</a></li>
+        <li><a href="#fetch-api">Fetch API</a></li>
+        <li><a href="#promise-apis">Promise APIs</a></li>
+        <li><a href="#async-await">async/await</a></li>
+        <li><a href="#this-keyword">this Keyword</a></li>
+        <li><a href="#call-apply-bind">call, apply, bind</a></li>
+        <li><a href="#fetch-axios">Fetch & HTTP Methods</a></li>
+        <li><a href="#axios">Axios</a></li>
+        <li><a href="#real-world-api">Real World API Usage</a></li>
+      </ul>
+    </div>
+
+    <!-- Section 1: Execution Context -->
+    <div class="notebook" id="execution-context">
+      <h2 class="section-title">1. Execution Context</h2>
+
+      <p class="concept">
+        <span class="important">JavaScript is a synchronous, single-threaded language.</span><br>
+        Everything in JS happens inside an <strong>Execution Context</strong>.
+      </p>
+
+      <div class="highlight-box yellow">
+        <strong>Execution Context has 2 components:</strong><br>
+        1️⃣ <strong>Memory Component (Variable Environment)</strong> - stores variables & functions as key-value pairs<br>
+        2️⃣ <strong>Code Component (Thread of Execution)</strong> - executes code line by line
+      </div>
+
+      <div class="visual-diagram">
+        <div class="title">⚡ Execution Context</div>
+        <div class="memory-diagram">
+          <div class="memory-section memory">
+            <div class="header">📦 Memory (Variable Environment)</div>
+            <div class="memory-item">key: value</div>
+            <div class="memory-item">a: 10</div>
+            <div class="memory-item">fn: { code }</div>
+          </div>
+          <div class="memory-section code">
+            <div class="header">⚙️ Code (Thread of Execution)</div>
+            <div class="memory-item">→ Line 1</div>
+            <div class="memory-item">→ Line 2</div>
+            <div class="memory-item">→ Line 3...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box green">
+        <strong>Two Phases of Execution:</strong><br>
+        <strong>Phase 1 - Creation Phase:</strong> Memory allocated, variables = undefined, functions = complete code<br>
+        <strong>Phase 2 - Execution Phase:</strong> Code runs line by line, values assigned
+      </div>
+
+      <div class="code-block">
+<span class="keyword">var</span> <span class="variable">n</span> = <span class="number">2</span>;
+
+<span class="keyword">function</span> <span class="function">square</span>(<span class="variable">num</span>) {
+    <span class="keyword">var</span> <span class="variable">ans</span> = <span class="variable">num</span> * <span class="variable">num</span>;
+    <span class="keyword">return</span> <span class="variable">ans</span>;
+}
+
+<span class="keyword">var</span> <span class="variable">square2</span> = <span class="function">square</span>(<span class="variable">n</span>);
+<span class="keyword">var</span> <span class="variable">square4</span> = <span class="function">square</span>(<span class="number">4</span>);
+      </div>
+
+      <div class="highlight-box blue">
+        <strong>Creation Phase Memory:</strong><br>
+        n: undefined | square: { function code } | square2: undefined | square4: undefined
+      </div>
+    </div>
+
+    <!-- Section 2: Call Stack -->
+    <div class="notebook" id="call-stack">
+      <h2 class="section-title">2. Call Stack</h2>
+
+      <p class="concept">
+        The <strong>Call Stack</strong> maintains the order of execution of execution contexts.
+      </p>
+
+      <div class="highlight-box pink">
+        <strong>Also known as:</strong><br>
+        • Execution Context Stack<br>
+        • Program Stack<br>
+        • Control Stack<br>
+        • Runtime Stack<br>
+        • Machine Stack
+      </div>
+
+      <div class="visual-diagram">
+        <div class="title">📚 Call Stack (LIFO)</div>
+        <div class="stack-diagram">
+          <div class="stack-frame current">square() EC</div>
+          <div class="stack-frame">square() EC</div>
+          <div class="stack-frame global">Global EC (GEC)</div>
+        </div>
+        <div class="stack-label">↑ Top of Stack (Current Execution)</div>
+      </div>
+
+      <div class="code-block">
+<span class="keyword">function</span> <span class="function">a</span>() {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"a"</span>);
+    <span class="function">b</span>();
+}
+
+<span class="keyword">function</span> <span class="function">b</span>() {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"b"</span>);
+}
+
+<span class="function">a</span>();
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">"End"</span>);
+      </div>
+
+      <div class="output">a → b → End</div>
+    </div>
+
+    <!-- Section 3: Hoisting -->
+    <div class="notebook" id="hoisting">
+      <h2 class="section-title">3. Hoisting</h2>
+
+      <p class="concept">
+        <strong>Hoisting</strong> is JavaScript's behavior of moving declarations to the top during the creation phase.
+      </p>
+
+      <div class="code-block">
+<span class="function">getName</span>();  <span class="comment">// "Namaste JavaScript"</span>
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">x</span>);  <span class="comment">// undefined</span>
+
+<span class="keyword">var</span> <span class="variable">x</span> = <span class="number">7</span>;
+
+<span class="keyword">function</span> <span class="function">getName</span>() {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Namaste JavaScript"</span>);
+}
+      </div>
+
+      <div class="comparison">
+        <div class="vs-box left">
+          <strong>❌ Arrow Function</strong><br>
+          Behaves like a variable!
+          <div class="code-block" style="font-size: 0.85rem;">
+<span class="function">getName</span>();  <span class="comment">// TypeError!</span>
+
+<span class="keyword">var</span> <span class="variable">getName</span> = () => {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Hi"</span>);
+}
+          </div>
+        </div>
+        <div class="vs-box right">
+          <strong>✓ Function Declaration</strong><br>
+          Fully hoisted!
+          <div class="code-block" style="font-size: 0.85rem;">
+<span class="function">getName</span>();  <span class="comment">// "Hi"</span>
+
+<span class="keyword">function</span> <span class="function">getName</span>() {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Hi"</span>);
+}
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box orange">
+        <strong>🔑 Key Point:</strong> Arrow functions and function expressions are NOT hoisted like function declarations. They are treated as variables!
+      </div>
+    </div>
+
+    <!-- Section 4: Scope Chain -->
+    <div class="notebook" id="scope-chain">
+      <h2 class="section-title">4. Scope Chain</h2>
+
+      <p class="concept">
+        <strong>Scope</strong> determines the accessibility of variables. The <strong>Scope Chain</strong> is how JS looks for variables.
+      </p>
+
+      <div class="code-block">
+<span class="keyword">function</span> <span class="function">a</span>() {
+    <span class="keyword">var</span> <span class="variable">b</span> = <span class="number">10</span>;
+    <span class="function">c</span>();
+
+    <span class="keyword">function</span> <span class="function">c</span>() {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">b</span>);  <span class="comment">// 10 - found in parent scope</span>
+    }
+}
+
+<span class="function">a</span>();
+      </div>
+
+      <div class="visual-diagram">
+        <div class="title">🔗 Scope Chain</div>
+        <div class="scope-chain-visual">
+          <div class="scope-box local">🎯 Local Scope</div>
+          <span class="arrow-right">➡️</span>
+          <div class="scope-box parent">👆 Parent Scope</div>
+          <span class="arrow-right">➡️</span>
+          <div class="scope-box global">🌍 Global Scope</div>
+          <span class="arrow-right">➡️</span>
+          <div class="scope-box null">null</div>
+        </div>
+      </div>
+
+      <div class="highlight-box green">
+        <strong>Lexical Environment</strong> = Local Memory + Reference to Parent's Lexical Environment
+      </div>
+
+      <div class="code-block">
+<span class="keyword">var</span> <span class="variable">x</span> = <span class="number">1</span>;
+
+<span class="keyword">function</span> <span class="function">a</span>() {
+    <span class="keyword">var</span> <span class="variable">x</span> = <span class="number">10</span>;
+    <span class="function">b</span>();
+}
+
+<span class="keyword">function</span> <span class="function">b</span>() {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">x</span>);  <span class="comment">// 1 (not 10!) - b's parent is Global, not a</span>
+}
+
+<span class="function">a</span>();
+      </div>
+
+      <div class="output">1</div>
+
+      <div class="note">
+        <strong>⚠️ Important:</strong> Scope chain depends on where the function is <em>written</em> (lexical), not where it's <em>called</em>!
+      </div>
+    </div>
+
+    <!-- Section 5: Temporal Dead Zone -->
+    <div class="notebook" id="tdz">
+      <h2 class="section-title">5. Temporal Dead Zone (TDZ)</h2>
+
+      <p class="concept">
+        The <strong>TDZ</strong> is the time between when a let/const variable is hoisted and when it's initialized.
+      </p>
+
+      <div class="code-block">
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">a</span>);  <span class="comment">// ReferenceError: Cannot access 'a' before initialization</span>
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">b</span>);  <span class="comment">// undefined</span>
+
+<span class="keyword">let</span> <span class="variable">a</span> = <span class="number">10</span>;
+<span class="keyword">var</span> <span class="variable">b</span> = <span class="number">100</span>;
+      </div>
+
+      <div class="highlight-box pink">
+        <strong>let & const ARE hoisted!</strong><br>
+        But they're in a "Temporal Dead Zone" until the line where they're initialized.
+      </div>
+
+      <div class="table-container">
+        <table>
+          <tr>
+            <th>Error Type</th>
+            <th>When it occurs</th>
+            <th>Example</th>
+          </tr>
+          <tr>
+            <td><strong>ReferenceError</strong></td>
+            <td>Accessing TDZ variable OR undefined variable</td>
+            <td>console.log(x) before let x</td>
+          </tr>
+          <tr>
+            <td><strong>TypeError</strong></td>
+            <td>Wrong operation on a type</td>
+            <td>Calling undefined as function</td>
+          </tr>
+          <tr>
+            <td><strong>SyntaxError</strong></td>
+            <td>Code parsing fails</td>
+            <td>const x; (missing initializer)</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="comparison">
+        <div class="vs-box left">
+          <strong>var</strong><br>
+          • Hoisted + initialized to undefined<br>
+          • Function/Global scoped<br>
+          • Can be redeclared<br>
+          • Attached to window
+        </div>
+        <div class="vs-box right">
+          <strong>let & const</strong><br>
+          • Hoisted but NOT initialized (TDZ)<br>
+          • Block scoped<br>
+          • Cannot be redeclared<br>
+          • NOT on window object
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 6: Block Scope & Shadowing -->
+    <div class="notebook" id="block-scope">
+      <h2 class="section-title">6. Block Scope & Shadowing</h2>
+
+      <p class="concept">
+        A <strong>Block</strong> { } is a compound statement. <strong>let</strong> and <strong>const</strong> are block-scoped.
+      </p>
+
+      <div class="code-block">
+{
+    <span class="keyword">var</span> <span class="variable">a</span> = <span class="number">10</span>;
+    <span class="keyword">let</span> <span class="variable">b</span> = <span class="number">20</span>;
+    <span class="keyword">const</span> <span class="variable">c</span> = <span class="number">30</span>;
+}
+
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">a</span>);  <span class="comment">// 10 ✓</span>
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">b</span>);  <span class="comment">// ReferenceError ✗</span>
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">c</span>);  <span class="comment">// ReferenceError ✗</span>
+      </div>
+
+      <div class="highlight-box blue">
+        <strong>Shadowing:</strong> When a variable in inner scope has the same name as outer scope variable.
+      </div>
+
+      <div class="code-block">
+<span class="keyword">var</span> <span class="variable">a</span> = <span class="number">100</span>;
+{
+    <span class="keyword">var</span> <span class="variable">a</span> = <span class="number">10</span>;  <span class="comment">// Shadows & modifies outer a</span>
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">a</span>);  <span class="comment">// 10</span>
+}
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">a</span>);  <span class="comment">// 10 (modified!)</span>
+
+<span class="keyword">let</span> <span class="variable">b</span> = <span class="number">100</span>;
+{
+    <span class="keyword">let</span> <span class="variable">b</span> = <span class="number">20</span>;  <span class="comment">// Shadows but separate variable</span>
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">b</span>);  <span class="comment">// 20</span>
+}
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">b</span>);  <span class="comment">// 100 (unchanged!)</span>
+      </div>
+
+      <div class="highlight-box" style="background: #ffcdd2; border-color: #f44336;">
+        <strong>⚠️ Illegal Shadowing:</strong>
+        <div class="code-block">
+<span class="keyword">let</span> <span class="variable">a</span> = <span class="number">20</span>;
+{
+    <span class="keyword">var</span> <span class="variable">a</span> = <span class="number">20</span>;  <span class="comment">// SyntaxError! Cannot shadow let with var</span>
+}
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 7: Closures -->
+    <div class="notebook" id="closures">
+      <h2 class="section-title">7. Closures</h2>
+
+      <div class="highlight-box purple">
+        <span class="emoji">💡</span> <strong>Definition:</strong><br>
+        A <strong>closure</strong> is a function bundled together with its lexical environment. It remembers variables from its outer scope even after the outer function has finished executing.
+      </div>
+
+      <div class="code-block">
+<span class="keyword">function</span> <span class="function">outer</span>() {
+    <span class="keyword">var</span> <span class="variable">a</span> = <span class="number">10</span>;
+
+    <span class="keyword">function</span> <span class="function">inner</span>() {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">a</span>);  <span class="comment">// 10</span>
+    }
+
+    <span class="keyword">return</span> <span class="variable">inner</span>;
+}
+
+<span class="keyword">var</span> <span class="variable">closureFn</span> = <span class="function">outer</span>();
+<span class="function">closureFn</span>();  <span class="comment">// 10 - still remembers 'a'!</span>
+      </div>
+
+      <div class="visual-diagram">
+        <div class="title">🔒 Closure = Function + Lexical Environment</div>
+        <div class="flow-diagram" style="background: transparent; border: none;">
+          <div class="flow-box" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+            <strong>📦 Function</strong><br>
+            <small>inner()</small>
+          </div>
+          <span class="arrow-right">➕</span>
+          <div class="flow-box" style="background: linear-gradient(135deg, #11998e, #38ef7d); color: white;">
+            <strong>🌍 Lexical Env</strong><br>
+            <small>{ a: 10 }</small>
+          </div>
+          <span class="arrow-right">🟰</span>
+          <div class="flow-box" style="background: linear-gradient(135deg, #f093fb, #f5576c); color: white; border: 3px solid #fff;">
+            <strong>🔒 Closure!</strong><br>
+            <small>Remembers 'a'</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-block">
+<span class="keyword">function</span> <span class="function">counter</span>() {
+    <span class="keyword">var</span> <span class="variable">count</span> = <span class="number">0</span>;
+
+    <span class="keyword">return</span> <span class="keyword">function</span> <span class="function">increment</span>() {
+        <span class="variable">count</span>++;
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">count</span>);
+    }
+}
+
+<span class="keyword">var</span> <span class="variable">counter1</span> = <span class="function">counter</span>();
+<span class="function">counter1</span>();  <span class="comment">// 1</span>
+<span class="function">counter1</span>();  <span class="comment">// 2</span>
+<span class="function">counter1</span>();  <span class="comment">// 3</span>
+      </div>
+
+      <div class="highlight-box green">
+        <strong>Uses of Closures:</strong><br>
+        • Module Design Pattern<br>
+        • Currying<br>
+        • Memoization<br>
+        • Data Hiding & Encapsulation<br>
+        • setTimeouts<br>
+        • Iterators<br>
+        • Maintaining state in async world
+      </div>
+    </div>
+
+    <!-- Section 8: setTimeout in Loops -->
+    <div class="notebook" id="settimeout-loop">
+      <h2 class="section-title">8. setTimeout in Loops</h2>
+
+      <p class="concept">
+        <span class="important">Classic Interview Question!</span> Why does this print 6, 6, 6, 6, 6?
+      </p>
+
+      <div class="code-block">
+<span class="comment">// ❌ Problem</span>
+<span class="keyword">function</span> <span class="function">x</span>() {
+    <span class="keyword">for</span> (<span class="keyword">var</span> <span class="variable">i</span> = <span class="number">1</span>; <span class="variable">i</span> <= <span class="number">5</span>; <span class="variable">i</span>++) {
+        <span class="function">setTimeout</span>(<span class="keyword">function</span>() {
+            <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">i</span>);
+        }, <span class="variable">i</span> * <span class="number">1000</span>);
+    }
+}
+<span class="function">x</span>();  <span class="comment">// 6, 6, 6, 6, 6</span>
+      </div>
+
+      <div class="highlight-box" style="background: #ffcdd2; border-color: #f44336;">
+        <strong>Why?</strong> var is function-scoped. All callbacks reference the SAME 'i'. By the time they run, i = 6.
+      </div>
+
+      <div class="comparison">
+        <div class="vs-box right">
+          <strong>✓ Solution 1: Use let</strong>
+          <div class="code-block" style="font-size: 0.85rem;">
+<span class="keyword">for</span> (<span class="keyword">let</span> <span class="variable">i</span> = <span class="number">1</span>; <span class="variable">i</span> <= <span class="number">5</span>; <span class="variable">i</span>++) {
+    <span class="function">setTimeout</span>(<span class="keyword">function</span>() {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">i</span>);
+    }, <span class="variable">i</span> * <span class="number">1000</span>);
+}
+<span class="comment">// 1, 2, 3, 4, 5</span>
+          </div>
+          Each iteration gets its own 'i'!
+        </div>
+        <div class="vs-box right">
+          <strong>✓ Solution 2: Closure</strong>
+          <div class="code-block" style="font-size: 0.85rem;">
+<span class="keyword">for</span> (<span class="keyword">var</span> <span class="variable">i</span> = <span class="number">1</span>; <span class="variable">i</span> <= <span class="number">5</span>; <span class="variable">i</span>++) {
+    <span class="keyword">function</span> <span class="function">close</span>(<span class="variable">x</span>) {
+        <span class="function">setTimeout</span>(<span class="keyword">function</span>() {
+            <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">x</span>);
+        }, <span class="variable">x</span> * <span class="number">1000</span>);
+    }
+    <span class="function">close</span>(<span class="variable">i</span>);
+}
+          </div>
+          Creates new scope for each i!
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 9: Functions -->
+    <div class="notebook" id="functions">
+      <h2 class="section-title">9. Function Types</h2>
+
+      <div class="table-container">
+        <table>
+          <tr>
+            <th>Type</th>
+            <th>Example</th>
+            <th>Hoisted?</th>
+          </tr>
+          <tr>
+            <td><strong>Function Statement / Declaration</strong></td>
+            <td><code>function a() { }</code></td>
+            <td>✓ Yes</td>
+          </tr>
+          <tr>
+            <td><strong>Function Expression</strong></td>
+            <td><code>var b = function() { }</code></td>
+            <td>✗ No (undefined)</td>
+          </tr>
+          <tr>
+            <td><strong>Named Function Expression</strong></td>
+            <td><code>var c = function xyz() { }</code></td>
+            <td>✗ No</td>
+          </tr>
+          <tr>
+            <td><strong>Arrow Function</strong></td>
+            <td><code>var d = () => { }</code></td>
+            <td>✗ No (undefined)</td>
+          </tr>
+          <tr>
+            <td><strong>Anonymous Function</strong></td>
+            <td><code>function() { }</code></td>
+            <td>Used as values</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="highlight-box blue">
+        <strong>First-Class Functions:</strong><br>
+        Functions can be:
+        <ul style="margin-left: 20px; margin-top: 10px;">
+          <li>Passed as arguments to other functions</li>
+          <li>Returned from functions</li>
+          <li>Assigned to variables</li>
+        </ul>
+      </div>
+
+      <div class="code-block">
+<span class="comment">// First-class function example</span>
+<span class="keyword">function</span> <span class="function">greet</span>(<span class="variable">fn</span>) {
+    <span class="variable">fn</span>();
+}
+
+<span class="function">greet</span>(<span class="keyword">function</span>() {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Hello!"</span>);
+});
+      </div>
+    </div>
+
+    <!-- Section 10: Callbacks -->
+    <div class="notebook" id="callbacks">
+      <h2 class="section-title">10. Callbacks</h2>
+
+      <div class="highlight-box yellow">
+        <strong>Definition:</strong> A <strong>callback</strong> is a function passed as an argument to another function, to be executed later.
+      </div>
+
+      <div class="code-block">
+<span class="keyword">function</span> <span class="function">fetchData</span>(<span class="variable">callback</span>) {
+    <span class="function">setTimeout</span>(<span class="keyword">function</span>() {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Data fetched!"</span>);
+        <span class="function">callback</span>();
+    }, <span class="number">2000</span>);
+}
+
+<span class="function">fetchData</span>(<span class="keyword">function</span>() {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Process data..."</span>);
+});
+
+<span class="comment">// Output after 2 seconds:</span>
+<span class="comment">// Data fetched!</span>
+<span class="comment">// Process data...</span>
+      </div>
+
+      <div class="code-block">
+<span class="comment">// Event Listener Example</span>
+<span class="variable">document</span>.<span class="function">getElementById</span>(<span class="string">"btn"</span>)
+    .<span class="function">addEventListener</span>(<span class="string">"click"</span>, <span class="keyword">function</span>() {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Button clicked!"</span>);
+    });
+      </div>
+
+      <div class="note">
+        <strong>⚠️ Callback Hell:</strong> Nested callbacks become hard to read and maintain. Solution: Use Promises or async/await.
+      </div>
+    </div>
+
+    <!-- Section 11: Event Loop -->
+    <div class="notebook" id="event-loop">
+      <h2 class="section-title">11. Event Loop & Web APIs</h2>
+
+      <p class="concept">
+        JavaScript is <strong>single-threaded</strong>, but the browser provides <strong>Web APIs</strong> for async operations.
+      </p>
+
+      <div class="visual-diagram">
+        <div class="title">🔄 Event Loop Architecture</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; max-width: 650px; margin: 0 auto;">
+          <div class="el-box callstack">
+            <div class="el-title" style="color: #90caf9;">📚 Call Stack</div>
+            <div class="el-items">
+              func()<br>
+              main()<br>
+              Global EC
+            </div>
+          </div>
+          <div class="el-box webapi" style="border-color: #a5d6a7;">
+            <div class="el-title" style="color: #a5d6a7;">🌐 Web APIs</div>
+            <div class="el-items">setTimeout<br>DOM<br>fetch</div>
+          </div>
+          <div class="el-box microtask" style="border-color: #f8bbd9;">
+            <div class="el-title" style="color: #f8bbd9;">⚡ Microtask Queue</div>
+            <div class="el-items">Promise.then()<br>MutationObserver</div>
+          </div>
+          <div class="el-box callback" style="border-color: #fff9c4; grid-column: 2 / 4;">
+            <div class="el-title" style="color: #fff9c4;">📋 Callback Queue (Macrotask)</div>
+            <div class="el-items">setTimeout callbacks • Event handlers</div>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 15px; color: #667eea; font-size: 1.5rem;">
+          🔄 Event Loop checks: Microtask → Callback Queue
+        </div>
+      </div>
+
+      <div class="highlight-box green">
+        <strong>Web APIs include:</strong><br>
+        • setTimeout / setInterval<br>
+        • DOM APIs<br>
+        • fetch<br>
+        • localStorage<br>
+        • console<br>
+        • location
+      </div>
+
+      <div class="highlight-box pink">
+        <strong>🔥 Microtask Queue vs Callback Queue:</strong><br><br>
+        <strong>Microtask Queue (Higher Priority):</strong><br>
+        • Promise callbacks (.then, .catch, .finally)<br>
+        • MutationObserver<br><br>
+        <strong>Callback Queue (Macrotask):</strong><br>
+        • setTimeout / setInterval<br>
+        • Event handlers
+      </div>
+
+      <div class="code-block">
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Start"</span>);
+
+<span class="function">setTimeout</span>(<span class="keyword">function</span>() {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"setTimeout"</span>);
+}, <span class="number">0</span>);
+
+Promise.<span class="function">resolve</span>().<span class="function">then</span>(<span class="keyword">function</span>() {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Promise"</span>);
+});
+
+<span class="variable">console</span>.<span class="function">log</span>(<span class="string">"End"</span>);
+      </div>
+
+      <div class="output">Start → End → Promise → setTimeout</div>
+
+      <div class="note">
+        <strong>Event Loop Rule:</strong> Microtask queue is completely emptied before ANY callback from callback queue runs!
+      </div>
+    </div>
+
+    <!-- Section 12: JS Runtime -->
+    <div class="notebook" id="js-runtime">
+      <h2 class="section-title">12. JS Runtime & V8 Engine</h2>
+
+      <div class="highlight-box blue">
+        <strong>JavaScript Runtime Environment contains:</strong><br>
+        • JS Engine (V8, SpiderMonkey, etc.)<br>
+        • Web APIs<br>
+        • Callback Queue<br>
+        • Microtask Queue<br>
+        • Event Loop
+      </div>
+
+      <div class="visual-diagram">
+        <div class="title">⚙️ V8 Engine Pipeline</div>
+        <div class="flow-diagram" style="background: transparent; border: none;">
+          <div class="flow-box" style="background: linear-gradient(135deg, #ff9a9e, #fecfef); border-color: #f44336;">
+            <strong>📄 Source Code</strong>
+          </div>
+          <span class="arrow-right">➡️</span>
+          <div class="flow-box" style="background: linear-gradient(135deg, #a1c4fd, #c2e9fb); border-color: #2196f3;">
+            <strong>🔍 Parser</strong><br>
+            <small>Tokenizing</small>
+          </div>
+          <span class="arrow-right">➡️</span>
+          <div class="flow-box" style="background: linear-gradient(135deg, #d4fc79, #96e6a1); border-color: #4caf50;">
+            <strong>🌳 AST</strong><br>
+            <small>Syntax Tree</small>
+          </div>
+          <span class="arrow-right">➡️</span>
+          <div class="flow-box" style="background: linear-gradient(135deg, #ffecd2, #fcb69f); border-color: #ff9800;">
+            <strong>🚀 Ignition</strong><br>
+            <small>Interpreter</small>
+          </div>
+          <span class="arrow-right">➡️</span>
+          <div class="flow-box" style="background: linear-gradient(135deg, #e0c3fc, #8ec5fc); border-color: #9c27b0;">
+            <strong>💾 Bytecode</strong>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 10px; color: #a5d6a7;">
+          ⬇️ Hot code detected ⬇️
+        </div>
+        <div style="text-align: center; margin-top: 10px;">
+          <div class="flow-box" style="background: linear-gradient(135deg, #f093fb, #f5576c); border-color: #e91e63; display: inline-block;">
+            <strong>🔥 TurboFan</strong><br>
+            <small>Optimizing Compiler</small>
+          </div>
+          <span class="arrow-right">➡️</span>
+          <div class="flow-box" style="background: linear-gradient(135deg, #667eea, #764ba2); border-color: #3f51b5; display: inline-block;">
+            <strong>⚡ Machine Code</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box orange">
+        <strong>V8 Engine Components:</strong><br><br>
+        <strong>Ignition</strong> - Interpreter (fast startup)<br>
+        <strong>TurboFan</strong> - Optimizing Compiler (efficient execution)<br><br>
+        <strong>JIT Compilation:</strong> Combines interpreter speed with compiler efficiency!
+      </div>
+
+      <div class="visual-diagram">
+        <div class="title">🧠 JS Engine Memory</div>
+        <div style="display: flex; justify-content: center; gap: 40px; align-items: stretch; flex-wrap: wrap;">
+          <div class="memory-section" style="background: rgba(248, 187, 217, 0.2); border-color: #f8bbd9; min-width: 180px;">
+            <div class="header" style="color: #f8bbd9;">📦 Memory Heap</div>
+            <div class="memory-item">Objects</div>
+            <div class="memory-item">Arrays</div>
+            <div class="memory-item">Functions</div>
+            <div class="memory-item" style="color: #888;">Unordered storage</div>
+          </div>
+          <div class="memory-section" style="background: rgba(255, 249, 196, 0.2); border-color: #fff9c4; min-width: 180px;">
+            <div class="header" style="color: #fff9c4;">📚 Call Stack</div>
+            <div class="memory-item">func() EC</div>
+            <div class="memory-item">main() EC</div>
+            <div class="memory-item">Global EC</div>
+            <div class="memory-item" style="color: #888;">LIFO order</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box green">
+        <strong>Garbage Collection:</strong><br>
+        • Mark & Sweep algorithm<br>
+        • Orinoco - parallel garbage collector<br>
+        • Oil Pan - concurrent marking<br><br>
+        V8 automatically frees memory that's no longer referenced!
+      </div>
+
+      <div class="note">
+        <strong>Inlining:</strong> V8 optimizes by replacing function calls with actual function body for small, frequently called functions.
+      </div>
+    </div>
+
+    <!-- Section 13: Higher Order Functions -->
+    <div class="notebook" id="hof">
+      <h2 class="section-title">13. Higher Order Functions</h2>
+
+      <div class="highlight-box blue">
+        <span class="emoji">💡</span> <strong>Definition:</strong><br>
+        A <strong>Higher Order Function</strong> is a function that either:
+        <ul style="margin-left: 20px; margin-top: 10px;">
+          <li>Takes a function as an argument (callback), OR</li>
+          <li>Returns a function</li>
+        </ul>
+      </div>
+
+      <div class="code-block">
+<span class="comment">// x is a Higher Order Function</span>
+<span class="comment">// y is a Callback Function</span>
+
+<span class="keyword">function</span> <span class="function">x</span>(<span class="variable">y</span>) {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Namaste"</span>);
+    <span class="function">y</span>();
+}
+
+<span class="keyword">function</span> <span class="function">y</span>() {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Hello"</span>);
+}
+
+<span class="function">x</span>(<span class="variable">y</span>);
+      </div>
+
+      <div class="output">Namaste → Hello</div>
+
+      <div class="code-block">
+<span class="comment">// Example: Calculate area, circumference, diameter</span>
+<span class="keyword">const</span> <span class="variable">radius</span> = [<span class="number">3</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">4</span>];
+
+<span class="keyword">const</span> <span class="function">area</span> = <span class="keyword">function</span>(<span class="variable">r</span>) {
+    <span class="keyword">return</span> Math.PI * <span class="variable">r</span> * <span class="variable">r</span>;
+};
+
+<span class="keyword">const</span> <span class="function">circumference</span> = <span class="keyword">function</span>(<span class="variable">r</span>) {
+    <span class="keyword">return</span> <span class="number">2</span> * Math.PI * <span class="variable">r</span>;
+};
+
+<span class="keyword">const</span> <span class="function">diameter</span> = <span class="keyword">function</span>(<span class="variable">r</span>) {
+    <span class="keyword">return</span> <span class="number">2</span> * <span class="variable">r</span>;
+};
+
+<span class="comment">// Higher Order Function - reusable!</span>
+<span class="keyword">const</span> <span class="function">calculate</span> = <span class="keyword">function</span>(<span class="variable">radius</span>, <span class="variable">logic</span>) {
+    <span class="keyword">const</span> <span class="variable">output</span> = [];
+    <span class="keyword">for</span> (<span class="keyword">let</span> <span class="variable">i</span> = <span class="number">0</span>; <span class="variable">i</span> < <span class="variable">radius</span>.length; <span class="variable">i</span>++) {
+        <span class="variable">output</span>.<span class="function">push</span>(<span class="function">logic</span>(<span class="variable">radius</span>[<span class="variable">i</span>]));
+    }
+    <span class="keyword">return</span> <span class="variable">output</span>;
+};
+
+<span class="variable">console</span>.<span class="function">log</span>(<span class="function">calculate</span>(<span class="variable">radius</span>, <span class="variable">area</span>));
+<span class="variable">console</span>.<span class="function">log</span>(<span class="function">calculate</span>(<span class="variable">radius</span>, <span class="variable">circumference</span>));
+<span class="variable">console</span>.<span class="function">log</span>(<span class="function">calculate</span>(<span class="variable">radius</span>, <span class="variable">diameter</span>));
+      </div>
+
+      <div class="highlight-box green">
+        <strong>Why use HOF?</strong><br>
+        • Code Reusability<br>
+        • Abstraction<br>
+        • Cleaner, more readable code<br>
+        • Functional programming patterns
+      </div>
+    </div>
+
+    <!-- Section 14: Array.map() -->
+    <div class="notebook" id="map">
+      <h2 class="section-title">14. Array.map()</h2>
+
+      <div class="highlight-box purple">
+        <strong>map()</strong> creates a NEW array by transforming each element using a callback function.
+      </div>
+
+      <div class="code-block">
+<span class="keyword">const</span> <span class="variable">arr</span> = [<span class="number">5</span>, <span class="number">1</span>, <span class="number">3</span>, <span class="number">2</span>, <span class="number">6</span>];
+
+<span class="comment">// Double each element</span>
+<span class="keyword">const</span> <span class="variable">double</span> = <span class="variable">arr</span>.<span class="function">map</span>((<span class="variable">x</span>) => <span class="variable">x</span> * <span class="number">2</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">double</span>);  <span class="comment">// [10, 2, 6, 4, 12]</span>
+
+<span class="comment">// Triple each element</span>
+<span class="keyword">const</span> <span class="variable">triple</span> = <span class="variable">arr</span>.<span class="function">map</span>((<span class="variable">x</span>) => <span class="variable">x</span> * <span class="number">3</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">triple</span>);  <span class="comment">// [15, 3, 9, 6, 18]</span>
+
+<span class="comment">// Convert to binary</span>
+<span class="keyword">const</span> <span class="variable">binary</span> = <span class="variable">arr</span>.<span class="function">map</span>((<span class="variable">x</span>) => <span class="variable">x</span>.<span class="function">toString</span>(<span class="number">2</span>));
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">binary</span>);  <span class="comment">// ['101', '1', '11', '10', '110']</span>
+      </div>
+
+      <div class="code-block">
+<span class="comment">// Working with objects</span>
+<span class="keyword">const</span> <span class="variable">users</span> = [
+    { <span class="variable">firstName</span>: <span class="string">"Akshay"</span>, <span class="variable">lastName</span>: <span class="string">"Saini"</span>, <span class="variable">age</span>: <span class="number">26</span> },
+    { <span class="variable">firstName</span>: <span class="string">"Donald"</span>, <span class="variable">lastName</span>: <span class="string">"Trump"</span>, <span class="variable">age</span>: <span class="number">75</span> },
+    { <span class="variable">firstName</span>: <span class="string">"Elon"</span>, <span class="variable">lastName</span>: <span class="string">"Musk"</span>, <span class="variable">age</span>: <span class="number">50</span> }
+];
+
+<span class="comment">// Get full names</span>
+<span class="keyword">const</span> <span class="variable">fullNames</span> = <span class="variable">users</span>.<span class="function">map</span>((<span class="variable">x</span>) => <span class="variable">x</span>.<span class="variable">firstName</span> + <span class="string">" "</span> + <span class="variable">x</span>.<span class="variable">lastName</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">fullNames</span>);
+<span class="comment">// ['Akshay Saini', 'Donald Trump', 'Elon Musk']</span>
+      </div>
+
+      <div class="note">
+        <strong>Remember:</strong> map() returns a NEW array. It doesn't modify the original!
+      </div>
+    </div>
+
+    <!-- Section 15: Array.filter() -->
+    <div class="notebook" id="filter">
+      <h2 class="section-title">15. Array.filter()</h2>
+
+      <div class="highlight-box pink">
+        <strong>filter()</strong> creates a NEW array with elements that pass a test (return true from callback).
+      </div>
+
+      <div class="code-block">
+<span class="keyword">const</span> <span class="variable">arr</span> = [<span class="number">5</span>, <span class="number">1</span>, <span class="number">3</span>, <span class="number">2</span>, <span class="number">6</span>];
+
+<span class="comment">// Filter odd numbers</span>
+<span class="keyword">const</span> <span class="variable">oddNumbers</span> = <span class="variable">arr</span>.<span class="function">filter</span>((<span class="variable">x</span>) => <span class="variable">x</span> % <span class="number">2</span> !== <span class="number">0</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">oddNumbers</span>);  <span class="comment">// [5, 1, 3]</span>
+
+<span class="comment">// Filter numbers greater than 4</span>
+<span class="keyword">const</span> <span class="variable">greaterThan4</span> = <span class="variable">arr</span>.<span class="function">filter</span>((<span class="variable">x</span>) => <span class="variable">x</span> > <span class="number">4</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">greaterThan4</span>);  <span class="comment">// [5, 6]</span>
+
+<span class="comment">// Filter even numbers</span>
+<span class="keyword">const</span> <span class="variable">evenNumbers</span> = <span class="variable">arr</span>.<span class="function">filter</span>((<span class="variable">x</span>) => <span class="variable">x</span> % <span class="number">2</span> === <span class="number">0</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">evenNumbers</span>);  <span class="comment">// [2, 6]</span>
+      </div>
+
+      <div class="code-block">
+<span class="comment">// Filter with objects - users with age > 30</span>
+<span class="keyword">const</span> <span class="variable">above30</span> = <span class="variable">users</span>.<span class="function">filter</span>((<span class="variable">user</span>) => <span class="variable">user</span>.<span class="variable">age</span> > <span class="number">30</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">above30</span>);
+<span class="comment">// [{ firstName: 'Donald', age: 75 }, { firstName: 'Elon', age: 50 }]</span>
+      </div>
+    </div>
+
+    <!-- Section 16: Array.reduce() -->
+    <div class="notebook" id="reduce">
+      <h2 class="section-title">16. Array.reduce()</h2>
+
+      <div class="highlight-box blue">
+        <strong>reduce()</strong> reduces the array to a SINGLE value by executing a reducer function on each element.
+      </div>
+
+      <div class="code-block">
+<span class="keyword">const</span> <span class="variable">arr</span> = [<span class="number">5</span>, <span class="number">1</span>, <span class="number">3</span>, <span class="number">2</span>, <span class="number">6</span>];
+
+<span class="comment">// Sum of all elements</span>
+<span class="keyword">const</span> <span class="variable">sum</span> = <span class="variable">arr</span>.<span class="function">reduce</span>((<span class="variable">acc</span>, <span class="variable">curr</span>) => {
+    <span class="variable">acc</span> = <span class="variable">acc</span> + <span class="variable">curr</span>;
+    <span class="keyword">return</span> <span class="variable">acc</span>;
+}, <span class="number">0</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">sum</span>);  <span class="comment">// 17</span>
+
+<span class="comment">// Find maximum</span>
+<span class="keyword">const</span> <span class="variable">max</span> = <span class="variable">arr</span>.<span class="function">reduce</span>((<span class="variable">acc</span>, <span class="variable">curr</span>) => {
+    <span class="keyword">if</span> (<span class="variable">curr</span> > <span class="variable">acc</span>) {
+        <span class="variable">acc</span> = <span class="variable">curr</span>;
+    }
+    <span class="keyword">return</span> <span class="variable">acc</span>;
+}, <span class="number">0</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">max</span>);  <span class="comment">// 6</span>
+      </div>
+
+      <div class="visual-diagram">
+        <div class="title">🔄 reduce() Flow</div>
+        <div style="color: #90caf9; text-align: center; margin-bottom: 15px; font-family: 'Fira Code', monospace;">
+          arr.reduce((acc, curr) => acc + curr, 0)
+        </div>
+        <div class="flow-diagram" style="background: transparent; border: none;">
+          <div style="text-align: center;">
+            <div class="flow-box" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+              <small>acc</small><br><strong>0</strong>
+            </div>
+            <div style="color: #888; font-size: 0.8rem;">initial</div>
+          </div>
+          <span class="arrow-right">➕5➡️</span>
+          <div style="text-align: center;">
+            <div class="flow-box" style="background: linear-gradient(135deg, #11998e, #38ef7d); color: white;">
+              <small>acc</small><br><strong>5</strong>
+            </div>
+          </div>
+          <span class="arrow-right">➕1➡️</span>
+          <div style="text-align: center;">
+            <div class="flow-box" style="background: linear-gradient(135deg, #f093fb, #f5576c); color: white;">
+              <small>acc</small><br><strong>6</strong>
+            </div>
+          </div>
+          <span class="arrow-right">➕...➡️</span>
+          <div style="text-align: center;">
+            <div class="flow-box" style="background: linear-gradient(135deg, #ffecd2, #fcb69f); color: #333; border: 3px solid #4caf50;">
+              <small>result</small><br><strong>17</strong>
+            </div>
+            <div style="color: #4caf50; font-size: 0.8rem;">✓ final</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box green">
+        <strong>Method Chaining:</strong><br>
+        Combine map, filter, and reduce!
+      </div>
+
+      <div class="code-block">
+<span class="comment">// Get first names of users with age > 30</span>
+<span class="keyword">const</span> <span class="variable">output</span> = <span class="variable">users</span>
+    .<span class="function">filter</span>((<span class="variable">x</span>) => <span class="variable">x</span>.<span class="variable">age</span> > <span class="number">30</span>)
+    .<span class="function">map</span>((<span class="variable">x</span>) => <span class="variable">x</span>.<span class="variable">firstName</span>);
+
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">output</span>);  <span class="comment">// ['Donald', 'Elon']</span>
+      </div>
+    </div>
+
+    <!-- Section 17: Callback Hell -->
+    <div class="notebook" id="callback-hell">
+      <h2 class="section-title">17. Callback Hell</h2>
+
+      <div class="highlight-box" style="background: #ffcdd2; border-color: #f44336;">
+        <strong>Callback Hell (Pyramid of Doom)</strong>: When callbacks are nested inside callbacks, creating hard-to-read code.
+      </div>
+
+      <div class="code-block">
+<span class="comment">// ❌ Callback Hell - Hard to read & maintain!</span>
+<span class="keyword">const</span> <span class="variable">cart</span> = [<span class="string">"shoes"</span>, <span class="string">"pants"</span>, <span class="string">"kurta"</span>];
+
+<span class="variable">api</span>.<span class="function">createOrder</span>(<span class="variable">cart</span>, <span class="keyword">function</span>() {
+    <span class="variable">api</span>.<span class="function">proceedToPayment</span>(<span class="keyword">function</span>() {
+        <span class="variable">api</span>.<span class="function">showOrderSummary</span>(<span class="keyword">function</span>() {
+            <span class="variable">api</span>.<span class="function">updateWallet</span>(<span class="keyword">function</span>() {
+                <span class="comment">// More nesting...</span>
+            });
+        });
+    });
+});
+      </div>
+
+      <div class="visual-diagram">
+        <div class="title">😱 Pyramid of Doom</div>
+        <div style="text-align: center; font-family: 'Fira Code', monospace; font-size: 0.9rem;">
+          <div style="color: #f44336;">createOrder(cart, function() {</div>
+          <div style="color: #ff9800; margin-left: 20px;">proceedToPayment(function() {</div>
+          <div style="color: #ffc107; margin-left: 40px;">showOrderSummary(function() {</div>
+          <div style="color: #8bc34a; margin-left: 60px;">updateWallet(function() {</div>
+          <div style="color: #4caf50; margin-left: 80px;">// 😵 Deep nesting!</div>
+          <div style="color: #8bc34a; margin-left: 60px;">});</div>
+          <div style="color: #ffc107; margin-left: 40px;">});</div>
+          <div style="color: #ff9800; margin-left: 20px;">});</div>
+          <div style="color: #f44336;">});</div>
+        </div>
+      </div>
+
+      <div class="comparison">
+        <div class="vs-box left">
+          <strong>❌ Problems:</strong><br>
+          • Pyramid of Doom<br>
+          • Hard to maintain<br>
+          • <strong>Inversion of Control</strong>
+        </div>
+        <div class="vs-box right">
+          <strong>✓ Solution:</strong><br>
+          • Use Promises<br>
+          • Use async/await<br>
+          • Better error handling
+        </div>
+      </div>
+
+      <div class="highlight-box orange">
+        <strong>🔥 Inversion of Control:</strong><br>
+        When we pass a callback to an external API, we lose control. We're trusting the API will call our callback correctly. This is dangerous!
+      </div>
+    </div>
+
+    <!-- Section 18: Promises -->
+    <div class="notebook" id="promises">
+      <h2 class="section-title">18. Promises</h2>
+
+      <div class="highlight-box purple">
+        <span class="emoji">💡</span> <strong>Definition:</strong><br>
+        A <strong>Promise</strong> is an object representing the eventual completion (or failure) of an asynchronous operation.
+      </div>
+
+      <div class="visual-diagram">
+        <div class="title">🎯 Promise States</div>
+        <div class="promise-states">
+          <div class="state-box pending">
+            <div>⏳</div>
+            <strong>Pending</strong>
+            <div style="font-size: 0.8rem;">Initial state</div>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+            <div style="color: #4caf50;">resolve() ➡️</div>
+            <div style="color: #f44336;">reject() ➡️</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 15px;">
+            <div class="state-box fulfilled">
+              <div>✅</div>
+              <strong>Fulfilled</strong>
+              <div style="font-size: 0.8rem;">Success!</div>
+            </div>
+            <div class="state-box rejected">
+              <div>❌</div>
+              <strong>Rejected</strong>
+              <div style="font-size: 0.8rem;">Failed!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-block">
+<span class="comment">// Creating a Promise</span>
+<span class="keyword">function</span> <span class="function">createOrder</span>(<span class="variable">cart</span>) {
+    <span class="keyword">const</span> <span class="variable">pr</span> = <span class="keyword">new</span> Promise(<span class="keyword">function</span>(<span class="variable">resolve</span>, <span class="variable">reject</span>) {
+        <span class="comment">// Validate cart</span>
+        <span class="keyword">if</span> (!<span class="function">validateCart</span>(<span class="variable">cart</span>)) {
+            <span class="keyword">const</span> <span class="variable">err</span> = <span class="keyword">new</span> Error(<span class="string">"Cart is not valid"</span>);
+            <span class="function">reject</span>(<span class="variable">err</span>);
+        }
+        <span class="comment">// Success</span>
+        <span class="keyword">const</span> <span class="variable">orderId</span> = <span class="string">"12345"</span>;
+        <span class="function">resolve</span>(<span class="variable">orderId</span>);
+    });
+    <span class="keyword">return</span> <span class="variable">pr</span>;
+}
+
+<span class="comment">// Using the promise</span>
+<span class="function">createOrder</span>(<span class="variable">cart</span>)
+    .<span class="function">then</span>(<span class="keyword">function</span>(<span class="variable">orderId</span>) {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">orderId</span>);
+    })
+    .<span class="function">catch</span>(<span class="keyword">function</span>(<span class="variable">err</span>) {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">err</span>.<span class="variable">message</span>);
+    });
+      </div>
+
+      <div class="highlight-box green">
+        <strong>Why Promises are Better:</strong><br>
+        • We have control - promise object is with us<br>
+        • Callback is attached, not passed<br>
+        • Promise is immutable once settled<br>
+        • Guaranteed to be called once
+      </div>
+    </div>
+
+    <!-- Section 19: Promise Chaining -->
+    <div class="notebook" id="promise-chaining">
+      <h2 class="section-title">19. Promise Chaining</h2>
+
+      <div class="highlight-box blue">
+        <strong>Chaining</strong> allows sequential async operations without nesting!
+      </div>
+
+      <div class="code-block">
+<span class="comment">// ✓ Promise Chaining - Clean & Readable!</span>
+<span class="function">createOrder</span>(<span class="variable">cart</span>)
+    .<span class="function">then</span>(<span class="keyword">function</span>(<span class="variable">orderId</span>) {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">orderId</span>);
+        <span class="keyword">return</span> <span class="function">proceedToPayment</span>(<span class="variable">orderId</span>);
+    })
+    .<span class="function">then</span>(<span class="keyword">function</span>(<span class="variable">paymentInfo</span>) {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">paymentInfo</span>);
+        <span class="keyword">return</span> <span class="function">showOrderSummary</span>(<span class="variable">paymentInfo</span>);
+    })
+    .<span class="function">then</span>(<span class="keyword">function</span>(<span class="variable">summary</span>) {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">summary</span>);
+        <span class="keyword">return</span> <span class="function">updateWallet</span>(<span class="variable">summary</span>);
+    })
+    .<span class="function">catch</span>(<span class="keyword">function</span>(<span class="variable">err</span>) {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">err</span>.<span class="variable">message</span>);
+    });
+      </div>
+
+      <div class="visual-diagram">
+        <div class="title">🔗 Promise Chain Flow</div>
+        <div class="prototype-chain" style="flex-direction: row; flex-wrap: wrap; gap: 15px;">
+          <div class="proto-box" style="background: linear-gradient(135deg, #667eea, #764ba2);">🛒 createOrder</div>
+          <span class="proto-arrow">➡️</span>
+          <div class="proto-box" style="background: linear-gradient(135deg, #11998e, #38ef7d);">💳 proceedToPayment</div>
+          <span class="proto-arrow">➡️</span>
+          <div class="proto-box" style="background: linear-gradient(135deg, #f093fb, #f5576c);">📋 showOrderSummary</div>
+          <span class="proto-arrow">➡️</span>
+          <div class="proto-box" style="background: linear-gradient(135deg, #ffecd2, #fcb69f); color: #333;">💰 updateWallet</div>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>⚠️ Important:</strong> Always <code>return</code> the promise in each .then() to maintain the chain!
+      </div>
+    </div>
+
+    <!-- Section 20: Fetch API -->
+    <div class="notebook" id="fetch-api">
+      <h2 class="section-title">20. Fetch API</h2>
+
+      <div class="highlight-box blue">
+        <strong>fetch()</strong> returns a Promise that resolves to a Response object.
+      </div>
+
+      <div class="code-block">
+<span class="keyword">const</span> <span class="variable">GITHUB_URL</span> = <span class="string">"https://api.github.com/users/akshaymarch7"</span>;
+
+<span class="function">fetch</span>(<span class="variable">GITHUB_URL</span>)
+    .<span class="function">then</span>(<span class="keyword">function</span>(<span class="variable">response</span>) {
+        <span class="keyword">return</span> <span class="variable">response</span>.<span class="function">json</span>();  <span class="comment">// Also returns a promise!</span>
+    })
+    .<span class="function">then</span>(<span class="keyword">function</span>(<span class="variable">data</span>) {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">data</span>);
+    })
+    .<span class="function">catch</span>(<span class="keyword">function</span>(<span class="variable">err</span>) {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Error:"</span>, <span class="variable">err</span>);
+    });
+      </div>
+
+      <div class="visual-diagram">
+        <div class="title">🌐 Fetch API Flow</div>
+        <div class="flow-diagram" style="background: transparent; border: none;">
+          <div class="flow-box" style="background: linear-gradient(135deg, #a1c4fd, #c2e9fb); border-color: #2196f3;">
+            <strong>🚀 fetch(url)</strong><br>
+            <small>Returns Promise</small>
+          </div>
+          <span class="arrow-right">➡️</span>
+          <div class="flow-box" style="background: linear-gradient(135deg, #d4fc79, #96e6a1); border-color: #4caf50;">
+            <strong>📥 .then(res)</strong><br>
+            <small>Response object</small>
+          </div>
+          <span class="arrow-right">➡️</span>
+          <div class="flow-box" style="background: linear-gradient(135deg, #ffecd2, #fcb69f); border-color: #ff9800;">
+            <strong>🔄 res.json()</strong><br>
+            <small>Returns Promise</small>
+          </div>
+          <span class="arrow-right">➡️</span>
+          <div class="flow-box" style="background: linear-gradient(135deg, #e0c3fc, #8ec5fc); border-color: #9c27b0;">
+            <strong>📦 .then(data)</strong><br>
+            <small>Actual data!</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-block">
+<span class="comment">// Arrow function version</span>
+<span class="function">fetch</span>(<span class="variable">GITHUB_URL</span>)
+    .<span class="function">then</span>(<span class="variable">res</span> => <span class="variable">res</span>.<span class="function">json</span>())
+    .<span class="function">then</span>(<span class="variable">data</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">data</span>))
+    .<span class="function">catch</span>(<span class="variable">err</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">err</span>));
+      </div>
+
+      <div class="note">
+        <strong>Remember:</strong> <code>response.json()</code> also returns a Promise!
+      </div>
+    </div>
+
+    <!-- Section 21: Promise APIs -->
+    <div class="notebook" id="promise-apis">
+      <h2 class="section-title">21. Promise APIs</h2>
+
+      <div class="highlight-box blue">
+        <strong>Promise.all([p1, p2, p3])</strong><br>
+        Waits for ALL promises. Returns array of results. <span class="important">Fails fast</span> - if ANY rejects, immediately rejects.
+      </div>
+
+      <div class="code-block">
+<span class="keyword">const</span> <span class="variable">p1</span> = <span class="keyword">new</span> Promise(<span class="variable">resolve</span> => <span class="function">setTimeout</span>(() => <span class="function">resolve</span>(<span class="string">"P1 Success"</span>), <span class="number">3000</span>));
+<span class="keyword">const</span> <span class="variable">p2</span> = <span class="keyword">new</span> Promise(<span class="variable">resolve</span> => <span class="function">setTimeout</span>(() => <span class="function">resolve</span>(<span class="string">"P2 Success"</span>), <span class="number">1000</span>));
+<span class="keyword">const</span> <span class="variable">p3</span> = <span class="keyword">new</span> Promise(<span class="variable">resolve</span> => <span class="function">setTimeout</span>(() => <span class="function">resolve</span>(<span class="string">"P3 Success"</span>), <span class="number">2000</span>));
+
+Promise.<span class="function">all</span>([<span class="variable">p1</span>, <span class="variable">p2</span>, <span class="variable">p3</span>])
+    .<span class="function">then</span>(<span class="variable">results</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">results</span>))
+    .<span class="function">catch</span>(<span class="variable">err</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">err</span>));
+<span class="comment">// After 3s: ["P1 Success", "P2 Success", "P3 Success"]</span>
+      </div>
+
+      <div class="highlight-box green">
+        <strong>Promise.allSettled([p1, p2, p3])</strong><br>
+        Waits for ALL to settle (resolve OR reject). Returns array of {status, value/reason}.
+      </div>
+
+      <div class="code-block">
+Promise.<span class="function">allSettled</span>([<span class="variable">p1</span>, <span class="variable">p2</span>, <span class="variable">p3</span>])
+    .<span class="function">then</span>(<span class="variable">results</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">results</span>));
+<span class="comment">// [{status: "fulfilled", value: "P1"}, {status: "rejected", reason: Error}, ...]</span>
+      </div>
+
+      <div class="highlight-box orange">
+        <strong>Promise.race([p1, p2, p3])</strong><br>
+        Returns the FIRST settled promise (resolve OR reject). Winner takes all!
+      </div>
+
+      <div class="code-block">
+Promise.<span class="function">race</span>([<span class="variable">p1</span>, <span class="variable">p2</span>, <span class="variable">p3</span>])
+    .<span class="function">then</span>(<span class="variable">result</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">result</span>))
+    .<span class="function">catch</span>(<span class="variable">err</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">err</span>));
+<span class="comment">// After 1s: "P2 Success" (first to settle)</span>
+      </div>
+
+      <div class="highlight-box pink">
+        <strong>Promise.any([p1, p2, p3])</strong><br>
+        Returns the FIRST <strong>fulfilled</strong> promise. Ignores rejections unless ALL reject.
+      </div>
+
+      <div class="code-block">
+Promise.<span class="function">any</span>([<span class="variable">p1</span>, <span class="variable">p2</span>, <span class="variable">p3</span>])
+    .<span class="function">then</span>(<span class="variable">result</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">result</span>))
+    .<span class="function">catch</span>(<span class="variable">err</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">err</span>));  <span class="comment">// AggregateError if all fail</span>
+      </div>
+
+      <table>
+        <tr>
+          <th>Method</th>
+          <th>Waits for</th>
+          <th>Returns</th>
+        </tr>
+        <tr>
+          <td><strong>Promise.all</strong></td>
+          <td>All to fulfill</td>
+          <td>Array of values OR first rejection</td>
+        </tr>
+        <tr>
+          <td><strong>Promise.allSettled</strong></td>
+          <td>All to settle</td>
+          <td>Array of {status, value/reason}</td>
+        </tr>
+        <tr>
+          <td><strong>Promise.race</strong></td>
+          <td>First to settle</td>
+          <td>First settled value OR error</td>
+        </tr>
+        <tr>
+          <td><strong>Promise.any</strong></td>
+          <td>First to fulfill</td>
+          <td>First fulfilled value OR AggregateError</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Section 22: async/await -->
+    <div class="notebook" id="async-await">
+      <h2 class="section-title">22. async/await</h2>
+
+      <div class="highlight-box purple">
+        <strong>async/await</strong> is syntactic sugar over Promises. Makes async code look synchronous!
+      </div>
+
+      <div class="code-block">
+<span class="comment">// async function ALWAYS returns a Promise</span>
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="function">getData</span>() {
+    <span class="keyword">return</span> <span class="string">"Namaste"</span>;
+}
+
+<span class="keyword">const</span> <span class="variable">dataPromise</span> = <span class="function">getData</span>();
+<span class="variable">dataPromise</span>.<span class="function">then</span>(<span class="variable">res</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">res</span>));  <span class="comment">// "Namaste"</span>
+      </div>
+
+      <div class="highlight-box" style="background: #ffcdd2; border-color: #f44336;">
+        <strong>⚠️ await can ONLY be used inside an async function!</strong>
+      </div>
+
+      <div class="code-block">
+<span class="keyword">const</span> <span class="variable">p</span> = <span class="keyword">new</span> Promise(<span class="variable">resolve</span> => {
+    <span class="function">setTimeout</span>(() => <span class="function">resolve</span>(<span class="string">"Promise Resolved!"</span>), <span class="number">10000</span>);
+});
+
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="function">handlePromise</span>() {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Hello World"</span>);
+
+    <span class="keyword">const</span> <span class="variable">val</span> = <span class="keyword">await</span> <span class="variable">p</span>;  <span class="comment">// Waits here until p resolves</span>
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">"Namaste JavaScript"</span>);
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">val</span>);
+}
+
+<span class="function">handlePromise</span>();
+<span class="comment">// Output: Hello World → (10s wait) → Namaste JavaScript → Promise Resolved!</span>
+      </div>
+
+      <div class="highlight-box green">
+        <strong>Fetch with async/await:</strong>
+      </div>
+
+      <div class="code-block">
+<span class="keyword">const</span> <span class="variable">API_URL</span> = <span class="string">"https://api.github.com/users/akshaymarch7"</span>;
+
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="function">handlePromise</span>() {
+    <span class="keyword">try</span> {
+        <span class="keyword">const</span> <span class="variable">data</span> = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="variable">API_URL</span>);
+        <span class="keyword">const</span> <span class="variable">jsonValue</span> = <span class="keyword">await</span> <span class="variable">data</span>.<span class="function">json</span>();
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">jsonValue</span>);
+    } <span class="keyword">catch</span> (<span class="variable">err</span>) {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">err</span>);
+    }
+}
+
+<span class="function">handlePromise</span>();
+      </div>
+
+      <div class="comparison">
+        <div class="vs-box left">
+          <strong>.then/.catch</strong>
+          <div class="code-block" style="font-size: 0.85rem;">
+<span class="function">fetch</span>(<span class="variable">url</span>)
+  .<span class="function">then</span>(<span class="variable">res</span> => <span class="variable">res</span>.<span class="function">json</span>())
+  .<span class="function">then</span>(<span class="variable">data</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">data</span>))
+  .<span class="function">catch</span>(<span class="variable">err</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">err</span>));
+          </div>
+        </div>
+        <div class="vs-box right">
+          <strong>async/await</strong>
+          <div class="code-block" style="font-size: 0.85rem;">
+<span class="keyword">const</span> <span class="variable">res</span> = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="variable">url</span>);
+<span class="keyword">const</span> <span class="variable">data</span> = <span class="keyword">await</span> <span class="variable">res</span>.<span class="function">json</span>();
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">data</span>);
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 23: this Keyword -->
+    <div class="notebook" id="this-keyword">
+      <h2 class="section-title">23. this Keyword</h2>
+
+      <div class="highlight-box blue">
+        <strong>this</strong> refers to the object that is executing the current function. Its value depends on HOW the function is called.
+      </div>
+
+      <div class="code-block">
+<span class="comment">// In global space</span>
+<span class="variable">console</span>.<span class="function">log</span>(<span class="keyword">this</span>);  <span class="comment">// window (browser) / global (Node)</span>
+
+<span class="comment">// Inside a function</span>
+<span class="keyword">function</span> <span class="function">x</span>() {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="keyword">this</span>);
+}
+<span class="function">x</span>();  <span class="comment">// window (non-strict) / undefined (strict mode)</span>
+      </div>
+
+      <div class="highlight-box orange">
+        <strong>this Substitution (Non-strict mode only):</strong><br>
+        If this is undefined or null, it gets replaced with the global object.
+      </div>
+
+      <div class="code-block">
+<span class="comment">// Inside an object method</span>
+<span class="keyword">const</span> <span class="variable">obj</span> = {
+    <span class="variable">a</span>: <span class="number">10</span>,
+    <span class="variable">x</span>: <span class="keyword">function</span>() {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="keyword">this</span>);  <span class="comment">// obj</span>
+    }
+};
+<span class="variable">obj</span>.<span class="function">x</span>();  <span class="comment">// {a: 10, x: f}</span>
+      </div>
+
+      <div class="highlight-box pink">
+        <strong>Arrow functions don't have their own this!</strong><br>
+        They inherit this from their enclosing lexical scope.
+      </div>
+
+      <div class="code-block">
+<span class="keyword">const</span> <span class="variable">obj2</span> = {
+    <span class="variable">a</span>: <span class="number">20</span>,
+    <span class="variable">x</span>: () => {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="keyword">this</span>);  <span class="comment">// window (enclosing scope)</span>
+    }
+};
+<span class="variable">obj2</span>.<span class="function">x</span>();
+      </div>
+
+      <table>
+        <tr>
+          <th>Context</th>
+          <th>this value</th>
+        </tr>
+        <tr>
+          <td>Global</td>
+          <td>window / global</td>
+        </tr>
+        <tr>
+          <td>Function (non-strict)</td>
+          <td>window</td>
+        </tr>
+        <tr>
+          <td>Function (strict)</td>
+          <td>undefined</td>
+        </tr>
+        <tr>
+          <td>Object method</td>
+          <td>The object</td>
+        </tr>
+        <tr>
+          <td>Arrow function</td>
+          <td>Enclosing lexical scope</td>
+        </tr>
+        <tr>
+          <td>DOM event</td>
+          <td>The HTML element</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Section 24: call, apply, bind -->
+    <div class="notebook" id="call-apply-bind">
+      <h2 class="section-title">24. call, apply, bind</h2>
+
+      <div class="highlight-box green">
+        These methods allow you to explicitly set the value of <strong>this</strong> when calling a function.
+      </div>
+
+      <div class="code-block">
+<span class="keyword">let</span> <span class="variable">name</span> = {
+    <span class="variable">firstName</span>: <span class="string">"Akshay"</span>,
+    <span class="variable">lastName</span>: <span class="string">"Saini"</span>,
+    <span class="variable">printFullName</span>: <span class="keyword">function</span>() {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="keyword">this</span>.<span class="variable">firstName</span> + <span class="string">" "</span> + <span class="keyword">this</span>.<span class="variable">lastName</span>);
+    }
+};
+
+<span class="variable">name</span>.<span class="function">printFullName</span>();  <span class="comment">// Akshay Saini</span>
+
+<span class="keyword">let</span> <span class="variable">name2</span> = {
+    <span class="variable">firstName</span>: <span class="string">"Sachin"</span>,
+    <span class="variable">lastName</span>: <span class="string">"Tendulkar"</span>
+};
+      </div>
+
+      <div class="highlight-box blue">
+        <strong>call(thisArg, arg1, arg2, ...)</strong><br>
+        Invokes the function immediately with specified this and arguments.
+      </div>
+
+      <div class="code-block">
+<span class="comment">// Function borrowing with call</span>
+<span class="variable">name</span>.<span class="variable">printFullName</span>.<span class="function">call</span>(<span class="variable">name2</span>);  <span class="comment">// Sachin Tendulkar</span>
+
+<span class="comment">// With arguments</span>
+<span class="keyword">function</span> <span class="function">printFullName</span>(<span class="variable">hometown</span>, <span class="variable">state</span>) {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="keyword">this</span>.<span class="variable">firstName</span> + <span class="string">" from "</span> + <span class="variable">hometown</span> + <span class="string">", "</span> + <span class="variable">state</span>);
+}
+
+<span class="function">printFullName</span>.<span class="function">call</span>(<span class="variable">name</span>, <span class="string">"Dehradun"</span>, <span class="string">"Uttarakhand"</span>);
+<span class="comment">// Akshay from Dehradun, Uttarakhand</span>
+      </div>
+
+      <div class="highlight-box purple">
+        <strong>apply(thisArg, [argsArray])</strong><br>
+        Same as call, but arguments are passed as an array.
+      </div>
+
+      <div class="code-block">
+<span class="function">printFullName</span>.<span class="function">apply</span>(<span class="variable">name2</span>, [<span class="string">"Mumbai"</span>, <span class="string">"Maharashtra"</span>]);
+<span class="comment">// Sachin from Mumbai, Maharashtra</span>
+      </div>
+
+      <div class="highlight-box orange">
+        <strong>bind(thisArg, arg1, arg2, ...)</strong><br>
+        Returns a NEW function with this bound. Does NOT invoke immediately!
+      </div>
+
+      <div class="code-block">
+<span class="keyword">let</span> <span class="variable">printMyName</span> = <span class="function">printFullName</span>.<span class="function">bind</span>(<span class="variable">name2</span>, <span class="string">"Mumbai"</span>, <span class="string">"Maharashtra"</span>);
+<span class="variable">console</span>.<span class="function">log</span>(<span class="variable">printMyName</span>);  <span class="comment">// function (not invoked yet)</span>
+<span class="function">printMyName</span>();  <span class="comment">// Sachin from Mumbai, Maharashtra</span>
+      </div>
+
+      <div class="visual-diagram">
+        <div class="title">🔧 call vs apply vs bind</div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; max-width: 650px; margin: 0 auto;">
+          <div style="background: rgba(102, 126, 234, 0.2); border: 2px solid #667eea; border-radius: 12px; padding: 15px; text-align: center;">
+            <div style="color: #667eea; font-size: 1.5rem; margin-bottom: 10px;">📞</div>
+            <div style="color: #fff; font-weight: bold; margin-bottom: 8px;">call()</div>
+            <div style="color: #aaa; font-size: 0.85rem;">
+              fn.call(this, a, b, c)<br>
+              <span style="color: #4caf50;">✓ Invokes immediately</span>
+            </div>
+          </div>
+          <div style="background: rgba(240, 147, 251, 0.2); border: 2px solid #f093fb; border-radius: 12px; padding: 15px; text-align: center;">
+            <div style="color: #f093fb; font-size: 1.5rem; margin-bottom: 10px;">📋</div>
+            <div style="color: #fff; font-weight: bold; margin-bottom: 8px;">apply()</div>
+            <div style="color: #aaa; font-size: 0.85rem;">
+              fn.apply(this, [a,b,c])<br>
+              <span style="color: #4caf50;">✓ Invokes immediately</span>
+            </div>
+          </div>
+          <div style="background: rgba(17, 153, 142, 0.2); border: 2px solid #11998e; border-radius: 12px; padding: 15px; text-align: center;">
+            <div style="color: #11998e; font-size: 1.5rem; margin-bottom: 10px;">🔗</div>
+            <div style="color: #fff; font-weight: bold; margin-bottom: 8px;">bind()</div>
+            <div style="color: #aaa; font-size: 0.85rem;">
+              fn.bind(this, a, b)<br>
+              <span style="color: #ff9800;">↩ Returns function</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 25: Fetch, Axios & HTTP Methods -->
+    <div class="notebook" id="fetch-axios">
+      <h2 class="section-title">25. Fetch, Axios & HTTP Methods</h2>
+
+      <p class="concept">
+        <span class="important">How does Frontend communicate with Backend?</span><br>
+        Frontend sends <strong>HTTP Requests</strong> to Backend APIs and receives <strong>Responses</strong> containing data (usually JSON).
+      </p>
+
+      <div class="visual-diagram">
+        <div class="title">🌐 Frontend ↔ Backend Communication</div>
+        <div style="display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; padding: 20px;">
+          <div style="background: linear-gradient(135deg, #667eea, #764ba2); padding: 25px; border-radius: 15px; text-align: center; min-width: 150px;">
+            <div style="font-size: 2rem;">🖥️</div>
+            <div style="color: white; font-weight: bold; margin-top: 10px;">Frontend</div>
+            <div style="color: #ccc; font-size: 0.8rem;">React, Vue, JS</div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+            <div style="background: #4caf50; color: white; padding: 8px 20px; border-radius: 20px; font-size: 0.85rem;">
+              📤 HTTP Request (GET/POST/PUT/DELETE)
+            </div>
+            <div style="color: #667eea; font-size: 2rem;">⇄</div>
+            <div style="background: #2196f3; color: white; padding: 8px 20px; border-radius: 20px; font-size: 0.85rem;">
+              📥 Response (JSON Data)
+            </div>
+          </div>
+
+          <div style="background: linear-gradient(135deg, #11998e, #38ef7d); padding: 25px; border-radius: 15px; text-align: center; min-width: 150px;">
+            <div style="font-size: 2rem;">🗄️</div>
+            <div style="color: white; font-weight: bold; margin-top: 10px;">Backend</div>
+            <div style="color: #ccc; font-size: 0.8rem;">Node, Python, Java</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box blue">
+        <strong>🔑 HTTP Methods (CRUD Operations):</strong><br><br>
+        <strong style="color: #4caf50;">GET</strong> - Read/Fetch data from server<br>
+        <strong style="color: #2196f3;">POST</strong> - Create new data on server<br>
+        <strong style="color: #ff9800;">PUT</strong> - Update/Replace entire resource<br>
+        <strong style="color: #9c27b0;">PATCH</strong> - Update partial data<br>
+        <strong style="color: #f44336;">DELETE</strong> - Remove data from server
+      </div>
+
+      <div class="visual-diagram">
+        <div class="title">📊 HTTP Request Lifecycle</div>
+        <div class="flow-diagram" style="background: transparent; border: none;">
+          <div class="flow-box" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+            <strong>1️⃣ Request</strong><br>
+            <small>fetch()/axios()</small>
+          </div>
+          <span class="arrow-right">➡️</span>
+          <div class="flow-box" style="background: linear-gradient(135deg, #f093fb, #f5576c); color: white;">
+            <strong>2️⃣ Pending</strong><br>
+            <small>Promise state</small>
+          </div>
+          <span class="arrow-right">➡️</span>
+          <div class="flow-box" style="background: linear-gradient(135deg, #11998e, #38ef7d); color: white;">
+            <strong>3️⃣ Response</strong><br>
+            <small>Server returns</small>
+          </div>
+          <span class="arrow-right">➡️</span>
+          <div class="flow-box" style="background: linear-gradient(135deg, #ffecd2, #fcb69f); color: #333;">
+            <strong>4️⃣ Parse</strong><br>
+            <small>.json()</small>
+          </div>
+          <span class="arrow-right">➡️</span>
+          <div class="flow-box" style="background: linear-gradient(135deg, #4caf50, #8bc34a); color: white;">
+            <strong>5️⃣ Use Data</strong><br>
+            <small>Update UI</small>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="color: #667eea; margin-top: 30px;">📥 GET Request - Fetch Single Item</h3>
+      <div class="code-block">
+<span class="comment">// GET - Fetch a single post</span>
+<span class="function">fetch</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts/1'</span>)
+    .<span class="function">then</span>(<span class="variable">response</span> => <span class="variable">response</span>.<span class="function">json</span>())
+    .<span class="function">then</span>(<span class="variable">data</span> => {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">data</span>);
+        <span class="comment">// { userId: 1, id: 1, title: "...", body: "..." }</span>
+    })
+    .<span class="function">catch</span>(<span class="variable">error</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Error:'</span>, <span class="variable">error</span>));
+      </div>
+
+      <div class="output">
+{ userId: 1, id: 1, title: "sunt aut facere...", body: "quia et suscipit..." }
+      </div>
+
+      <h3 style="color: #667eea;">📋 GET Request - Fetch List</h3>
+      <div class="code-block">
+<span class="comment">// GET - Fetch all posts</span>
+<span class="function">fetch</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts'</span>)
+    .<span class="function">then</span>(<span class="variable">response</span> => <span class="variable">response</span>.<span class="function">json</span>())
+    .<span class="function">then</span>(<span class="variable">posts</span> => {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Total posts:'</span>, <span class="variable">posts</span>.length);  <span class="comment">// 100</span>
+        <span class="variable">posts</span>.<span class="function">forEach</span>(<span class="variable">post</span> => {
+            <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">post</span>.title);
+        });
+    });
+
+<span class="comment">// GET with query parameters - Filter posts by userId</span>
+<span class="function">fetch</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts?userId=1'</span>)
+    .<span class="function">then</span>(<span class="variable">res</span> => <span class="variable">res</span>.<span class="function">json</span>())
+    .<span class="function">then</span>(<span class="variable">data</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">data</span>));
+      </div>
+
+      <h3 style="color: #2196f3;">➕ POST Request - Create New Data</h3>
+      <div class="code-block">
+<span class="comment">// POST - Create a new post</span>
+<span class="function">fetch</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts'</span>, {
+    <span class="variable">method</span>: <span class="string">'POST'</span>,
+    <span class="variable">headers</span>: {
+        <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span>
+    },
+    <span class="variable">body</span>: JSON.<span class="function">stringify</span>({
+        <span class="variable">title</span>: <span class="string">'My New Post'</span>,
+        <span class="variable">body</span>: <span class="string">'This is the content of my post'</span>,
+        <span class="variable">userId</span>: <span class="number">1</span>
+    })
+})
+    .<span class="function">then</span>(<span class="variable">response</span> => <span class="variable">response</span>.<span class="function">json</span>())
+    .<span class="function">then</span>(<span class="variable">data</span> => {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Created:'</span>, <span class="variable">data</span>);
+        <span class="comment">// { id: 101, title: 'My New Post', body: '...', userId: 1 }</span>
+    });
+      </div>
+
+      <h3 style="color: #ff9800;">✏️ PUT Request - Update Entire Resource</h3>
+      <div class="code-block">
+<span class="comment">// PUT - Replace entire post (must include ALL fields)</span>
+<span class="function">fetch</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts/1'</span>, {
+    <span class="variable">method</span>: <span class="string">'PUT'</span>,
+    <span class="variable">headers</span>: {
+        <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span>
+    },
+    <span class="variable">body</span>: JSON.<span class="function">stringify</span>({
+        <span class="variable">id</span>: <span class="number">1</span>,
+        <span class="variable">title</span>: <span class="string">'Updated Title'</span>,
+        <span class="variable">body</span>: <span class="string">'Updated body content'</span>,
+        <span class="variable">userId</span>: <span class="number">1</span>
+    })
+})
+    .<span class="function">then</span>(<span class="variable">response</span> => <span class="variable">response</span>.<span class="function">json</span>())
+    .<span class="function">then</span>(<span class="variable">data</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Updated:'</span>, <span class="variable">data</span>));
+      </div>
+
+      <h3 style="color: #9c27b0;">🔧 PATCH Request - Partial Update</h3>
+      <div class="code-block">
+<span class="comment">// PATCH - Update only specific fields</span>
+<span class="function">fetch</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts/1'</span>, {
+    <span class="variable">method</span>: <span class="string">'PATCH'</span>,
+    <span class="variable">headers</span>: {
+        <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span>
+    },
+    <span class="variable">body</span>: JSON.<span class="function">stringify</span>({
+        <span class="variable">title</span>: <span class="string">'Only Title Changed'</span>  <span class="comment">// Other fields remain unchanged</span>
+    })
+})
+    .<span class="function">then</span>(<span class="variable">response</span> => <span class="variable">response</span>.<span class="function">json</span>())
+    .<span class="function">then</span>(<span class="variable">data</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Patched:'</span>, <span class="variable">data</span>));
+      </div>
+
+      <h3 style="color: #f44336;">🗑️ DELETE Request - Remove Data</h3>
+      <div class="code-block">
+<span class="comment">// DELETE - Remove a post</span>
+<span class="function">fetch</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts/1'</span>, {
+    <span class="variable">method</span>: <span class="string">'DELETE'</span>
+})
+    .<span class="function">then</span>(<span class="variable">response</span> => {
+        <span class="keyword">if</span> (<span class="variable">response</span>.ok) {
+            <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Post deleted successfully!'</span>);
+        }
+    });
+      </div>
+
+      <div class="comparison">
+        <div class="vs-box left">
+          <strong style="color: #ff9800;">PUT</strong><br>
+          • Replaces ENTIRE resource<br>
+          • Must send ALL fields<br>
+          • Idempotent (same result)<br>
+          • Like: Overwrite file
+        </div>
+        <div class="vs-box right">
+          <strong style="color: #9c27b0;">PATCH</strong><br>
+          • Partial update only<br>
+          • Send only changed fields<br>
+          • More efficient<br>
+          • Like: Edit few lines
+        </div>
+      </div>
+
+      <h3 style="color: #667eea; margin-top: 30px;">🔄 Using async/await (Cleaner Syntax)</h3>
+      <div class="code-block">
+<span class="comment">// GET with async/await</span>
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="function">getPosts</span>() {
+    <span class="keyword">try</span> {
+        <span class="keyword">const</span> <span class="variable">response</span> = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts'</span>);
+        <span class="keyword">const</span> <span class="variable">data</span> = <span class="keyword">await</span> <span class="variable">response</span>.<span class="function">json</span>();
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">data</span>);
+    } <span class="keyword">catch</span> (<span class="variable">error</span>) {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Error:'</span>, <span class="variable">error</span>);
+    }
+}
+
+<span class="comment">// POST with async/await</span>
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="function">createPost</span>(<span class="variable">postData</span>) {
+    <span class="keyword">try</span> {
+        <span class="keyword">const</span> <span class="variable">response</span> = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts'</span>, {
+            <span class="variable">method</span>: <span class="string">'POST'</span>,
+            <span class="variable">headers</span>: { <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span> },
+            <span class="variable">body</span>: JSON.<span class="function">stringify</span>(<span class="variable">postData</span>)
+        });
+
+        <span class="keyword">if</span> (!<span class="variable">response</span>.ok) {
+            <span class="keyword">throw</span> <span class="keyword">new</span> Error(<span class="string">`HTTP error! status: ${<span class="variable">response</span>.status}`</span>);
+        }
+
+        <span class="keyword">const</span> <span class="variable">newPost</span> = <span class="keyword">await</span> <span class="variable">response</span>.<span class="function">json</span>();
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Created:'</span>, <span class="variable">newPost</span>);
+        <span class="keyword">return</span> <span class="variable">newPost</span>;
+    } <span class="keyword">catch</span> (<span class="variable">error</span>) {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Error creating post:'</span>, <span class="variable">error</span>);
+    }
+}
+
+<span class="comment">// Usage</span>
+<span class="function">createPost</span>({ <span class="variable">title</span>: <span class="string">'Hello'</span>, <span class="variable">body</span>: <span class="string">'World'</span>, <span class="variable">userId</span>: <span class="number">1</span> });
+      </div>
+    </div>
+
+    <!-- Section 26: Axios -->
+    <div class="notebook" id="axios">
+      <h2 class="section-title">26. Axios - Better HTTP Client</h2>
+
+      <div class="highlight-box green">
+        <strong>Why Axios over Fetch?</strong><br>
+        • Automatic JSON transformation (no .json() needed)<br>
+        • Better error handling<br>
+        • Request/Response interceptors<br>
+        • Timeout support<br>
+        • Progress tracking<br>
+        • Works in Node.js too
+      </div>
+
+      <div class="code-block">
+<span class="comment">// Install: npm install axios</span>
+<span class="comment">// Or use CDN: &lt;script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"&gt;&lt;/script&gt;</span>
+
+<span class="keyword">import</span> axios <span class="keyword">from</span> <span class="string">'axios'</span>;
+      </div>
+
+      <h3 style="color: #4caf50;">📥 GET Requests</h3>
+      <div class="code-block">
+<span class="comment">// GET - Simple</span>
+<span class="variable">axios</span>.<span class="function">get</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts/1'</span>)
+    .<span class="function">then</span>(<span class="variable">response</span> => {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">response</span>.data);  <span class="comment">// Already parsed JSON!</span>
+    })
+    .<span class="function">catch</span>(<span class="variable">error</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">error</span>));
+
+<span class="comment">// GET with async/await</span>
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="function">getPost</span>() {
+    <span class="keyword">const</span> { <span class="variable">data</span> } = <span class="keyword">await</span> <span class="variable">axios</span>.<span class="function">get</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts/1'</span>);
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">data</span>);
+}
+
+<span class="comment">// GET with query params</span>
+<span class="variable">axios</span>.<span class="function">get</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts'</span>, {
+    <span class="variable">params</span>: { <span class="variable">userId</span>: <span class="number">1</span> }  <span class="comment">// Becomes ?userId=1</span>
+});
+      </div>
+
+      <h3 style="color: #2196f3;">➕ POST Request</h3>
+      <div class="code-block">
+<span class="comment">// POST - Create</span>
+<span class="variable">axios</span>.<span class="function">post</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts'</span>, {
+    <span class="variable">title</span>: <span class="string">'My Post'</span>,
+    <span class="variable">body</span>: <span class="string">'Post content here'</span>,
+    <span class="variable">userId</span>: <span class="number">1</span>
+})
+    .<span class="function">then</span>(<span class="variable">response</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Created:'</span>, <span class="variable">response</span>.data))
+    .<span class="function">catch</span>(<span class="variable">error</span> => <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">error</span>));
+
+<span class="comment">// With custom headers</span>
+<span class="variable">axios</span>.<span class="function">post</span>(<span class="variable">url</span>, <span class="variable">data</span>, {
+    <span class="variable">headers</span>: {
+        <span class="string">'Authorization'</span>: <span class="string">'Bearer token123'</span>,
+        <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span>
+    }
+});
+      </div>
+
+      <h3 style="color: #ff9800;">✏️ PUT & PATCH Requests</h3>
+      <div class="code-block">
+<span class="comment">// PUT - Full update</span>
+<span class="variable">axios</span>.<span class="function">put</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts/1'</span>, {
+    <span class="variable">id</span>: <span class="number">1</span>,
+    <span class="variable">title</span>: <span class="string">'New Title'</span>,
+    <span class="variable">body</span>: <span class="string">'New Body'</span>,
+    <span class="variable">userId</span>: <span class="number">1</span>
+});
+
+<span class="comment">// PATCH - Partial update</span>
+<span class="variable">axios</span>.<span class="function">patch</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts/1'</span>, {
+    <span class="variable">title</span>: <span class="string">'Only Title Updated'</span>
+});
+      </div>
+
+      <h3 style="color: #f44336;">🗑️ DELETE Request</h3>
+      <div class="code-block">
+<span class="comment">// DELETE</span>
+<span class="variable">axios</span>.<span class="function">delete</span>(<span class="string">'https://jsonplaceholder.typicode.com/posts/1'</span>)
+    .<span class="function">then</span>(() => <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Deleted!'</span>));
+      </div>
+
+      <div class="visual-diagram">
+        <div class="title">📊 Axios Response Object</div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; max-width: 600px; margin: 0 auto;">
+          <div style="background: rgba(102, 126, 234, 0.2); border: 2px solid #667eea; border-radius: 10px; padding: 15px; text-align: center;">
+            <div style="color: #667eea; font-size: 1.3rem;">📦</div>
+            <div style="color: #fff; font-weight: bold;">response.data</div>
+            <div style="color: #aaa; font-size: 0.8rem;">The actual data</div>
+          </div>
+          <div style="background: rgba(46, 204, 113, 0.2); border: 2px solid #2ecc71; border-radius: 10px; padding: 15px; text-align: center;">
+            <div style="color: #2ecc71; font-size: 1.3rem;">🔢</div>
+            <div style="color: #fff; font-weight: bold;">response.status</div>
+            <div style="color: #aaa; font-size: 0.8rem;">200, 404, 500...</div>
+          </div>
+          <div style="background: rgba(241, 196, 15, 0.2); border: 2px solid #f1c40f; border-radius: 10px; padding: 15px; text-align: center;">
+            <div style="color: #f1c40f; font-size: 1.3rem;">📋</div>
+            <div style="color: #fff; font-weight: bold;">response.headers</div>
+            <div style="color: #aaa; font-size: 0.8rem;">Server headers</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="color: #667eea;">🛡️ Error Handling</h3>
+      <div class="code-block">
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="function">fetchWithErrorHandling</span>() {
+    <span class="keyword">try</span> {
+        <span class="keyword">const</span> <span class="variable">response</span> = <span class="keyword">await</span> <span class="variable">axios</span>.<span class="function">get</span>(<span class="string">'/api/posts/999'</span>);
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="variable">response</span>.data);
+    } <span class="keyword">catch</span> (<span class="variable">error</span>) {
+        <span class="keyword">if</span> (<span class="variable">error</span>.response) {
+            <span class="comment">// Server responded with error (4xx, 5xx)</span>
+            <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Status:'</span>, <span class="variable">error</span>.response.status);
+            <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Data:'</span>, <span class="variable">error</span>.response.data);
+        } <span class="keyword">else</span> <span class="keyword">if</span> (<span class="variable">error</span>.request) {
+            <span class="comment">// Request made but no response (network error)</span>
+            <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Network Error'</span>);
+        } <span class="keyword">else</span> {
+            <span class="comment">// Error setting up request</span>
+            <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Error:'</span>, <span class="variable">error</span>.message);
+        }
+    }
+}
+      </div>
+
+      <h3 style="color: #9c27b0;">🔄 Axios Instance & Interceptors</h3>
+      <div class="code-block">
+<span class="comment">// Create a reusable instance</span>
+<span class="keyword">const</span> <span class="variable">api</span> = <span class="variable">axios</span>.<span class="function">create</span>({
+    <span class="variable">baseURL</span>: <span class="string">'https://jsonplaceholder.typicode.com'</span>,
+    <span class="variable">timeout</span>: <span class="number">5000</span>,
+    <span class="variable">headers</span>: { <span class="string">'Authorization'</span>: <span class="string">'Bearer token'</span> }
+});
+
+<span class="comment">// Now use shorter URLs</span>
+<span class="variable">api</span>.<span class="function">get</span>(<span class="string">'/posts'</span>);      <span class="comment">// Full URL: https://jsonplaceholder.typicode.com/posts</span>
+<span class="variable">api</span>.<span class="function">post</span>(<span class="string">'/posts'</span>, data);
+
+<span class="comment">// Request Interceptor - runs before every request</span>
+<span class="variable">api</span>.interceptors.request.<span class="function">use</span>(<span class="variable">config</span> => {
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Request sent to:'</span>, <span class="variable">config</span>.url);
+    <span class="comment">// Add auth token from storage</span>
+    <span class="variable">config</span>.headers.Authorization = <span class="string">`Bearer ${localStorage.getItem('token')}`</span>;
+    <span class="keyword">return</span> <span class="variable">config</span>;
+});
+
+<span class="comment">// Response Interceptor - runs after every response</span>
+<span class="variable">api</span>.interceptors.response.<span class="function">use</span>(
+    <span class="variable">response</span> => {
+        <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Response received!'</span>);
+        <span class="keyword">return</span> <span class="variable">response</span>;
+    },
+    <span class="variable">error</span> => {
+        <span class="keyword">if</span> (<span class="variable">error</span>.response.status === <span class="number">401</span>) {
+            <span class="comment">// Redirect to login</span>
+            <span class="variable">window</span>.location = <span class="string">'/login'</span>;
+        }
+        <span class="keyword">return</span> Promise.<span class="function">reject</span>(<span class="variable">error</span>);
+    }
+);
+      </div>
+
+      <div class="comparison">
+        <div class="vs-box left">
+          <strong>Fetch API</strong><br>
+          • Built into browser<br>
+          • Manual JSON parsing<br>
+          • No timeout by default<br>
+          • Basic error handling
+        </div>
+        <div class="vs-box right">
+          <strong>Axios</strong><br>
+          • External library (~13kb)<br>
+          • Auto JSON transform<br>
+          • Timeout support<br>
+          • Interceptors & better errors
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 27: Real World Example -->
+    <div class="notebook" id="real-world-api">
+      <h2 class="section-title">27. Real World API Usage</h2>
+
+      <div class="highlight-box purple">
+        <strong>🌐 JSONPlaceholder Resources:</strong><br>
+        <code>/posts</code> - 100 posts | <code>/comments</code> - 500 comments<br>
+        <code>/albums</code> - 100 albums | <code>/photos</code> - 5000 photos<br>
+        <code>/todos</code> - 200 todos | <code>/users</code> - 10 users
+      </div>
+
+      <div class="visual-diagram">
+        <div class="title">🔗 Nested Routes (Relations)</div>
+        <div style="color: #90caf9; text-align: center; padding: 15px;">
+          <div style="margin: 10px 0;"><code>/posts/1/comments</code> → Comments of post 1</div>
+          <div style="margin: 10px 0;"><code>/albums/1/photos</code> → Photos in album 1</div>
+          <div style="margin: 10px 0;"><code>/users/1/posts</code> → Posts by user 1</div>
+          <div style="margin: 10px 0;"><code>/users/1/todos</code> → Todos of user 1</div>
+        </div>
+      </div>
+
+      <h3 style="color: #667eea;">📱 Complete CRUD Example (Todo App)</h3>
+      <div class="code-block">
+<span class="keyword">const</span> <span class="variable">API_URL</span> = <span class="string">'https://jsonplaceholder.typicode.com'</span>;
+
+<span class="comment">// 1. GET ALL TODOS</span>
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="function">getAllTodos</span>() {
+    <span class="keyword">const</span> <span class="variable">response</span> = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">`${API_URL}/todos`</span>);
+    <span class="keyword">const</span> <span class="variable">todos</span> = <span class="keyword">await</span> <span class="variable">response</span>.<span class="function">json</span>();
+    <span class="keyword">return</span> <span class="variable">todos</span>;
+}
+
+<span class="comment">// 2. GET SINGLE TODO</span>
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="function">getTodo</span>(<span class="variable">id</span>) {
+    <span class="keyword">const</span> <span class="variable">response</span> = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">`${API_URL}/todos/${id}`</span>);
+    <span class="keyword">if</span> (!<span class="variable">response</span>.ok) <span class="keyword">throw</span> <span class="keyword">new</span> Error(<span class="string">'Todo not found'</span>);
+    <span class="keyword">return</span> <span class="variable">response</span>.<span class="function">json</span>();
+}
+
+<span class="comment">// 3. CREATE TODO</span>
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="function">createTodo</span>(<span class="variable">todo</span>) {
+    <span class="keyword">const</span> <span class="variable">response</span> = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">`${API_URL}/todos`</span>, {
+        <span class="variable">method</span>: <span class="string">'POST'</span>,
+        <span class="variable">headers</span>: { <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span> },
+        <span class="variable">body</span>: JSON.<span class="function">stringify</span>(<span class="variable">todo</span>)
+    });
+    <span class="keyword">return</span> <span class="variable">response</span>.<span class="function">json</span>();
+}
+
+<span class="comment">// 4. UPDATE TODO</span>
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="function">updateTodo</span>(<span class="variable">id</span>, <span class="variable">updates</span>) {
+    <span class="keyword">const</span> <span class="variable">response</span> = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">`${API_URL}/todos/${id}`</span>, {
+        <span class="variable">method</span>: <span class="string">'PATCH'</span>,
+        <span class="variable">headers</span>: { <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span> },
+        <span class="variable">body</span>: JSON.<span class="function">stringify</span>(<span class="variable">updates</span>)
+    });
+    <span class="keyword">return</span> <span class="variable">response</span>.<span class="function">json</span>();
+}
+
+<span class="comment">// 5. DELETE TODO</span>
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="function">deleteTodo</span>(<span class="variable">id</span>) {
+    <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">`${API_URL}/todos/${id}`</span>, { <span class="variable">method</span>: <span class="string">'DELETE'</span> });
+    <span class="keyword">return</span> <span class="keyword">true</span>;
+}
+
+<span class="comment">// USAGE</span>
+(<span class="keyword">async</span> () => {
+    <span class="comment">// Get all</span>
+    <span class="keyword">const</span> <span class="variable">todos</span> = <span class="keyword">await</span> <span class="function">getAllTodos</span>();
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'All todos:'</span>, <span class="variable">todos</span>.length);
+
+    <span class="comment">// Create new</span>
+    <span class="keyword">const</span> <span class="variable">newTodo</span> = <span class="keyword">await</span> <span class="function">createTodo</span>({
+        <span class="variable">title</span>: <span class="string">'Learn JavaScript'</span>,
+        <span class="variable">completed</span>: <span class="keyword">false</span>,
+        <span class="variable">userId</span>: <span class="number">1</span>
+    });
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Created:'</span>, <span class="variable">newTodo</span>);
+
+    <span class="comment">// Update</span>
+    <span class="keyword">const</span> <span class="variable">updated</span> = <span class="keyword">await</span> <span class="function">updateTodo</span>(<span class="number">1</span>, { <span class="variable">completed</span>: <span class="keyword">true</span> });
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Updated:'</span>, <span class="variable">updated</span>);
+
+    <span class="comment">// Delete</span>
+    <span class="keyword">await</span> <span class="function">deleteTodo</span>(<span class="number">1</span>);
+    <span class="variable">console</span>.<span class="function">log</span>(<span class="string">'Deleted!'</span>);
+})();
+      </div>
+
+      <div class="highlight-box orange">
+        <strong>📊 HTTP Status Codes:</strong><br><br>
+        <strong style="color: #4caf50;">2xx Success:</strong> 200 OK, 201 Created, 204 No Content<br>
+        <strong style="color: #2196f3;">3xx Redirect:</strong> 301 Moved, 304 Not Modified<br>
+        <strong style="color: #ff9800;">4xx Client Error:</strong> 400 Bad Request, 401 Unauthorized, 404 Not Found<br>
+        <strong style="color: #f44336;">5xx Server Error:</strong> 500 Internal Error, 503 Service Unavailable
+      </div>
+
+      <div class="note">
+        <strong>💡 Best Practices:</strong><br>
+        • Always handle errors with try/catch<br>
+        • Use loading states in UI while fetching<br>
+        • Implement retry logic for failed requests<br>
+        • Use axios instances for reusable config<br>
+        • Never store sensitive data (tokens) in localStorage for production
+      </div>
+    </div>
+
+    <div style="text-align: center; color: white; margin-top: 30px; padding: 20px;">
+      <p style="font-size: 1.5rem;">📝 Open <strong>js-examples.js</strong> in browser console to test all examples!</p>
+      <p style="font-size: 1.2rem; margin-top: 10px;">Happy Learning! 🚀</p>
+    </div>
+  </div>
+
+  <script src="js-examples.js"></script>
+</body>
+</html>
