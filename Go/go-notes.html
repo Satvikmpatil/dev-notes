@@ -1,0 +1,3479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Notes - Complete Guide</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #e4e4e7;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1.main-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #00ADD8, #5DC9E2, #00A29C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+
+        .go-logo {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .go-badge {
+            background: linear-gradient(135deg, #00ADD8, #00A29C);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: white;
+        }
+
+        .toc {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 25px 35px;
+            margin-bottom: 40px;
+        }
+
+        .toc h2 {
+            color: #00ADD8;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 30px;
+        }
+
+        .toc a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 0;
+        }
+
+        .toc a:hover {
+            color: #00ADD8;
+            padding-left: 5px;
+        }
+
+        .toc a::before {
+            content: '▸';
+            color: #00ADD8;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00ADD8, #5DC9E2, #00A29C);
+        }
+
+        .section-number {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 3rem;
+            font-weight: 700;
+            color: rgba(0, 173, 216, 0.15);
+        }
+
+        .section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section h3 {
+            color: #00ADD8;
+            font-size: 1.15rem;
+            margin: 25px 0 12px 0;
+        }
+
+        .section p {
+            color: #94a3b8;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, rgba(0, 173, 216, 0.3), rgba(0, 162, 156, 0.2));
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #00ADD8;
+            font-weight: 500;
+        }
+
+        .code-block {
+            font-family: 'Fira Code', monospace;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 18px;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            margin: 15px 0;
+            border-left: 4px solid #00ADD8;
+        }
+
+        .code-block .keyword { color: #ff79c6; }
+        .code-block .type { color: #8be9fd; }
+        .code-block .string { color: #f1fa8c; }
+        .code-block .comment { color: #6272a4; }
+        .code-block .function { color: #50fa7b; }
+        .code-block .number { color: #bd93f9; }
+
+        .info-box {
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin: 15px 0;
+            border-left: 4px solid;
+        }
+
+        .info-box.cyan {
+            background: rgba(0, 173, 216, 0.1);
+            border-color: #00ADD8;
+        }
+
+        .info-box.green {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: #22c55e;
+        }
+
+        .info-box.orange {
+            background: rgba(249, 115, 22, 0.1);
+            border-color: #f97316;
+        }
+
+        .info-box.red {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+        }
+
+        .info-box.yellow {
+            background: rgba(234, 179, 8, 0.1);
+            border-color: #eab308;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .data-table th {
+            background: linear-gradient(135deg, #00ADD8, #00A29C);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+        }
+
+        .data-table tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .data-table code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: #00ADD8;
+        }
+
+        .tip-box {
+            background: rgba(234, 179, 8, 0.1);
+            border: 1px solid rgba(234, 179, 8, 0.3);
+            border-radius: 12px;
+            padding: 18px;
+            margin: 15px 0;
+        }
+
+        .tip-box strong {
+            color: #eab308;
+        }
+
+        .fire-badge {
+            background: linear-gradient(135deg, #f97316, #ef4444);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            margin-left: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-title">Go (Golang) Notes</h1>
+        <p class="subtitle">Complete Guide - All 16 Chapters</p>
+
+        <div class="go-logo">
+            <span class="go-badge">🐹 Go Notes</span>
+        </div>
+
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h2>📋 Table of Contents</h2>
+            <div class="toc-grid">
+                <div>
+                    <strong style="color: #00ADD8;">Chapter 1: Setup</strong>
+                    <a href="#why-go">1. Why Go is Special</a>
+                    <a href="#creating-project">2. Creating a Go Project</a>
+                    <a href="#file-structure">3. Basic Go File Structure</a>
+                    <a href="#formatting">4. Go Formatting Rules</a>
+                    <a href="#commands">5. Essential Commands</a>
+                    <a href="#go-vet">6. go vet Example</a>
+                    <a href="#makefile">7. Makefile Automation</a>
+                    <a href="#tools">8. Tools for Writing Go</a>
+                </div>
+                <div>
+                    <strong style="color: #00ADD8;">Chapter 2: Types</strong>
+                    <a href="#zero-values">9. Zero Values</a>
+                    <a href="#literals">10. Literals</a>
+                    <a href="#numeric-types">11. Numeric Types</a>
+                    <a href="#strings-runes">12. Strings & Runes</a>
+                    <a href="#type-conversion">13. Type Conversion</a>
+                    <a href="#var-vs-short">14. var vs :=</a>
+                    <a href="#constants">15. Constants</a>
+                    <a href="#operators">16. Operators</a>
+                </div>
+                <div>
+                    <strong style="color: #00ADD8;">Chapter 3: Composite Types</strong>
+                    <a href="#arrays">17. Arrays</a>
+                    <a href="#slices">18. Slices</a>
+                    <a href="#slice-operations">19. Slice Operations</a>
+                    <a href="#slice-memory">20. Slice Memory Sharing</a>
+                    <a href="#strings-bytes">21. Strings, Bytes, Runes</a>
+                    <a href="#maps">22. Maps</a>
+                    <a href="#comma-ok">23. Comma OK Idiom</a>
+                    <a href="#structs">24. Structs</a>
+                </div>
+                <div>
+                    <strong style="color: #00ADD8;">Chapter 4: Functions</strong>
+                    <a href="#func-basics">25. Function Basics</a>
+                    <a href="#variadic">26. Variadic Parameters</a>
+                    <a href="#multiple-returns">27. Multiple Returns</a>
+                    <a href="#func-values">28. Functions as Values</a>
+                    <a href="#closures">29. Closures</a>
+                    <a href="#call-by-value">30. Call by Value</a>
+                </div>
+                <div>
+                    <strong style="color: #00ADD8;">Chapter 5: Control Flow</strong>
+                    <a href="#blocks">31. Blocks & Scope</a>
+                    <a href="#shadowing">32. Shadowing</a>
+                    <a href="#if-statement">33. if Statement</a>
+                    <a href="#for-loop">34. for Loop</a>
+                    <a href="#switch">35. switch Statement</a>
+                    <a href="#labels">36. Labels & goto</a>
+                </div>
+                <div>
+                    <strong style="color: #00ADD8;">Chapter 6: Pointers</strong>
+                    <a href="#pointer-basics">37. Pointer Basics</a>
+                    <a href="#pointer-functions">38. Pointers in Functions</a>
+                    <a href="#pointer-rules">39. The 3 Pointer Rules</a>
+                    <a href="#buffers">40. Slices as Buffers</a>
+                    <a href="#stack-heap">41. Stack vs Heap</a>
+                    <a href="#garbage-collector">42. Garbage Collector</a>
+                </div>
+                <div>
+                    <strong style="color: #00ADD8;">Chapter 7: Types & Interfaces</strong>
+                    <a href="#user-types">43. User-Defined Types</a>
+                    <a href="#methods">44. Methods</a>
+                    <a href="#receivers">45. Value vs Pointer Receiver</a>
+                    <a href="#iota">46. iota (Enums)</a>
+                    <a href="#embedding">47. Embedding</a>
+                    <a href="#interfaces">48. Interfaces</a>
+                </div>
+                <div>
+                    <strong style="color: #00ADD8;">Chapter 9: Errors</strong>
+                    <a href="#error-basics">49. Creating Errors</a>
+                    <a href="#sentinel-errors">50. Sentinel Errors</a>
+                    <a href="#custom-errors">51. Custom Error Types</a>
+                    <a href="#wrapping-errors">52. Wrapping Errors</a>
+                    <a href="#errors-is-as">53. errors.Is & errors.As</a>
+                    <a href="#panic-recover">54. panic & recover</a>
+                </div>
+                <div>
+                    <strong style="color: #00ADD8;">Chapter 10: Modules</strong>
+                    <a href="#modules-basics">55. Modules & Packages</a>
+                    <a href="#go-mod">56. go.mod File</a>
+                    <a href="#exports">57. Exports (Uppercase)</a>
+                    <a href="#project-structure">58. Project Structure</a>
+                </div>
+                <div>
+                    <strong style="color: #00ADD8;">Chapter 11: Tooling</strong>
+                    <a href="#go-commands">59. Key Commands</a>
+                    <a href="#cross-compile">60. Cross-Compilation</a>
+                    <a href="#build-tags">61. Build Tags</a>
+                    <a href="#go-generate">62. go generate</a>
+                </div>
+                <div>
+                    <strong style="color: #00ADD8;">Chapter 12: Concurrency</strong>
+                    <a href="#goroutines">63. Goroutines</a>
+                    <a href="#channels">64. Channels</a>
+                    <a href="#select">65. Select</a>
+                    <a href="#mutex">66. Mutex & WaitGroup</a>
+                </div>
+                <div>
+                    <strong style="color: #00ADD8;">Chapter 13: Standard Library</strong>
+                    <a href="#io">67. io Package</a>
+                    <a href="#time">68. time Package</a>
+                    <a href="#json">69. JSON</a>
+                    <a href="#http">70. HTTP Client & Server</a>
+                </div>
+                <div>
+                    <strong style="color: #00ADD8;">Chapter 14: Context</strong>
+                    <a href="#context-basics">71. Context Basics</a>
+                    <a href="#context-cancel">72. Cancel & Timeout</a>
+                    <a href="#context-values">73. Context Values</a>
+                </div>
+                <div>
+                    <strong style="color: #00ADD8;">Chapter 15: Testing</strong>
+                    <a href="#test-basics">74. Basic Tests</a>
+                    <a href="#table-tests">75. Table Tests</a>
+                    <a href="#http-tests">76. HTTP Tests</a>
+                    <a href="#benchmarks">77. Benchmarks</a>
+                </div>
+                <div>
+                    <strong style="color: #00ADD8;">Chapter 16: Advanced</strong>
+                    <a href="#reflect">78. Reflect</a>
+                    <a href="#unsafe">79. Unsafe</a>
+                    <a href="#cgo">80. Cgo</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: Why Go is Special -->
+        <div class="section" id="why-go">
+            <div class="section-number">1</div>
+            <h2><span class="emoji">⭐</span> Why Go is Special<span class="fire-badge">🔥 Key</span></h2>
+
+            <div class="info-box orange">
+                Go compiles to <strong>one single file</strong> (binary). No need to install anything on other computers to run it!
+            </div>
+
+            <div class="code-block" style="text-align: center; font-family: 'Fira Code', monospace;">
+┌─────────────────────────────────────────────────────────────────────┐
+│                    GO COMPILATION                                    │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                      │
+│   <span class="keyword">YOU (Developer)</span>                    <span class="function">FRIEND (User)</span>                  │
+│                                                                      │
+│   ┌───────────┐   <span class="string">go build</span>        ┌───────────┐                     │
+│   │ main.go   │ ─────────────►  │  myapp    │                      │
+│   │ (source)  │                 │ (binary)  │                      │
+│   └───────────┘                 └─────┬─────┘                      │
+│                                       │                             │
+│   <span class="comment">Needs Go installed</span>                 ▼                             │
+│                                 ┌───────────┐                       │
+│                                 │  ./myapp  │                       │
+│                                 │   RUNS!   │                       │
+│                                 └───────────┘                       │
+│                                                                      │
+│                                 <span class="function">NO Go needed to run!</span>              │
+│                                                                      │
+└─────────────────────────────────────────────────────────────────────┘</div>
+
+            <table class="data-table">
+                <tr>
+                    <th>You (Developer)</th>
+                    <th>Friend (User)</th>
+                </tr>
+                <tr>
+                    <td>Need Go to BUILD</td>
+                    <td>Does NOT need Go to RUN</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 2: Creating a Go Project -->
+        <div class="section" id="creating-project">
+            <div class="section-number">2</div>
+            <h2><span class="emoji">📁</span> Creating a Go Project</h2>
+
+            <div class="code-block">
+<span class="comment"># Create folder</span>
+mkdir ch1
+
+<span class="comment"># Go inside</span>
+cd ch1
+
+<span class="comment"># Make it a Go project</span>
+go mod init hello</div>
+
+            <h3>This creates go.mod file (project ID card):</h3>
+            <div class="code-block">
+<span class="keyword">module</span> hello
+<span class="keyword">go</span> <span class="number">1.20</span></div>
+        </div>
+
+        <!-- Section 3: Basic Go File Structure -->
+        <div class="section" id="file-structure">
+            <div class="section-number">3</div>
+            <h2><span class="emoji">📄</span> Basic Go File Structure<span class="fire-badge">🔥 Must Know</span></h2>
+
+            <div class="code-block">
+<span class="keyword">package</span> main         <span class="comment">// Entry point of program</span>
+
+<span class="keyword">import</span> <span class="string">"fmt"</span>         <span class="comment">// Import packages you need</span>
+
+<span class="keyword">func</span> <span class="function">main</span>() {        <span class="comment">// Program starts here</span>
+    fmt.<span class="function">Println</span>(<span class="string">"Hello, world!"</span>)
+}</div>
+
+            <table class="data-table">
+                <tr>
+                    <th>Part</th>
+                    <th>Meaning</th>
+                </tr>
+                <tr>
+                    <td><code>package main</code></td>
+                    <td>This is where program starts</td>
+                </tr>
+                <tr>
+                    <td><code>import "fmt"</code></td>
+                    <td>I want to use fmt package</td>
+                </tr>
+                <tr>
+                    <td><code>func main()</code></td>
+                    <td>The starting function</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 4: Go Formatting Rules -->
+        <div class="section" id="formatting">
+            <div class="section-number">4</div>
+            <h2><span class="emoji">📐</span> Go Formatting Rules</h2>
+
+            <div class="info-box cyan">
+                <strong>3 Important Rules:</strong><br>
+                1. Use <strong>tabs</strong> for indentation (not spaces)<br>
+                2. Opening brace <code>{</code> must be on <strong>same line</strong><br>
+                3. Go adds semicolons automatically
+            </div>
+
+            <h3>❌ WRONG:</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">main</span>()
+{              <span class="comment">// ERROR! Brace on new line</span>
+}</div>
+
+            <h3>✅ CORRECT:</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">main</span>() {  <span class="comment">// Brace on same line</span>
+}</div>
+        </div>
+
+        <!-- Section 5: Essential Commands -->
+        <div class="section" id="commands">
+            <div class="section-number">5</div>
+            <h2><span class="emoji">💻</span> Essential Commands<span class="fire-badge">🔥 Daily Use</span></h2>
+
+            <table class="data-table">
+                <tr>
+                    <th>Command</th>
+                    <th>What it does</th>
+                </tr>
+                <tr>
+                    <td><code>go build</code></td>
+                    <td>Compile your code</td>
+                </tr>
+                <tr>
+                    <td><code>go run file.go</code></td>
+                    <td>Compile + run immediately</td>
+                </tr>
+                <tr>
+                    <td><code>go fmt ./...</code></td>
+                    <td>Auto-format your code</td>
+                </tr>
+                <tr>
+                    <td><code>go vet ./...</code></td>
+                    <td>Find hidden bugs</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 6: go vet Example -->
+        <div class="section" id="go-vet">
+            <div class="section-number">6</div>
+            <h2><span class="emoji">🔍</span> go vet Example</h2>
+
+            <h3>Bug in code:</h3>
+            <div class="code-block">
+fmt.<span class="function">Printf</span>(<span class="string">"Hello, %s!\n"</span>)      <span class="comment">// Bug: %s needs a value!</span></div>
+
+            <h3>Running go vet catches it:</h3>
+            <div class="code-block">
+$ go vet ./...
+<span class="comment"># Error: %s needs arg #1, but got 0 args</span></div>
+
+            <h3>Fix:</h3>
+            <div class="code-block">
+fmt.<span class="function">Printf</span>(<span class="string">"Hello, %s!\n"</span>, <span class="string">"world"</span>)</div>
+        </div>
+
+        <!-- Section 7: Makefile -->
+        <div class="section" id="makefile">
+            <div class="section-number">7</div>
+            <h2><span class="emoji">🔧</span> Makefile (Automate Everything)</h2>
+
+            <div class="info-box green">
+                Create a file called <strong>Makefile</strong> to automate common tasks.
+            </div>
+
+            <div class="code-block">
+<span class="comment"># Makefile</span>
+.DEFAULT_GOAL := build
+
+<span class="function">fmt</span>:
+	go fmt ./...
+
+<span class="function">vet</span>: fmt
+	go vet ./...
+
+<span class="function">build</span>: vet
+	go build</div>
+
+            <h3>Now just run:</h3>
+            <div class="code-block">
+make         <span class="comment"># Runs fmt → vet → build</span>
+make fmt     <span class="comment"># Only format</span>
+make vet     <span class="comment"># Format + check bugs</span></div>
+        </div>
+
+        <!-- Section 8: Tools for Writing Go -->
+        <div class="section" id="tools">
+            <div class="section-number">8</div>
+            <h2><span class="emoji">🛠️</span> Tools for Writing Go</h2>
+
+            <table class="data-table">
+                <tr>
+                    <th>Tool</th>
+                    <th>Cost</th>
+                    <th>Best for</th>
+                </tr>
+                <tr>
+                    <td><strong>VS Code</strong></td>
+                    <td>Free</td>
+                    <td>Most developers ✅</td>
+                </tr>
+                <tr>
+                    <td><strong>GoLand</strong></td>
+                    <td>Paid</td>
+                    <td>Professional use</td>
+                </tr>
+                <tr>
+                    <td><strong>Go Playground</strong></td>
+                    <td>Free</td>
+                    <td>Quick testing online</td>
+                </tr>
+            </table>
+
+            <div class="info-box cyan">
+                <strong>Go Playground:</strong> <a href="https://go.dev/play" style="color: #00ADD8;">go.dev/play</a><br>
+                • Test code in browser<br>
+                • No installation needed<br>
+                • Don't put passwords there!
+            </div>
+        </div>
+
+        <!-- Quick Reference -->
+        <div class="section" id="quick-ref">
+            <div class="section-number">📋</div>
+            <h2><span class="emoji">⚡</span> Quick Reference</h2>
+
+            <div class="code-block">
+<span class="comment"># Start new project</span>
+mkdir myproject && cd myproject
+go mod init myproject
+
+<span class="comment"># Daily workflow</span>
+go fmt ./...     <span class="comment"># Format code</span>
+go vet ./...     <span class="comment"># Check for bugs</span>
+go build         <span class="comment"># Compile</span>
+go run main.go   <span class="comment"># Run directly</span>
+
+<span class="comment"># Or just use Makefile</span>
+make</div>
+        </div>
+
+        <!-- Key Takeaways Ch1 -->
+        <div class="section" id="takeaways">
+            <div class="section-number">🎯</div>
+            <h2><span class="emoji">📝</span> Chapter 1 Key Takeaways</h2>
+
+            <div class="info-box yellow">
+                <strong>Remember:</strong><br><br>
+                1. Go compiles to standalone binary - easy to share<br><br>
+                2. Every project needs <code>go.mod</code> file<br><br>
+                3. Every program needs <code>package main</code> + <code>func main()</code><br><br>
+                4. Always run <code>go fmt</code> and <code>go vet</code> before committing<br><br>
+                5. Brace <code>{</code> must be on same line - it's not optional!
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CHAPTER 2: Predeclared Types and Declarations -->
+        <!-- ============================================ -->
+
+        <div style="text-align: center; padding: 30px 20px; margin: 40px 0 20px 0;">
+            <h2 style="color: #00ADD8; font-size: 1.8rem;">Chapter 2: Predeclared Types & Declarations</h2>
+        </div>
+
+        <!-- Section 9: Zero Values -->
+        <div class="section" id="zero-values">
+            <div class="section-number">9</div>
+            <h2><span class="emoji">0️⃣</span> Zero Values</h2>
+
+            <div class="info-box cyan">
+                When you declare a variable without a value, Go gives it a <strong>default value</strong> (zero value).
+            </div>
+
+            <table class="data-table">
+                <tr>
+                    <th>Type</th>
+                    <th>Zero Value</th>
+                </tr>
+                <tr><td><code>int</code></td><td><code>0</code></td></tr>
+                <tr><td><code>float64</code></td><td><code>0.0</code></td></tr>
+                <tr><td><code>string</code></td><td><code>""</code> (empty)</td></tr>
+                <tr><td><code>bool</code></td><td><code>false</code></td></tr>
+            </table>
+
+            <div class="code-block">
+<span class="keyword">var</span> x <span class="type">int</span>       <span class="comment">// x = 0</span>
+<span class="keyword">var</span> s <span class="type">string</span>    <span class="comment">// s = ""</span>
+<span class="keyword">var</span> b <span class="type">bool</span>      <span class="comment">// b = false</span>
+<span class="keyword">var</span> f <span class="type">float64</span>   <span class="comment">// f = 0.0</span></div>
+        </div>
+
+        <!-- Section 10: Literals -->
+        <div class="section" id="literals">
+            <div class="section-number">10</div>
+            <h2><span class="emoji">✏️</span> Literals</h2>
+
+            <div class="info-box green">
+                <strong>Literal</strong> = Value written directly in code
+            </div>
+
+            <h3>Integer Literals</h3>
+            <div class="code-block">
+<span class="number">42</span>          <span class="comment">// decimal (base 10)</span>
+<span class="number">0b1010</span>      <span class="comment">// binary (base 2) = 10</span>
+<span class="number">0o77</span>        <span class="comment">// octal (base 8) = 63</span>
+<span class="number">0xFF</span>        <span class="comment">// hex (base 16) = 255</span>
+<span class="number">1_000_000</span>   <span class="comment">// underscores for readability</span></div>
+
+            <h3>Float Literals</h3>
+            <div class="code-block">
+<span class="number">3.14</span>        <span class="comment">// decimal</span>
+<span class="number">6.03e23</span>     <span class="comment">// scientific (6.03 × 10²³)</span></div>
+
+            <h3>Rune Literals (single character)</h3>
+            <div class="code-block">
+<span class="string">'A'</span>         <span class="comment">// letter</span>
+<span class="string">'😀'</span>        <span class="comment">// emoji</span>
+<span class="string">'\n'</span>        <span class="comment">// newline</span>
+<span class="string">'\t'</span>        <span class="comment">// tab</span></div>
+
+            <h3>String Literals</h3>
+            <div class="code-block">
+<span class="string">"Hello"</span>              <span class="comment">// interpreted string</span>
+<span class="string">`Raw string`</span>         <span class="comment">// raw string (can have newlines)</span></div>
+        </div>
+
+        <!-- Section 11: Numeric Types -->
+        <div class="section" id="numeric-types">
+            <div class="section-number">11</div>
+            <h2><span class="emoji">🔢</span> Numeric Types<span class="fire-badge">🔥 Important</span></h2>
+
+            <h3>Integers - Just use <code>int</code>!</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Type</th>
+                    <th>Size</th>
+                    <th>Range</th>
+                </tr>
+                <tr><td><code>int8</code></td><td>1 byte</td><td>-128 to 127</td></tr>
+                <tr><td><code>int16</code></td><td>2 bytes</td><td>-32K to 32K</td></tr>
+                <tr><td><code>int32</code></td><td>4 bytes</td><td>-2B to 2B</td></tr>
+                <tr><td><code>int64</code></td><td>8 bytes</td><td>very big</td></tr>
+                <tr><td><code>int</code></td><td>depends</td><td><strong>Use this!</strong></td></tr>
+            </table>
+
+            <h3>Unsigned (no negatives)</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Type</th>
+                    <th>Size</th>
+                    <th>Range</th>
+                </tr>
+                <tr><td><code>uint8</code> / <code>byte</code></td><td>1 byte</td><td>0 to 255</td></tr>
+                <tr><td><code>uint16</code></td><td>2 bytes</td><td>0 to 65K</td></tr>
+                <tr><td><code>uint32</code></td><td>4 bytes</td><td>0 to 4B</td></tr>
+                <tr><td><code>uint64</code></td><td>8 bytes</td><td>very big</td></tr>
+            </table>
+
+            <h3>Floats - Just use <code>float64</code>!</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Type</th>
+                    <th>Use</th>
+                </tr>
+                <tr><td><code>float32</code></td><td>Rarely</td></tr>
+                <tr><td><code>float64</code></td><td><strong>Always use this!</strong></td></tr>
+            </table>
+
+            <div class="info-box red">
+                <strong>Warning:</strong> Floats are NOT exact! Don't use for money.
+            </div>
+        </div>
+
+        <!-- Section 12: Strings and Runes -->
+        <div class="section" id="strings-runes">
+            <div class="section-number">12</div>
+            <h2><span class="emoji">📝</span> Strings & Runes</h2>
+
+            <table class="data-table">
+                <tr>
+                    <th>Type</th>
+                    <th>Quotes</th>
+                    <th>Example</th>
+                    <th>Use For</th>
+                </tr>
+                <tr>
+                    <td><code>string</code></td>
+                    <td>Double <code>" "</code></td>
+                    <td><code>"Hello"</code></td>
+                    <td>Text</td>
+                </tr>
+                <tr>
+                    <td><code>rune</code></td>
+                    <td>Single <code>' '</code></td>
+                    <td><code>'A'</code></td>
+                    <td>One character</td>
+                </tr>
+            </table>
+
+            <h3>Strings are immutable</h3>
+            <div class="code-block">
+s := <span class="string">"hello"</span>
+s = <span class="string">"world"</span>     <span class="comment">// OK - new string</span>
+s[<span class="number">0</span>] = <span class="string">'W'</span>      <span class="comment">// ERROR - can't change chars</span></div>
+
+            <h3>Byte vs Rune</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Type</th>
+                    <th>Size</th>
+                    <th>Use For</th>
+                </tr>
+                <tr>
+                    <td><code>byte</code></td>
+                    <td>1 byte</td>
+                    <td>ASCII only (English)</td>
+                </tr>
+                <tr>
+                    <td><code>rune</code></td>
+                    <td>4 bytes</td>
+                    <td>Any character (emoji, Chinese)</td>
+                </tr>
+            </table>
+
+            <div class="code-block">
+<span class="keyword">var</span> a <span class="type">byte</span> = <span class="string">'A'</span>      <span class="comment">// OK</span>
+<span class="keyword">var</span> b <span class="type">byte</span> = <span class="string">'語'</span>     <span class="comment">// ERROR - too big!</span>
+<span class="keyword">var</span> c <span class="type">rune</span> = <span class="string">'語'</span>     <span class="comment">// OK - rune handles all</span></div>
+        </div>
+
+        <!-- Section 13: Type Conversion -->
+        <div class="section" id="type-conversion">
+            <div class="section-number">13</div>
+            <h2><span class="emoji">🔄</span> Type Conversion<span class="fire-badge">🔥 Must Know</span></h2>
+
+            <div class="info-box orange">
+                <strong>Go does NOT auto-convert!</strong> You must be explicit.
+            </div>
+
+            <div class="code-block">
+<span class="keyword">var</span> x <span class="type">int</span> = <span class="number">10</span>
+<span class="keyword">var</span> y <span class="type">float64</span> = <span class="number">20.5</span>
+
+<span class="comment">// ERROR: sum := x + y</span>
+
+<span class="comment">// Correct:</span>
+sum1 := <span class="type">float64</span>(x) + y    <span class="comment">// convert int to float</span>
+sum2 := x + <span class="type">int</span>(y)        <span class="comment">// convert float to int (loses .5!)</span></div>
+
+            <h3>Syntax</h3>
+            <div class="code-block">
+<span class="type">float64</span>(x)    <span class="comment">// convert to float64</span>
+<span class="type">int</span>(y)        <span class="comment">// convert to int</span>
+<span class="type">byte</span>(z)       <span class="comment">// convert to byte</span>
+<span class="type">string</span>(r)     <span class="comment">// convert rune to string</span></div>
+        </div>
+
+        <!-- Section 14: var vs := -->
+        <div class="section" id="var-vs-short">
+            <div class="section-number">14</div>
+            <h2><span class="emoji">📦</span> var vs :=</h2>
+
+            <h3>Use <code>var</code> when:</h3>
+            <div class="info-box cyan">
+                • Zero value intended: <code>var count int</code><br>
+                • Need specific type: <code>var x byte = 25</code><br>
+                • Outside functions (required)
+            </div>
+
+            <h3>Use <code>:=</code> when:</h3>
+            <div class="info-box green">
+                • Inside functions with a value: <code>x := 10</code>
+            </div>
+
+            <div class="code-block">
+<span class="comment">// Zero value - use var</span>
+<span class="keyword">var</span> count <span class="type">int</span>           <span class="comment">// count = 0</span>
+
+<span class="comment">// With value - use :=</span>
+name := <span class="string">"Go"</span>            <span class="comment">// short and clear</span>
+
+<span class="comment">// Specific type - use var</span>
+<span class="keyword">var</span> age <span class="type">byte</span> = <span class="number">25</span>       <span class="comment">// need byte, not int</span>
+
+<span class="comment">// Multiple variables</span>
+<span class="keyword">var</span> a, b <span class="type">int</span> = <span class="number">10</span>, <span class="number">20</span>
+x, y := <span class="number">10</span>, <span class="string">"hello"</span></div>
+        </div>
+
+        <!-- Section 15: Constants -->
+        <div class="section" id="constants">
+            <div class="section-number">15</div>
+            <h2><span class="emoji">🔒</span> Constants</h2>
+
+            <div class="info-box green">
+                <code>const</code> = value that NEVER changes
+            </div>
+
+            <div class="code-block">
+<span class="keyword">const</span> pi = <span class="number">3.14159</span>
+<span class="keyword">const</span> maxSize = <span class="number">100</span>
+
+pi = <span class="number">3.0</span>    <span class="comment">// ERROR! Can't change const</span></div>
+
+            <h3>Typed vs Untyped</h3>
+            <div class="code-block">
+<span class="comment">// Untyped - flexible</span>
+<span class="keyword">const</span> x = <span class="number">10</span>
+<span class="keyword">var</span> a <span class="type">int</span> = x       <span class="comment">// OK</span>
+<span class="keyword">var</span> b <span class="type">float64</span> = x   <span class="comment">// OK</span>
+
+<span class="comment">// Typed - strict</span>
+<span class="keyword">const</span> y <span class="type">int</span> = <span class="number">10</span>
+<span class="keyword">var</span> c <span class="type">int</span> = y       <span class="comment">// OK</span>
+<span class="keyword">var</span> d <span class="type">float64</span> = y   <span class="comment">// ERROR!</span></div>
+        </div>
+
+        <!-- Section 16: Operators -->
+        <div class="section" id="operators">
+            <div class="section-number">16</div>
+            <h2><span class="emoji">➕</span> Operators</h2>
+
+            <h3>Math Operators</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Operator</th>
+                    <th>Meaning</th>
+                    <th>Example</th>
+                </tr>
+                <tr><td><code>+</code></td><td>Add</td><td><code>5 + 3 = 8</code></td></tr>
+                <tr><td><code>-</code></td><td>Subtract</td><td><code>5 - 3 = 2</code></td></tr>
+                <tr><td><code>*</code></td><td>Multiply</td><td><code>5 * 3 = 15</code></td></tr>
+                <tr><td><code>/</code></td><td>Divide</td><td><code>5 / 3 = 1</code></td></tr>
+                <tr><td><code>%</code></td><td>Remainder</td><td><code>5 % 3 = 2</code></td></tr>
+            </table>
+
+            <h3>Comparison Operators</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Operator</th>
+                    <th>Meaning</th>
+                </tr>
+                <tr><td><code>==</code></td><td>Equal</td></tr>
+                <tr><td><code>!=</code></td><td>Not equal</td></tr>
+                <tr><td><code>></code></td><td>Greater</td></tr>
+                <tr><td><code><</code></td><td>Less</td></tr>
+                <tr><td><code>>=</code></td><td>Greater or equal</td></tr>
+                <tr><td><code><=</code></td><td>Less or equal</td></tr>
+            </table>
+
+            <h3>Shorthand Operators</h3>
+            <div class="code-block">
+x := <span class="number">10</span>
+x += <span class="number">5</span>    <span class="comment">// x = 15</span>
+x -= <span class="number">3</span>    <span class="comment">// x = 12</span>
+x *= <span class="number">2</span>    <span class="comment">// x = 24</span>
+x /= <span class="number">4</span>    <span class="comment">// x = 6</span></div>
+        </div>
+
+        <!-- Chapter 2 Key Takeaways -->
+        <div class="section" id="ch2-takeaways">
+            <div class="section-number">🎯</div>
+            <h2><span class="emoji">📝</span> Chapter 2 Key Takeaways</h2>
+
+            <div class="info-box yellow">
+                <strong>Remember:</strong><br><br>
+                1. <strong>Use <code>int</code></strong> for integers - don't overthink<br><br>
+                2. <strong>Use <code>float64</code></strong> for decimals - more precision<br><br>
+                3. <strong>Zero values are automatic</strong> - int=0, string="", bool=false<br><br>
+                4. <strong>Go needs explicit conversion</strong> - <code>float64(x)</code> not automatic<br><br>
+                5. <strong><code>:=</code> inside functions, <code>var</code> for zero values</strong><br><br>
+                6. <strong>Single quotes ≠ Double quotes</strong><br>
+                   • <code>'A'</code> = rune (one character)<br>
+                   • <code>"A"</code> = string (text)<br><br>
+                7. <strong><code>byte</code> for ASCII, <code>rune</code> for everything</strong><br><br>
+                8. <strong>Strings are immutable</strong> - can't change s[0]<br><br>
+                9. <strong>Floats are NOT exact</strong> - never use for money!
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CHAPTER 3: Composite Types -->
+        <!-- ============================================ -->
+
+        <div style="text-align: center; padding: 30px 20px; margin: 40px 0 20px 0;">
+            <h2 style="color: #00ADD8; font-size: 1.8rem;">Chapter 3: Composite Types</h2>
+        </div>
+
+        <!-- Section 17: Arrays -->
+        <div class="section" id="arrays">
+            <div class="section-number">17</div>
+            <h2><span class="emoji">📦</span> Arrays (Fixed Size - Rarely Used!)</h2>
+
+            <div class="code-block">
+<span class="keyword">var</span> a [<span class="number">3</span>]<span class="type">int</span>                      <span class="comment">// [0, 0, 0]</span>
+b := [<span class="number">3</span>]<span class="type">int</span>{<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>}           <span class="comment">// with values</span>
+c := [...]<span class="type">int</span>{<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>}         <span class="comment">// [...] = Go counts</span>
+d := [<span class="number">12</span>]<span class="type">int</span>{<span class="number">1</span>, <span class="number">5</span>: <span class="number">4</span>, <span class="number">6</span>, <span class="number">10</span>: <span class="number">100</span>} <span class="comment">// sparse array</span></div>
+
+            <table class="data-table">
+                <tr>
+                    <th>Feature</th>
+                    <th>Array</th>
+                </tr>
+                <tr><td>Size</td><td>Fixed at compile time</td></tr>
+                <tr><td><code>[3]int</code> vs <code>[4]int</code></td><td>Different types!</td></tr>
+                <tr><td>Can compare</td><td>✅ Yes with <code>==</code></td></tr>
+                <tr><td>Use in Go</td><td>❌ Rarely</td></tr>
+            </table>
+
+            <div class="info-box red">
+                <strong>Why rarely used?</strong> Size is part of type. Use slices instead!
+            </div>
+        </div>
+
+        <!-- Section 18: Slices -->
+        <div class="section" id="slices">
+            <div class="section-number">18</div>
+            <h2><span class="emoji">🔪</span> Slices (Flexible - Use This!)<span class="fire-badge">🔥 Important</span></h2>
+
+            <div class="code-block">
+<span class="keyword">var</span> s []<span class="type">int</span>                <span class="comment">// nil slice</span>
+s := []<span class="type">int</span>{<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>}        <span class="comment">// slice literal</span>
+s := <span class="function">make</span>([]<span class="type">int</span>, <span class="number">5</span>)        <span class="comment">// length=5 (all zeros)</span>
+s := <span class="function">make</span>([]<span class="type">int</span>, <span class="number">0</span>, <span class="number">10</span>)    <span class="comment">// length=0, capacity=10</span></div>
+
+            <table class="data-table">
+                <tr>
+                    <th>Syntax</th>
+                    <th>Type</th>
+                    <th>Size</th>
+                </tr>
+                <tr><td><code>[]</code></td><td>Slice</td><td>Flexible</td></tr>
+                <tr><td><code>[3]</code> or <code>[...]</code></td><td>Array</td><td>Fixed</td></tr>
+            </table>
+
+            <h3>len and cap</h3>
+            <div class="code-block">
+s := []<span class="type">int</span>{<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>}
+<span class="function">len</span>(s)    <span class="comment">// 3 - how many items</span>
+<span class="function">cap</span>(s)    <span class="comment">// 3 - space reserved</span></div>
+        </div>
+
+        <!-- Section 19: Slice Operations -->
+        <div class="section" id="slice-operations">
+            <div class="section-number">19</div>
+            <h2><span class="emoji">⚙️</span> Slice Operations</h2>
+
+            <h3>append</h3>
+            <div class="code-block">
+x := []<span class="type">int</span>{<span class="number">1</span>, <span class="number">2</span>}
+x = <span class="function">append</span>(x, <span class="number">3</span>)           <span class="comment">// [1, 2, 3]</span>
+x = <span class="function">append</span>(x, <span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>)     <span class="comment">// add multiple</span>
+x = <span class="function">append</span>(x, y...)        <span class="comment">// append slice (use ...)</span></div>
+
+            <div class="info-box orange">
+                <strong>MUST assign back!</strong> <code>x = append(x, 3)</code>
+            </div>
+
+            <h3>Common Mistake</h3>
+            <div class="code-block">
+<span class="comment">// WRONG</span>
+x := <span class="function">make</span>([]<span class="type">int</span>, <span class="number">5</span>)        <span class="comment">// [0,0,0,0,0]</span>
+x = <span class="function">append</span>(x, <span class="number">10</span>)          <span class="comment">// [0,0,0,0,0,10] - adds after zeros!</span>
+
+<span class="comment">// CORRECT</span>
+x := <span class="function">make</span>([]<span class="type">int</span>, <span class="number">0</span>, <span class="number">5</span>)     <span class="comment">// length=0</span>
+x = <span class="function">append</span>(x, <span class="number">10</span>)          <span class="comment">// [10]</span></div>
+
+            <h3>Slicing</h3>
+            <div class="code-block">
+x := []<span class="type">string</span>{<span class="string">"a"</span>, <span class="string">"b"</span>, <span class="string">"c"</span>, <span class="string">"d"</span>, <span class="string">"e"</span>}
+
+x[:<span class="number">2</span>]     <span class="comment">// [a, b]         from start to index 1</span>
+x[<span class="number">2</span>:]     <span class="comment">// [c, d, e]      from index 2 to end</span>
+x[<span class="number">1</span>:<span class="number">3</span>]    <span class="comment">// [b, c]         from index 1 to 2</span>
+x[:]      <span class="comment">// [a, b, c, d, e] everything</span></div>
+
+            <h3>clear (Empty a Slice)</h3>
+            <div class="code-block">
+s := []<span class="type">string</span>{<span class="string">"a"</span>, <span class="string">"b"</span>, <span class="string">"c"</span>}
+<span class="function">clear</span>(s)
+<span class="comment">// s = ["", "", ""] - zeros, but length still 3</span></div>
+
+            <h3>Compare Slices</h3>
+            <div class="code-block">
+<span class="keyword">import</span> <span class="string">"slices"</span>
+
+a := []<span class="type">int</span>{<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>}
+b := []<span class="type">int</span>{<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>}
+slices.<span class="function">Equal</span>(a, b)    <span class="comment">// true</span>
+
+<span class="comment">// CAN'T use a == b with slices!</span></div>
+        </div>
+
+        <!-- Section 20: Slice Memory Sharing -->
+        <div class="section" id="slice-memory">
+            <div class="section-number">20</div>
+            <h2><span class="emoji">⚠️</span> Slices Share Memory!<span class="fire-badge">🔥 Gotcha</span></h2>
+
+            <div class="code-block">
+x := []<span class="type">string</span>{<span class="string">"a"</span>, <span class="string">"b"</span>, <span class="string">"c"</span>, <span class="string">"d"</span>}
+y := x[:<span class="number">2</span>]       <span class="comment">// y = [a, b]</span>
+
+y[<span class="number">0</span>] = <span class="string">"X"</span>       <span class="comment">// change y</span>
+fmt.<span class="function">Println</span>(x)   <span class="comment">// [X, b, c, d] ← x changed too!</span></div>
+
+            <div class="info-box red">
+                <strong>Danger!</strong> When you slice, the new slice shares memory with the original!
+            </div>
+
+            <h3>Safe Way: Full Slice Expression</h3>
+            <div class="code-block">
+y := x[:<span class="number">2</span>:<span class="number">2</span>]     <span class="comment">// length=2, capacity=2 (limited)</span>
+y = <span class="function">append</span>(y, <span class="string">"z"</span>)
+<span class="comment">// x unchanged because y got new memory</span></div>
+
+            <h3>Array ↔ Slice Conversions</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Conversion</th>
+                    <th>Memory</th>
+                </tr>
+                <tr><td>Array → Slice <code>arr[:]</code></td><td>SHARED</td></tr>
+                <tr><td>Slice → Array <code>[4]int(slice)</code></td><td>COPIED</td></tr>
+            </table>
+
+            <div class="code-block">
+<span class="comment">// Array to Slice (shares memory!)</span>
+arr := [<span class="number">3</span>]<span class="type">int</span>{<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>}
+slc := arr[:]
+slc[<span class="number">0</span>] = <span class="number">100</span>    <span class="comment">// arr also changes!</span>
+
+<span class="comment">// Slice to Array (copies!)</span>
+slc := []<span class="type">int</span>{<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>}
+arr := [<span class="number">3</span>]<span class="type">int</span>(slc)
+slc[<span class="number">0</span>] = <span class="number">100</span>    <span class="comment">// arr NOT affected</span></div>
+        </div>
+
+        <!-- Section 21: Strings, Bytes, Runes -->
+        <div class="section" id="strings-bytes">
+            <div class="section-number">21</div>
+            <h2><span class="emoji">🔤</span> Strings, Bytes, Runes</h2>
+
+            <div class="info-box cyan">
+                <strong>String = sequence of bytes (not characters!)</strong>
+            </div>
+
+            <div class="code-block">
+s := <span class="string">"Hello"</span>
+<span class="function">len</span>(s)           <span class="comment">// 5 bytes</span>
+
+s := <span class="string">"Hello ☀"</span>
+<span class="function">len</span>(s)           <span class="comment">// 9 bytes (emoji = 4 bytes!)</span></div>
+
+            <h3>Safe Character Count</h3>
+            <div class="code-block">
+<span class="keyword">import</span> <span class="string">"unicode/utf8"</span>
+utf8.<span class="function">RuneCountInString</span>(<span class="string">"Hello ☀"</span>)  <span class="comment">// 7 characters</span></div>
+
+            <h3>Conversions</h3>
+            <div class="code-block">
+<span class="comment">// String ↔ Bytes</span>
+bytes := []<span class="type">byte</span>(<span class="string">"Hello"</span>)
+str := <span class="type">string</span>(bytes)
+
+<span class="comment">// String ↔ Runes (safe for Unicode)</span>
+runes := []<span class="type">rune</span>(<span class="string">"Hello ☀"</span>)
+<span class="function">len</span>(runes)  <span class="comment">// 7 (correct character count!)</span></div>
+        </div>
+
+        <!-- Section 22: Maps -->
+        <div class="section" id="maps">
+            <div class="section-number">22</div>
+            <h2><span class="emoji">🗺️</span> Maps (Key-Value Pairs)<span class="fire-badge">🔥 Important</span></h2>
+
+            <div class="code-block">
+<span class="comment">// Create</span>
+m := <span class="type">map</span>[<span class="type">string</span>]<span class="type">int</span>{}
+m := <span class="type">map</span>[<span class="type">string</span>]<span class="type">int</span>{<span class="string">"a"</span>: <span class="number">1</span>, <span class="string">"b"</span>: <span class="number">2</span|}
+
+<span class="comment">// Read & Write</span>
+m[<span class="string">"key"</span>] = <span class="number">10</span>
+v := m[<span class="string">"key"</span>]
+
+<span class="comment">// Delete</span>
+<span class="function">delete</span>(m, <span class="string">"key"</span>)
+
+<span class="comment">// Clear</span>
+<span class="function">clear</span>(m)</div>
+
+            <h3>Zero Value = nil</h3>
+            <div class="code-block">
+<span class="keyword">var</span> m <span class="type">map</span>[<span class="type">string</span>]<span class="type">int</span>   <span class="comment">// nil</span>
+m[<span class="string">"key"</span>] = <span class="number">1</span>           <span class="comment">// PANIC!</span>
+
+m = <span class="type">map</span>[<span class="type">string</span>]<span class="type">int</span>{}   <span class="comment">// initialize first</span>
+m[<span class="string">"key"</span>] = <span class="number">1</span>           <span class="comment">// OK</span></div>
+
+            <div class="info-box red">
+                <strong>Always initialize maps!</strong> Writing to a nil map causes panic.
+            </div>
+
+            <h3>Compare Maps</h3>
+            <div class="code-block">
+<span class="keyword">import</span> <span class="string">"maps"</span>
+
+m1 := <span class="type">map</span>[<span class="type">string</span>]<span class="type">int</span>{<span class="string">"a"</span>: <span class="number">1</span|}
+m2 := <span class="type">map</span>[<span class="type">string</span>]<span class="type">int</span>{<span class="string">"a"</span>: <span class="number">1</span>}
+maps.<span class="function">Equal</span>(m1, m2)    <span class="comment">// true</span></div>
+
+            <h3>Map as Set</h3>
+            <div class="code-block">
+set := <span class="type">map</span>[<span class="type">int</span>]<span class="type">bool</span>{}
+set[<span class="number">5</span>] = <span class="keyword">true</span>
+set[<span class="number">10</span>] = <span class="keyword">true</span>
+
+<span class="keyword">if</span> set[<span class="number">5</span>] {
+    fmt.<span class="function">Println</span>(<span class="string">"5 exists"</span>)
+}</div>
+        </div>
+
+        <!-- Section 23: Comma OK Idiom -->
+        <div class="section" id="comma-ok">
+            <div class="section-number">23</div>
+            <h2><span class="emoji">✅</span> Comma OK Idiom<span class="fire-badge">🔥 Must Know</span></h2>
+
+            <div class="code-block">
+m := <span class="type">map</span>[<span class="type">string</span>]<span class="type">int</span>{<span class="string">"a"</span>: <span class="number">1</span>, <span class="string">"b"</span>: <span class="number">0</span|}
+
+v, ok := m[<span class="string">"a"</span>]    <span class="comment">// v=1, ok=true</span>
+v, ok := m[<span class="string">"b"</span>]    <span class="comment">// v=0, ok=true (exists with value 0!)</span>
+v, ok := m[<span class="string">"c"</span>]    <span class="comment">// v=0, ok=false (doesn't exist)</span></div>
+
+            <div class="info-box green">
+                <strong>Use <code>ok</code></strong> to tell difference between "key doesn't exist" and "key exists with zero value"
+            </div>
+
+            <h3>Common Pattern</h3>
+            <div class="code-block">
+<span class="keyword">if</span> v, ok := m[<span class="string">"key"</span>]; ok {
+    fmt.<span class="function">Println</span>(<span class="string">"Found:"</span>, v)
+}</div>
+        </div>
+
+        <!-- Section 24: Structs -->
+        <div class="section" id="structs">
+            <div class="section-number">24</div>
+            <h2><span class="emoji">🏗️</span> Structs</h2>
+
+            <div class="code-block">
+<span class="comment">// Define</span>
+<span class="keyword">type</span> person <span class="keyword">struct</span> {
+    name <span class="type">string</span>
+    age  <span class="type">int</span>
+}
+
+<span class="comment">// Create</span>
+<span class="keyword">var</span> p person                      <span class="comment">// zero value</span>
+p := person{}                     <span class="comment">// same as above</span>
+p := person{<span class="string">"Bob"</span>, <span class="number">25</span|}            <span class="comment">// with values (order matters)</span>
+p := person{name: <span class="string">"Bob"</span>, age: <span class="number">25</span>} <span class="comment">// with names (recommended)</span>
+
+<span class="comment">// Read & Write</span>
+p.name = <span class="string">"Alice"</span>
+fmt.<span class="function">Println</span>(p.name)</div>
+
+            <h3>Anonymous Struct</h3>
+            <div class="code-block">
+pet := <span class="keyword">struct</span> {
+    name <span class="type">string</span>
+    kind <span class="type">string</span>
+}{
+    name: <span class="string">"Fido"</span>,
+    kind: <span class="string">"dog"</span>,
+}</div>
+
+            <h3>Comparing Structs</h3>
+            <div class="code-block">
+p1 := point{<span class="number">1</span>, <span class="number">2</span>}
+p2 := point{<span class="number">1</span>, <span class="number">2</span>}
+p1 == p2    <span class="comment">// true (if all fields comparable)</span></div>
+        </div>
+
+        <!-- Chapter 3 Key Takeaways -->
+        <div class="section" id="ch3-takeaways">
+            <div class="section-number">🎯</div>
+            <h2><span class="emoji">📝</span> Chapter 3 Key Takeaways</h2>
+
+            <div class="info-box yellow">
+                <strong>Remember:</strong><br><br>
+                1. <strong>Use slices, not arrays</strong> - slices are flexible<br><br>
+                2. <strong><code>[]</code> = slice, <code>[3]</code> = array</strong> - remember the difference<br><br>
+                3. <strong>append returns new slice</strong> - must assign back<br><br>
+                4. <strong>Slices share memory</strong> - be careful when slicing<br><br>
+                5. <strong>Full slice <code>x[:2:2]</code></strong> - limits capacity, prevents sharing<br><br>
+                6. <strong>String length = bytes</strong> - use <code>utf8.RuneCountInString</code> for chars<br><br>
+                7. <strong>Map zero value = nil</strong> - initialize before using<br><br>
+                8. <strong>Comma ok idiom</strong> - check if map key exists<br><br>
+                9. <strong>Struct groups data</strong> - like a class without methods
+            </div>
+        </div>
+
+        <!-- Quick Reference -->
+        <div class="section" id="quick-ref">
+            <div class="section-number">📋</div>
+            <h2><span class="emoji">⚡</span> Quick Reference</h2>
+
+            <table class="data-table">
+                <tr>
+                    <th>Type</th>
+                    <th>Zero Value</th>
+                    <th>Compare</th>
+                </tr>
+                <tr><td>Array <code>[3]int</code></td><td>All zeros</td><td>✅ <code>==</code></td></tr>
+                <tr><td>Slice <code>[]int</code></td><td><code>nil</code></td><td>❌ Use <code>slices.Equal</code></td></tr>
+                <tr><td>Map <code>map[K]V</code></td><td><code>nil</code></td><td>❌ Use <code>maps.Equal</code></td></tr>
+                <tr><td>Struct</td><td>All fields zero</td><td>✅ <code>==</code> (if fields comparable)</td></tr>
+            </table>
+
+            <table class="data-table" style="margin-top: 20px;">
+                <tr>
+                    <th>Create</th>
+                    <th>Syntax</th>
+                </tr>
+                <tr><td>Array</td><td><code>[3]int{1,2,3}</code></td></tr>
+                <tr><td>Slice</td><td><code>[]int{1,2,3}</code> or <code>make([]int, len, cap)</code></td></tr>
+                <tr><td>Map</td><td><code>map[string]int{}</code> or <code>make(map[string]int)</code></td></tr>
+                <tr><td>Struct</td><td><code>person{name: "Bob"}</code></td></tr>
+            </table>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CHAPTER 4: Functions -->
+        <!-- ============================================ -->
+
+        <div style="text-align: center; padding: 30px 20px; margin: 40px 0 20px 0;">
+            <h2 style="color: #00ADD8; font-size: 1.8rem;">Chapter 4: Functions</h2>
+        </div>
+
+        <!-- Section 25: Function Basics -->
+        <div class="section" id="func-basics">
+            <div class="section-number">25</div>
+            <h2><span class="emoji">⚡</span> Function Basics</h2>
+
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">functionName</span>(param1 <span class="type">type1</span>, param2 <span class="type">type2</span>) <span class="type">returnType</span> {
+    <span class="keyword">return</span> value
+}</div>
+
+            <h3>Examples</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">add</span>(a <span class="type">int</span>, b <span class="type">int</span>) <span class="type">int</span> {
+    <span class="keyword">return</span> a + b
+}
+
+<span class="comment">// Shortcut: same type params</span>
+<span class="keyword">func</span> <span class="function">add</span>(a, b <span class="type">int</span>) <span class="type">int</span> {
+    <span class="keyword">return</span> a + b
+}</div>
+
+            <h3>No Named/Optional Parameters</h3>
+            <div class="info-box cyan">
+                Go doesn't have named or optional parameters. Use a struct instead!
+            </div>
+
+            <div class="code-block">
+<span class="keyword">type</span> Options <span class="keyword">struct</span> {
+    FirstName <span class="type">string</span>
+    LastName  <span class="type">string</span>
+    Age       <span class="type">int</span>
+}
+
+<span class="keyword">func</span> <span class="function">greet</span>(opts Options) {
+    fmt.<span class="function">Println</span>(opts.FirstName, opts.LastName)
+}
+
+<span class="comment">// Call - looks like named params!</span>
+<span class="function">greet</span>(Options{
+    LastName: <span class="string">"Patel"</span>,
+    Age:      <span class="number">50</span>,
+})</div>
+        </div>
+
+        <!-- Section 26: Variadic Parameters -->
+        <div class="section" id="variadic">
+            <div class="section-number">26</div>
+            <h2><span class="emoji">📦</span> Variadic Parameters</h2>
+
+            <div class="info-box green">
+                Use <code>...</code> before the type to accept any number of arguments
+            </div>
+
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">addTo</span>(base <span class="type">int</span>, vals ...<span class="type">int</span>) []<span class="type">int</span> {
+    out := <span class="function">make</span>([]<span class="type">int</span>, <span class="number">0</span>, <span class="function">len</span>(vals))
+    <span class="keyword">for</span> _, v := <span class="keyword">range</span> vals {
+        out = <span class="function">append</span>(out, base+v)
+    }
+    <span class="keyword">return</span> out
+}
+
+<span class="comment">// Call it</span>
+<span class="function">addTo</span>(<span class="number">3</span>)              <span class="comment">// []</span>
+<span class="function">addTo</span>(<span class="number">3</span>, <span class="number">2</span>)           <span class="comment">// [5]</span>
+<span class="function">addTo</span>(<span class="number">3</span>, <span class="number">2</span>, <span class="number">4</span>, <span class="number">6</span>)     <span class="comment">// [5, 7, 9]</span>
+
+<span class="comment">// Pass slice - use ... after it!</span>
+nums := []<span class="type">int</span>{<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span|}
+<span class="function">addTo</span>(<span class="number">3</span>, nums...)     <span class="comment">// [4, 5, 6]</span></div>
+
+            <table class="data-table">
+                <tr>
+                    <th>Rule</th>
+                    <th>Description</th>
+                </tr>
+                <tr><td>Position</td><td>Must be <strong>last</strong> parameter</td></tr>
+                <tr><td>Inside function</td><td>It's a slice</td></tr>
+                <tr><td>Pass slice</td><td>Use <code>...</code> suffix</td></tr>
+            </table>
+        </div>
+
+        <!-- Section 27: Multiple Returns -->
+        <div class="section" id="multiple-returns">
+            <div class="section-number">27</div>
+            <h2><span class="emoji">📤</span> Multiple Return Values<span class="fire-badge">🔥 Important</span></h2>
+
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">divAndRemainder</span>(num, denom <span class="type">int</span>) (<span class="type">int</span>, <span class="type">int</span>, <span class="type">error</span>) {
+    <span class="keyword">if</span> denom == <span class="number">0</span> {
+        <span class="keyword">return</span> <span class="number">0</span>, <span class="number">0</span>, errors.<span class="function">New</span>(<span class="string">"cannot divide by zero"</span>)
+    }
+    <span class="keyword">return</span> num / denom, num % denom, <span class="keyword">nil</span>
+}
+
+<span class="comment">// Call - must assign all values</span>
+result, remainder, err := <span class="function">divAndRemainder</span>(<span class="number">5</span>, <span class="number">2</span>)
+
+<span class="comment">// Ignore with _</span>
+result, _, _ := <span class="function">divAndRemainder</span>(<span class="number">5</span>, <span class="number">2</span>)</div>
+
+            <div class="info-box orange">
+                <strong>Convention:</strong> Error is always the LAST return value
+            </div>
+
+            <h3>Named Return Values</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">divAndRemainder</span>(num, denom <span class="type">int</span>) (result <span class="type">int</span>, remainder <span class="type">int</span>, err <span class="type">error</span>) {
+    <span class="keyword">if</span> denom == <span class="number">0</span> {
+        err = errors.<span class="function">New</span>(<span class="string">"cannot divide by zero"</span>)
+        <span class="keyword">return</span> result, remainder, err
+    }
+    result, remainder = num/denom, num%denom
+    <span class="keyword">return</span> result, remainder, err
+}</div>
+
+            <div class="info-box red">
+                <strong>Blank Returns - NEVER USE!</strong><br>
+                <code>return</code> without values is confusing. Always specify what you're returning.
+            </div>
+        </div>
+
+        <!-- Section 28: Functions as Values -->
+        <div class="section" id="func-values">
+            <div class="section-number">28</div>
+            <h2><span class="emoji">🎯</span> Functions as Values</h2>
+
+            <div class="info-box cyan">
+                Functions can be stored in variables, passed as parameters, and returned!
+            </div>
+
+            <h3>Function Variable</h3>
+            <div class="code-block">
+<span class="comment">// Declare function variable</span>
+<span class="keyword">var</span> myFunc <span class="keyword">func</span>(<span class="type">string</span>) <span class="type">int</span>
+
+<span class="comment">// Assign a function</span>
+myFunc = <span class="keyword">func</span>(s <span class="type">string</span>) <span class="type">int</span> {
+    <span class="keyword">return</span> <span class="function">len</span>(s)
+}
+
+<span class="comment">// Call it</span>
+fmt.<span class="function">Println</span>(<span class="function">myFunc</span>(<span class="string">"hello"</span>))  <span class="comment">// 5</span></div>
+
+            <h3>Passing Functions as Parameters</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">doMath</span>(a, b <span class="type">int</span>, operation <span class="keyword">func</span>(<span class="type">int</span>, <span class="type">int</span>) <span class="type">int</span>) <span class="type">int</span> {
+    <span class="keyword">return</span> <span class="function">operation</span>(a, b)
+}
+
+<span class="comment">// Use it</span>
+add := <span class="keyword">func</span>(x, y <span class="type">int</span>) <span class="type">int</span> { <span class="keyword">return</span> x + y }
+sub := <span class="keyword">func</span>(x, y <span class="type">int</span>) <span class="type">int</span> { <span class="keyword">return</span> x - y }
+
+fmt.<span class="function">Println</span>(<span class="function">doMath</span>(<span class="number">10</span>, <span class="number">5</span>, add))  <span class="comment">// 15</span>
+fmt.<span class="function">Println</span>(<span class="function">doMath</span>(<span class="number">10</span>, <span class="number">5</span>, sub))  <span class="comment">// 5</span></div>
+
+            <h3>Returning Functions</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">multiplier</span>(x <span class="type">int</span>) <span class="keyword">func</span>(<span class="type">int</span>) <span class="type">int</span> {
+    <span class="keyword">return</span> <span class="keyword">func</span>(y <span class="type">int</span>) <span class="type">int</span> {
+        <span class="keyword">return</span> x * y
+    }
+}
+
+<span class="comment">// Use it</span>
+double := <span class="function">multiplier</span>(<span class="number">2</span>)
+triple := <span class="function">multiplier</span>(<span class="number">3</span>)
+
+fmt.<span class="function">Println</span>(<span class="function">double</span>(<span class="number">5</span>))   <span class="comment">// 10</span>
+fmt.<span class="function">Println</span>(<span class="function">triple</span>(<span class="number">5</span>))   <span class="comment">// 15</span></div>
+
+            <h3>Anonymous Functions</h3>
+            <div class="code-block">
+<span class="comment">// Assign to variable</span>
+f := <span class="keyword">func</span>(x <span class="type">int</span>) <span class="type">int</span> {
+    <span class="keyword">return</span> x * <span class="number">2</span>
+}
+
+<span class="comment">// Call immediately (IIFE)</span>
+<span class="keyword">func</span>(name <span class="type">string</span>) {
+    fmt.<span class="function">Println</span>(<span class="string">"Hello"</span>, name)
+}(<span class="string">"Satvik"</span>)</div>
+        </div>
+
+        <!-- Section 29: Closures -->
+        <div class="section" id="closures">
+            <div class="section-number">29</div>
+            <h2><span class="emoji">🔒</span> Closures<span class="fire-badge">🔥 Important</span></h2>
+
+            <div class="info-box green">
+                Inner function that "remembers" outer variables
+            </div>
+
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">main</span>() {
+    a := <span class="number">20</span>
+
+    f := <span class="keyword">func</span>() {
+        fmt.<span class="function">Println</span>(a)   <span class="comment">// Can read outer variable</span>
+        a = <span class="number">30</span>           <span class="comment">// Can modify outer variable!</span>
+    }
+
+    <span class="function">f</span>()
+    fmt.<span class="function">Println</span>(a)       <span class="comment">// 30 - changed!</span>
+}</div>
+
+            <h3>Watch Out: Shadowing</h3>
+            <div class="code-block">
+a := <span class="number">20</span>
+
+f := <span class="keyword">func</span>() {
+    a := <span class="number">30</span>    <span class="comment">// ← := creates NEW variable (shadow)!</span>
+    fmt.<span class="function">Println</span>(a)
+}
+
+<span class="function">f</span>()
+fmt.<span class="function">Println</span>(a)   <span class="comment">// 20 - unchanged!</span></div>
+
+            <table class="data-table">
+                <tr>
+                    <th><code>a = 30</code></th>
+                    <th><code>a := 30</code></th>
+                </tr>
+                <tr>
+                    <td>Modifies outer</td>
+                    <td>Creates new (shadow)</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Section 30: Call by Value -->
+        <div class="section" id="call-by-value">
+            <div class="section-number">30</div>
+            <h2><span class="emoji">📋</span> Call by Value<span class="fire-badge">🔥 Must Know</span></h2>
+
+            <div class="info-box orange">
+                <strong>Go makes a COPY when passing to functions!</strong>
+            </div>
+
+            <h3>Basic Types - Copy (Original Safe)</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">modify</span>(i <span class="type">int</span>, s <span class="type">string</span>) {
+    i = <span class="number">100</span>
+    s = <span class="string">"changed"</span>
+}
+
+x := <span class="number">10</span>
+str := <span class="string">"hello"</span>
+<span class="function">modify</span>(x, str)
+fmt.<span class="function">Println</span>(x, str)   <span class="comment">// 10 hello - unchanged!</span></div>
+
+            <h3>Structs - Copy (Original Safe)</h3>
+            <div class="code-block">
+<span class="keyword">type</span> person <span class="keyword">struct</span> {
+    name <span class="type">string</span>
+}
+
+<span class="keyword">func</span> <span class="function">modify</span>(p person) {
+    p.name = <span class="string">"Bob"</span>
+}
+
+p := person{name: <span class="string">"Alice"</span>}
+<span class="function">modify</span>(p)
+fmt.<span class="function">Println</span>(p.name)   <span class="comment">// Alice - unchanged!</span></div>
+
+            <h3>Maps - Changes Original!</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">modMap</span>(m <span class="type">map</span>[<span class="type">int</span>]<span class="type">string</span>) {
+    m[<span class="number">1</span>] = <span class="string">"changed"</span>
+}
+
+m := <span class="type">map</span>[<span class="type">int</span>]<span class="type">string</span>{<span class="number">1</span>: <span class="string">"first"</span>}
+<span class="function">modMap</span>(m)
+fmt.<span class="function">Println</span>(m)   <span class="comment">// map[1:changed] - CHANGED!</span></div>
+
+            <h3>Slices - Tricky!</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">modSlice</span>(s []<span class="type">int</span>) {
+    s[<span class="number">0</span>] = <span class="number">99</span>           <span class="comment">// ✅ Changes original</span>
+    s = <span class="function">append</span>(s, <span class="number">10</span>)   <span class="comment">// ❌ Doesn't change original</span>
+    s[<span class="number">0</span>] = <span class="number">100</span>          <span class="comment">// ❌ Changes NEW array only</span>
+}
+
+s := []<span class="type">int</span>{<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>}
+<span class="function">modSlice</span>(s)
+fmt.<span class="function">Println</span>(s)   <span class="comment">// [99 2 3]</span></div>
+
+            <div class="info-box red">
+                <strong>Why append doesn't work?</strong><br>
+                • Slice = pointer + length + capacity<br>
+                • Function gets COPY of these 3 values<br>
+                • <code>append</code> may create new array, updates pointer in COPY only
+            </div>
+
+            <h3>Fix: Return the new slice!</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">modSlice</span>(s []<span class="type">int</span>) []<span class="type">int</span> {
+    s = <span class="function">append</span>(s, <span class="number">10</span>)
+    <span class="keyword">return</span> s
+}
+
+s = <span class="function">modSlice</span>(s)   <span class="comment">// Assign back!</span></div>
+
+            <h3>Quick Reference</h3>
+            <table class="data-table">
+                <tr>
+                    <th>What</th>
+                    <th>Modify in Function</th>
+                    <th>Affects Original?</th>
+                </tr>
+                <tr><td><code>int</code>, <code>string</code>, <code>bool</code></td><td>Copy</td><td>❌ No</td></tr>
+                <tr><td><code>struct</code></td><td>Copy</td><td>❌ No</td></tr>
+                <tr><td><code>map</code> elements</td><td>Shared</td><td>✅ Yes</td></tr>
+                <tr><td><code>slice</code> elements</td><td>Shared</td><td>✅ Yes</td></tr>
+                <tr><td><code>slice</code> append</td><td>New array</td><td>❌ No</td></tr>
+            </table>
+        </div>
+
+        <!-- Chapter 4 Key Takeaways -->
+        <div class="section" id="ch4-takeaways">
+            <div class="section-number">🎯</div>
+            <h2><span class="emoji">📝</span> Chapter 4 Key Takeaways</h2>
+
+            <div class="info-box yellow">
+                <strong>Remember:</strong><br><br>
+                1. <strong>Function syntax:</strong> <code>func name(params) returnType { }</code><br><br>
+                2. <strong>Same type params:</strong> <code>func add(a, b int)</code><br><br>
+                3. <strong>Variadic:</strong> <code>func f(nums ...int)</code> - must be last, pass slice with <code>...</code><br><br>
+                4. <strong>Multiple returns:</strong> Error always last, check with <code>if err != nil</code><br><br>
+                5. <strong>Ignore returns:</strong> Use <code>_</code> for values you don't need<br><br>
+                6. <strong>Functions are values:</strong> Can assign to variables, pass as params, return<br><br>
+                7. <strong>Closures:</strong> Inner functions can access and modify outer variables<br><br>
+                8. <strong>Shadowing:</strong> <code>:=</code> creates new variable, <code>=</code> modifies existing<br><br>
+                9. <strong>Call by value:</strong> Go copies everything (but maps/slices contain pointers)<br><br>
+                10. <strong>Slice + append:</strong> Always <code>s = append(s, x)</code> and return if needed
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CHAPTER 5: Control Flow -->
+        <!-- ============================================ -->
+
+        <div style="text-align: center; padding: 30px 20px; margin: 40px 0 20px 0;">
+            <h2 style="color: #00ADD8; font-size: 1.8rem;">Chapter 5: Blocks, Shadows & Control Structures</h2>
+        </div>
+
+        <!-- Section 31: Blocks & Scope -->
+        <div class="section" id="blocks">
+            <div class="section-number">31</div>
+            <h2><span class="emoji">📦</span> Blocks & Scope</h2>
+
+            <div class="info-box cyan">
+                <strong>Block = Area where variables exist <code>{ }</code></strong>
+            </div>
+
+            <div class="code-block">
+<span class="keyword">package</span> main           <span class="comment">// Package block</span>
+
+<span class="keyword">var</span> x = <span class="number">10</span>             <span class="comment">// Package block variable</span>
+
+<span class="keyword">func</span> <span class="function">main</span>() {          <span class="comment">// Function block</span>
+    y := <span class="number">20</span>            <span class="comment">// Function block variable</span>
+
+    <span class="keyword">if</span> y > <span class="number">10</span> {        <span class="comment">// if block</span>
+        z := <span class="number">30</span>        <span class="comment">// Only exists inside if</span>
+    }
+    <span class="comment">// z doesn't exist here!</span>
+}</div>
+
+            <div class="info-box green">
+                <strong>Rule:</strong> Inner can see outer, outer can't see inner.
+            </div>
+        </div>
+
+        <!-- Section 32: Shadowing -->
+        <div class="section" id="shadowing">
+            <div class="section-number">32</div>
+            <h2><span class="emoji">👻</span> Shadowing (Dangerous!)<span class="fire-badge">🔥 Gotcha</span></h2>
+
+            <div class="info-box red">
+                <strong>Same name in inner block "hides" outer variable</strong>
+            </div>
+
+            <div class="code-block">
+a := <span class="number">10</span>
+<span class="keyword">if</span> a > <span class="number">5</span> {
+    fmt.<span class="function">Println</span>(a)   <span class="comment">// 10 (outer)</span>
+    a := <span class="number">5</span>           <span class="comment">// NEW a (shadows outer!)</span>
+    fmt.<span class="function">Println</span>(a)   <span class="comment">// 5 (inner)</span>
+}
+fmt.<span class="function">Println</span>(a)       <span class="comment">// 10 (outer is back!)</span></div>
+
+            <h3>:= Trap</h3>
+            <div class="code-block">
+x := <span class="number">10</span>
+<span class="keyword">if</span> <span class="keyword">true</span> {
+    x, y := <span class="number">5</span>, <span class="number">20</span>    <span class="comment">// x is shadowed! (y is new)</span>
+}
+fmt.<span class="function">Println</span>(x)       <span class="comment">// Still 10!</span></div>
+
+            <h3>Don't Shadow These!</h3>
+            <div class="info-box orange">
+                <code>true</code>, <code>false</code>, <code>nil</code>, <code>int</code>, <code>string</code>, <code>bool</code>, <code>fmt</code>, <code>errors</code>, <code>make</code>, <code>len</code>, <code>cap</code>
+            </div>
+        </div>
+
+        <!-- Section 33: if Statement -->
+        <div class="section" id="if-statement">
+            <div class="section-number">33</div>
+            <h2><span class="emoji">❓</span> if Statement</h2>
+
+            <div class="code-block">
+<span class="comment">// Basic</span>
+<span class="keyword">if</span> n == <span class="number">0</span> {
+    fmt.<span class="function">Println</span>(<span class="string">"zero"</span>)
+} <span class="keyword">else if</span> n > <span class="number">5</span> {
+    fmt.<span class="function">Println</span>(<span class="string">"big"</span>)
+} <span class="keyword">else</span> {
+    fmt.<span class="function">Println</span>(<span class="string">"small"</span>)
+}
+
+<span class="comment">// With variable declaration (scoped to if/else)</span>
+<span class="keyword">if</span> num := <span class="number">10</span>; num > <span class="number">5</span> {
+    fmt.<span class="function">Println</span>(num)
+}
+<span class="comment">// num doesn't exist here!</span></div>
+
+            <div class="info-box green">
+                <strong>No parentheses around condition!</strong>
+            </div>
+        </div>
+
+        <!-- Section 34: for Loop -->
+        <div class="section" id="for-loop">
+            <div class="section-number">34</div>
+            <h2><span class="emoji">🔄</span> for Loop - 4 Ways<span class="fire-badge">🔥 Important</span></h2>
+
+            <div class="info-box cyan">
+                Go has only <code>for</code>, no <code>while</code>!
+            </div>
+
+            <h3>1. Complete (C-style)</h3>
+            <div class="code-block">
+<span class="keyword">for</span> i := <span class="number">0</span>; i < <span class="number">5</span>; i++ {
+    fmt.<span class="function">Println</span>(i)
+}</div>
+
+            <h3>2. Condition Only (like while)</h3>
+            <div class="code-block">
+i := <span class="number">0</span>
+<span class="keyword">for</span> i < <span class="number">5</span> {
+    fmt.<span class="function">Println</span>(i)
+    i++
+}</div>
+
+            <h3>3. Infinite Loop</h3>
+            <div class="code-block">
+<span class="keyword">for</span> {
+    fmt.<span class="function">Println</span>(<span class="string">"forever"</span>)
+    <span class="keyword">if</span> condition {
+        <span class="keyword">break</span>
+    }
+}</div>
+
+            <h3>4. for-range</h3>
+            <div class="code-block">
+<span class="comment">// Slice</span>
+nums := []<span class="type">int</span>{<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>}
+<span class="keyword">for</span> i, v := <span class="keyword">range</span> nums {
+    fmt.<span class="function">Println</span>(i, v)   <span class="comment">// index, value</span>
+}
+
+<span class="comment">// Map</span>
+m := <span class="type">map</span>[<span class="type">string</span>]<span class="type">int</span>{<span class="string">"a"</span>: <span class="number">1</span|}
+<span class="keyword">for</span> k, v := <span class="keyword">range</span> m {
+    fmt.<span class="function">Println</span>(k, v)   <span class="comment">// key, value</span>
+}
+
+<span class="comment">// String</span>
+<span class="keyword">for</span> i, r := <span class="keyword">range</span> <span class="string">"hello"</span> {
+    fmt.<span class="function">Println</span>(i, <span class="type">string</span>(r))  <span class="comment">// index, rune</span>
+}</div>
+
+            <h3>Ignore with _</h3>
+            <div class="code-block">
+<span class="comment">// Only value</span>
+<span class="keyword">for</span> _, v := <span class="keyword">range</span> nums { }
+
+<span class="comment">// Only index</span>
+<span class="keyword">for</span> i := <span class="keyword">range</span> nums { }</div>
+
+            <h3>break and continue</h3>
+            <div class="code-block">
+<span class="keyword">for</span> i := <span class="number">0</span>; i < <span class="number">10</span>; i++ {
+    <span class="keyword">if</span> i == <span class="number">3</span> {
+        <span class="keyword">continue</span>    <span class="comment">// Skip this iteration</span>
+    }
+    <span class="keyword">if</span> i == <span class="number">7</span> {
+        <span class="keyword">break</span>       <span class="comment">// Exit loop</span>
+    }
+    fmt.<span class="function">Println</span>(i)
+}
+<span class="comment">// Output: 0 1 2 4 5 6</span></div>
+        </div>
+
+        <!-- Section 35: switch Statement -->
+        <div class="section" id="switch">
+            <div class="section-number">35</div>
+            <h2><span class="emoji">🔀</span> switch Statement</h2>
+
+            <h3>Basic</h3>
+            <div class="code-block">
+<span class="keyword">switch</span> n {
+<span class="keyword">case</span> <span class="number">1</span>:
+    fmt.<span class="function">Println</span>(<span class="string">"one"</span>)
+<span class="keyword">case</span> <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>:              <span class="comment">// Multiple values</span>
+    fmt.<span class="function">Println</span>(<span class="string">"two to four"</span>)
+<span class="keyword">default</span>:
+    fmt.<span class="function">Println</span>(<span class="string">"other"</span>)
+}</div>
+
+            <div class="info-box green">
+                <strong>No <code>break</code> needed!</strong> Go doesn't fall through.
+            </div>
+
+            <h3>Blank Switch (No Expression)</h3>
+            <div class="code-block">
+<span class="keyword">switch</span> {
+<span class="keyword">case</span> n < <span class="number">10</span>:
+    fmt.<span class="function">Println</span>(<span class="string">"small"</span>)
+<span class="keyword">case</span> n < <span class="number">20</span>:
+    fmt.<span class="function">Println</span>(<span class="string">"medium"</span>)
+<span class="keyword">default</span>:
+    fmt.<span class="function">Println</span>(<span class="string">"large"</span>)
+}</div>
+
+            <h3>With Variable Declaration</h3>
+            <div class="code-block">
+<span class="keyword">switch</span> num := <span class="number">15</span>; {
+<span class="keyword">case</span> num < <span class="number">10</span>:
+    fmt.<span class="function">Println</span>(<span class="string">"small"</span>)
+<span class="keyword">default</span>:
+    fmt.<span class="function">Println</span>(<span class="string">"big"</span>)
+}</div>
+
+            <div class="info-box red">
+                <strong>Avoid <code>fallthrough</code>!</strong> It continues to next case - confusing and rarely needed.
+            </div>
+        </div>
+
+        <!-- Section 36: Labels & goto -->
+        <div class="section" id="labels">
+            <div class="section-number">36</div>
+            <h2><span class="emoji">🏷️</span> Labels</h2>
+
+            <h3>Problem: break in Switch Inside For</h3>
+            <div class="code-block">
+<span class="keyword">for</span> i := <span class="number">0</span>; i < <span class="number">10</span>; i++ {
+    <span class="keyword">switch</span> i {
+    <span class="keyword">case</span> <span class="number">7</span>:
+        <span class="keyword">break</span>    <span class="comment">// Only breaks SWITCH, not FOR!</span>
+    }
+}
+<span class="comment">// Loop continues!</span></div>
+
+            <h3>Solution: Use Label</h3>
+            <div class="code-block">
+<span class="function">loop</span>:
+<span class="keyword">for</span> i := <span class="number">0</span>; i < <span class="number">10</span>; i++ {
+    <span class="keyword">switch</span> i {
+    <span class="keyword">case</span> <span class="number">7</span>:
+        <span class="keyword">break</span> loop   <span class="comment">// Breaks FOR loop!</span>
+    }
+}</div>
+
+            <div class="info-box red">
+                <strong>goto exists but avoid it!</strong> Can't skip variable declarations or jump into blocks.
+            </div>
+        </div>
+
+        <!-- Chapter 5 Key Takeaways -->
+        <div class="section" id="ch5-takeaways">
+            <div class="section-number">🎯</div>
+            <h2><span class="emoji">📝</span> Chapter 5 Key Takeaways</h2>
+
+            <div class="info-box yellow">
+                <strong>Remember:</strong><br><br>
+                1. <strong>Blocks define scope</strong> - variables exist only in their block<br><br>
+                2. <strong><code>:=</code> can shadow</strong> - be careful in inner blocks<br><br>
+                3. <strong>Never shadow</strong> <code>true</code>, <code>false</code>, <code>nil</code>, <code>fmt</code>, etc.<br><br>
+                4. <strong>Only <code>for</code></strong> - no while, no do-while<br><br>
+                5. <strong>for-range</strong> - use for collections<br><br>
+                6. <strong>switch no break</strong> - doesn't fall through<br><br>
+                7. <strong>Blank switch</strong> - like if/else but cleaner<br><br>
+                8. <strong>Labels</strong> - for breaking out of nested loops<br><br>
+                9. <strong>goto</strong> - exists but avoid it!
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CHAPTER 6: Pointers -->
+        <!-- ============================================ -->
+
+        <div style="text-align: center; padding: 30px 20px; margin: 40px 0 20px 0;">
+            <h2 style="color: #00ADD8; font-size: 1.8rem;">Chapter 6: Pointers</h2>
+        </div>
+
+        <!-- Section 37: Pointer Basics -->
+        <div class="section" id="pointer-basics">
+            <div class="section-number">37</div>
+            <h2><span class="emoji">👆</span> Pointer Basics<span class="fire-badge">🔥 Must Know</span></h2>
+
+            <div class="info-box cyan">
+                <strong>Pointer = Address of a variable (where it lives in memory)</strong>
+            </div>
+
+            <h3>Two Symbols to Remember</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Symbol</th>
+                    <th>Name</th>
+                    <th>What It Does</th>
+                </tr>
+                <tr><td><code>&</code></td><td>Address of</td><td>"Where is this?"</td></tr>
+                <tr><td><code>*</code></td><td>Value at</td><td>"What's there?"</td></tr>
+            </table>
+
+            <div class="code-block">
+x := <span class="number">10</span>
+ptr := &x         <span class="comment">// ptr = address of x</span>
+
+fmt.<span class="function">Println</span>(x)    <span class="comment">// 10 (the value)</span>
+fmt.<span class="function">Println</span>(ptr)  <span class="comment">// 0xc0000... (the address)</span>
+fmt.<span class="function">Println</span>(*ptr) <span class="comment">// 10 (value AT that address)</span></div>
+
+            <h3>Change Value Through Pointer</h3>
+            <div class="code-block">
+x := <span class="number">10</span>
+ptr := &x
+
+*ptr = <span class="number">50</span>         <span class="comment">// Put 50 at that address</span>
+
+fmt.<span class="function">Println</span>(x)    <span class="comment">// 50 (x changed!)</span></div>
+
+            <h3>Pointer Types</h3>
+            <div class="code-block">
+<span class="keyword">var</span> x <span class="type">int</span> = <span class="number">10</span>
+<span class="keyword">var</span> ptr *<span class="type">int</span>      <span class="comment">// *int = "pointer to int"</span>
+ptr = &x
+
+<span class="comment">// Common types:</span>
+<span class="comment">// *int    = pointer to int</span>
+<span class="comment">// *string = pointer to string</span>
+<span class="comment">// *Foo    = pointer to Foo struct</span></div>
+
+            <h3>nil Pointer (DANGER!)</h3>
+            <div class="code-block">
+<span class="keyword">var</span> ptr *<span class="type">int</span>      <span class="comment">// ptr = nil (points to nothing)</span>
+
+fmt.<span class="function">Println</span>(ptr == <span class="keyword">nil</span>)  <span class="comment">// true</span>
+
+<span class="comment">// This will CRASH your program!</span>
+<span class="comment">// fmt.Println(*ptr)      // PANIC!</span>
+
+<span class="comment">// Always check first:</span>
+<span class="keyword">if</span> ptr != <span class="keyword">nil</span> {
+    fmt.<span class="function">Println</span>(*ptr)     <span class="comment">// Safe!</span>
+}</div>
+
+            <div class="info-box red">
+                <strong>Can't get address of literals!</strong><br>
+                <code>&10</code> and <code>&"hello"</code> don't work. Use a variable first.
+            </div>
+        </div>
+
+        <!-- Section 38: Pointers in Functions -->
+        <div class="section" id="pointer-functions">
+            <div class="section-number">38</div>
+            <h2><span class="emoji">⚡</span> Pointers in Functions</h2>
+
+            <h3>Without Pointer (Can't change original)</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">change</span>(n <span class="type">int</span>) {
+    n = <span class="number">100</span>       <span class="comment">// Changes copy only</span>
+}
+
+x := <span class="number">10</span>
+<span class="function">change</span>(x)
+fmt.<span class="function">Println</span>(x)    <span class="comment">// 10 (NOT changed)</span></div>
+
+            <h3>With Pointer (Can change original)</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">change</span>(ptr *<span class="type">int</span>) {
+    *ptr = <span class="number">100</span>    <span class="comment">// Changes original</span>
+}
+
+x := <span class="number">10</span>
+<span class="function">change</span>(&x)
+fmt.<span class="function">Println</span>(x)    <span class="comment">// 100 (CHANGED!)</span></div>
+        </div>
+
+        <!-- Section 39: The 3 Pointer Rules -->
+        <div class="section" id="pointer-rules">
+            <div class="section-number">39</div>
+            <h2><span class="emoji">📜</span> The 3 Pointer Rules<span class="fire-badge">🔥 Gotcha</span></h2>
+
+            <h3>Rule 1: Change field via pointer = Works!</h3>
+            <div class="code-block">
+<span class="keyword">type</span> Foo <span class="keyword">struct</span> { x <span class="type">int</span> }
+
+<span class="keyword">func</span> <span class="function">changeField</span>(f *Foo) {
+    f.x = <span class="number">20</span>      <span class="comment">// Changes original!</span>
+}
+
+obj := &Foo{x: <span class="number">10</span>}
+<span class="function">changeField</span>(obj)
+fmt.<span class="function">Println</span>(obj.x)  <span class="comment">// 20</span></div>
+
+            <h3>Rule 2: Reassign pointer = Doesn't work!</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">reassign</span>(f *Foo) {
+    f = &Foo{x: <span class="number">30</span>}   <span class="comment">// Only changes copy!</span>
+}
+
+obj := &Foo{x: <span class="number">10</span>}
+<span class="function">reassign</span>(obj)
+fmt.<span class="function">Println</span>(obj.x)  <span class="comment">// Still 10!</span></div>
+
+            <h3>Rule 3: nil pointer = Can't modify!</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">tryModify</span>(f *Foo) {
+    f = &Foo{x: <span class="number">40</span>}   <span class="comment">// Can't change nil to non-nil</span>
+}
+
+<span class="keyword">var</span> obj *Foo = <span class="keyword">nil</span>
+<span class="function">tryModify</span>(obj)
+fmt.<span class="function">Println</span>(obj)    <span class="comment">// Still nil!</span></div>
+
+            <table class="data-table">
+                <tr>
+                    <th>Action</th>
+                    <th>Works?</th>
+                </tr>
+                <tr><td><code>*ptr = x</code> (change value)</td><td>✅ Yes</td></tr>
+                <tr><td><code>ptr.field = x</code> (change field)</td><td>✅ Yes</td></tr>
+                <tr><td><code>ptr = &newThing</code> (reassign)</td><td>❌ No</td></tr>
+            </table>
+        </div>
+
+        <!-- Section 40: Slices as Buffers -->
+        <div class="section" id="buffers">
+            <div class="section-number">40</div>
+            <h2><span class="emoji">🔁</span> Slices as Buffers</h2>
+
+            <div class="info-box green">
+                <strong>Buffer = A reusable container for data</strong>
+            </div>
+
+            <h3>Bad: Creates new memory every loop</h3>
+            <div class="code-block">
+<span class="keyword">for</span> i := <span class="number">0</span>; i < <span class="number">1000</span>; i++ {
+    data := <span class="function">make</span>([]<span class="type">byte</span>, <span class="number">100</span>)    <span class="comment">// New memory EVERY time!</span>
+    file.<span class="function">Read</span>(data)
+    <span class="function">process</span>(data)
+}
+<span class="comment">// Created 1000 slices! All become garbage!</span></div>
+
+            <h3>Good: Reuse same memory</h3>
+            <div class="code-block">
+buffer := <span class="function">make</span>([]<span class="type">byte</span>, <span class="number">100</span>)  <span class="comment">// Create ONCE!</span>
+
+<span class="keyword">for</span> i := <span class="number">0</span>; i < <span class="number">1000</span>; i++ {
+    count, err := file.<span class="function">Read</span>(buffer)  <span class="comment">// Reuse same memory</span>
+    <span class="function">process</span>(buffer[:count])
+    <span class="keyword">if</span> err == io.EOF {
+        <span class="keyword">break</span>
+    }
+}
+<span class="comment">// Created only 1 slice! Much better!</span></div>
+        </div>
+
+        <!-- Section 41: Stack vs Heap -->
+        <div class="section" id="stack-heap">
+            <div class="section-number">41</div>
+            <h2><span class="emoji">📚</span> Stack vs Heap</h2>
+
+            <table class="data-table">
+                <tr>
+                    <th>Feature</th>
+                    <th>Stack</th>
+                    <th>Heap</th>
+                </tr>
+                <tr><td>Speed</td><td>Very Fast</td><td>Slower</td></tr>
+                <tr><td>Size limit</td><td>Small (1-8 MB)</td><td>Large (GBs)</td></tr>
+                <tr><td>Cleanup</td><td>Automatic (instant)</td><td>Garbage Collector</td></tr>
+                <tr><td>When used</td><td>Local variables</td><td>Pointers that escape</td></tr>
+            </table>
+
+            <h3>What Goes Where?</h3>
+            <div class="code-block">
+<span class="comment">// Stack (fast):</span>
+x := <span class="number">10</span>           <span class="comment">// int → stack</span>
+name := <span class="string">"hello"</span>   <span class="comment">// string → stack</span>
+arr := [<span class="number">3</span>]<span class="type">int</span>{}   <span class="comment">// array → stack</span>
+p := Person{}     <span class="comment">// struct → stack</span>
+
+<span class="comment">// Heap (slower):</span>
+ptr := &x                     <span class="comment">// may go to heap</span>
+slice := <span class="function">make</span>([]<span class="type">int</span>, <span class="number">1000</span>)  <span class="comment">// large data → heap</span>
+ptr := <span class="function">new</span>(Person)           <span class="comment">// new() → heap</span></div>
+
+            <div class="info-box cyan">
+                <strong>Simple Rule:</strong><br>
+                Local variable, stays in function → Stack<br>
+                Pointer returned from function → Heap
+            </div>
+        </div>
+
+        <!-- Section 42: Garbage Collector -->
+        <div class="section" id="garbage-collector">
+            <div class="section-number">42</div>
+            <h2><span class="emoji">🗑️</span> Garbage Collector</h2>
+
+            <div class="info-box orange">
+                <strong>Garbage = Memory that no one is using anymore</strong><br>
+                GC automatically cleans it up!
+            </div>
+
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">createGarbage</span>() {
+    x := &Foo{Name: <span class="string">"test"</span>}   <span class="comment">// x points to Foo</span>
+    fmt.<span class="function">Println</span>(x.Name)
+}                              <span class="comment">// Function ends</span>
+                               <span class="comment">// x is gone</span>
+                               <span class="comment">// Foo has no pointer → GARBAGE!</span>
+                               <span class="comment">// GC will clean it</span></div>
+
+            <h3>How to Create Less Garbage</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Do This</th>
+                    <th>Why</th>
+                </tr>
+                <tr><td>Use values, not pointers</td><td>Stays on stack, no GC needed</td></tr>
+                <tr><td>Reuse slices (buffers)</td><td>No new allocations</td></tr>
+                <tr><td><code>[]Person</code> not <code>[]*Person</code></td><td>Data together, faster</td></tr>
+                <tr><td>Preallocate slices</td><td><code>make([]int, 0, 100)</code></td></tr>
+            </table>
+
+            <div class="info-box green">
+                <strong>Less pointers = Less heap = Less GC = Faster!</strong>
+            </div>
+        </div>
+
+        <!-- Chapter 6 Key Takeaways -->
+        <div class="section" id="ch6-takeaways">
+            <div class="section-number">🎯</div>
+            <h2><span class="emoji">📝</span> Chapter 6 Key Takeaways</h2>
+
+            <div class="info-box yellow">
+                <strong>Remember:</strong><br><br>
+                1. <strong>Pointer</strong> = Address where data lives<br><br>
+                2. <strong><code>&</code></strong> = "where is it?" / <strong><code>*</code></strong> = "what's there?"<br><br>
+                3. <strong>Pointers</strong> let you modify original data<br><br>
+                4. <strong>nil pointer</strong> = nothing, will crash if used<br><br>
+                5. <strong>Prefer values</strong> over pointers (simpler, faster!)<br><br>
+                6. <strong><code>*ptr = x</code></strong> changes data, <strong><code>ptr = &x</code></strong> doesn't<br><br>
+                7. <strong>Stack</strong> = fast (local vars), <strong>Heap</strong> = slow (pointers)<br><br>
+                8. <strong>Garbage</strong> = unused memory, GC cleans it<br><br>
+                9. <strong>Reuse buffers</strong> to reduce garbage<br><br>
+                10. <strong>Less garbage</strong> = faster program
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CHAPTER 7: Types, Methods, and Interfaces -->
+        <!-- ============================================ -->
+
+        <div style="text-align: center; padding: 30px 20px; margin: 40px 0 20px 0;">
+            <h2 style="color: #00ADD8; font-size: 1.8rem;">Chapter 7: Types, Methods & Interfaces</h2>
+        </div>
+
+        <!-- Section 43: User-Defined Types -->
+        <div class="section" id="user-types">
+            <div class="section-number">43</div>
+            <h2><span class="emoji">🏷️</span> User-Defined Types</h2>
+
+            <div class="code-block">
+<span class="keyword">type</span> Score <span class="type">int</span>                    <span class="comment">// Score is just an int</span>
+<span class="keyword">type</span> Person <span class="keyword">struct</span> { ... }        <span class="comment">// Struct type</span>
+<span class="keyword">type</span> Converter <span class="keyword">func</span>(<span class="type">string</span>) <span class="type">int</span>   <span class="comment">// Function type</span>
+<span class="keyword">type</span> TeamScores <span class="type">map</span>[<span class="type">string</span>]<span class="type">int</span>    <span class="comment">// Map type</span></div>
+
+            <div class="info-box cyan">
+                You can create custom types from any existing type!
+            </div>
+        </div>
+
+        <!-- Section 44: Methods -->
+        <div class="section" id="methods">
+            <div class="section-number">44</div>
+            <h2><span class="emoji">⚡</span> Methods<span class="fire-badge">🔥 Important</span></h2>
+
+            <div class="info-box green">
+                <strong>Method = Function attached to a type</strong>
+            </div>
+
+            <div class="code-block">
+<span class="keyword">type</span> Person <span class="keyword">struct</span> {
+    Name <span class="type">string</span>
+    Age  <span class="type">int</span>
+}
+
+<span class="keyword">func</span> (p Person) <span class="function">Greet</span>() <span class="type">string</span> {
+    <span class="keyword">return</span> <span class="string">"Hello, "</span> + p.Name
+}
+
+person := Person{Name: <span class="string">"Bob"</span>}
+person.<span class="function">Greet</span>()  <span class="comment">// "Hello, Bob"</span></div>
+        </div>
+
+        <!-- Section 45: Value vs Pointer Receiver -->
+        <div class="section" id="receivers">
+            <div class="section-number">45</div>
+            <h2><span class="emoji">🔄</span> Value vs Pointer Receiver<span class="fire-badge">🔥 Must Know</span></h2>
+
+            <table class="data-table">
+                <tr>
+                    <th></th>
+                    <th>Value <code>(p Person)</code></th>
+                    <th>Pointer <code>(p *Person)</code></th>
+                </tr>
+                <tr><td>Modifies?</td><td>❌ No</td><td>✅ Yes</td></tr>
+                <tr><td>Use when</td><td>Just reading</td><td>Changing data</td></tr>
+            </table>
+
+            <div class="code-block">
+<span class="comment">// Value - doesn't modify</span>
+<span class="keyword">func</span> (c Counter) <span class="function">Total</span>() <span class="type">int</span> {
+    <span class="keyword">return</span> c.total
+}
+
+<span class="comment">// Pointer - modifies!</span>
+<span class="keyword">func</span> (c *Counter) <span class="function">Increment</span>() {
+    c.total++
+}</div>
+
+            <h3>nil Receiver</h3>
+            <div class="code-block">
+<span class="keyword">func</span> (t *Tree) <span class="function">Insert</span>(val <span class="type">int</span>) *Tree {
+    <span class="keyword">if</span> t == <span class="keyword">nil</span> {
+        <span class="keyword">return</span> &Tree{val: val}  <span class="comment">// Handle nil!</span>
+    }
+    <span class="comment">// ...</span>
+}
+
+<span class="keyword">var</span> t *Tree  <span class="comment">// nil</span>
+t = t.<span class="function">Insert</span>(<span class="number">5</span>)  <span class="comment">// Works!</span></div>
+        </div>
+
+        <!-- Section 46: iota (Enums) -->
+        <div class="section" id="iota">
+            <div class="section-number">46</div>
+            <h2><span class="emoji">🔢</span> iota (Enums)</h2>
+
+            <div class="code-block">
+<span class="keyword">type</span> Day <span class="type">int</span>
+
+<span class="keyword">const</span> (
+    _         Day = <span class="keyword">iota</span>  <span class="comment">// 0 (skip)</span>
+    Monday                <span class="comment">// 1</span>
+    Tuesday               <span class="comment">// 2</span>
+    Wednesday             <span class="comment">// 3</span>
+)</div>
+
+            <div class="info-box cyan">
+                <code>iota</code> auto-increments: 0, 1, 2, 3...
+            </div>
+        </div>
+
+        <!-- Section 47: Embedding -->
+        <div class="section" id="embedding">
+            <div class="section-number">47</div>
+            <h2><span class="emoji">🧩</span> Embedding (Composition)</h2>
+
+            <div class="code-block">
+<span class="keyword">type</span> Employee <span class="keyword">struct</span> {
+    Name <span class="type">string</span>
+    ID   <span class="type">string</span>
+}
+
+<span class="keyword">type</span> Manager <span class="keyword">struct</span> {
+    Employee        <span class="comment">// Embedded!</span>
+    Reports []Employee
+}
+
+m := Manager{Employee: Employee{Name: <span class="string">"Bob"</span>|}
+m.Name  <span class="comment">// Direct access! (not m.Employee.Name)</span></div>
+
+            <div class="info-box orange">
+                <strong>NOT inheritance!</strong> This is composition. Go has NO inheritance.
+            </div>
+        </div>
+
+        <!-- Section 48: Interfaces -->
+        <div class="section" id="interfaces">
+            <div class="section-number">48</div>
+            <h2><span class="emoji">📋</span> Interfaces<span class="fire-badge">🔥 Key Concept</span></h2>
+
+            <div class="info-box green">
+                <strong>Interface = List of methods a type must have</strong>
+            </div>
+
+            <div class="code-block">
+<span class="keyword">type</span> Speaker <span class="keyword">interface</span> {
+    <span class="function">Speak</span>()
+}
+
+<span class="keyword">type</span> Dog <span class="keyword">struct</span>{}
+<span class="keyword">func</span> (d Dog) <span class="function">Speak</span>() { fmt.<span class="function">Println</span>(<span class="string">"Woof!"</span>) }
+
+<span class="keyword">type</span> Cat <span class="keyword">struct</span>{}
+<span class="keyword">func</span> (c Cat) <span class="function">Speak</span>() { fmt.<span class="function">Println</span>(<span class="string">"Meow!"</span>) }
+
+<span class="comment">// One function for all!</span>
+<span class="keyword">func</span> <span class="function">MakeSound</span>(s Speaker) {
+    s.<span class="function">Speak</span>()
+}
+
+<span class="function">MakeSound</span>(Dog{})  <span class="comment">// Woof!</span>
+<span class="function">MakeSound</span>(Cat{})  <span class="comment">// Meow!</span></div>
+
+            <div class="info-box cyan">
+                <strong>No "implements" keyword!</strong> Just have the methods and you satisfy the interface.
+            </div>
+        </div>
+
+        <!-- Chapter 7 Key Takeaways -->
+        <div class="section" id="ch7-takeaways">
+            <div class="section-number">🎯</div>
+            <h2><span class="emoji">📝</span> Chapter 7 Key Takeaways</h2>
+
+            <div class="info-box yellow">
+                <strong>Remember:</strong><br><br>
+                1. <strong>Method</strong> = Function on a type<br><br>
+                2. <strong>Value receiver</strong> = doesn't modify<br><br>
+                3. <strong>Pointer receiver</strong> = can modify<br><br>
+                4. <strong>iota</strong> = auto-increment 0, 1, 2, 3...<br><br>
+                5. <strong>Embedding</strong> = composition, NOT inheritance<br><br>
+                6. <strong>Interface</strong> = "what can you do?"<br><br>
+                7. <strong>No "implements" keyword</strong> - just have the methods
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CHAPTER 9: Errors -->
+        <!-- ============================================ -->
+
+        <div style="text-align: center; padding: 30px 20px; margin: 40px 0 20px 0;">
+            <h2 style="color: #00ADD8; font-size: 1.8rem;">Chapter 9: Errors</h2>
+        </div>
+
+        <!-- Section 49: Creating Errors -->
+        <div class="section" id="error-basics">
+            <div class="section-number">49</div>
+            <h2><span class="emoji">⚠️</span> Creating Errors</h2>
+
+            <div class="code-block">
+<span class="comment">// Simple error</span>
+err := errors.<span class="function">New</span>(<span class="string">"something went wrong"</span>)
+
+<span class="comment">// Error with formatting</span>
+err := fmt.<span class="function">Errorf</span>(<span class="string">"cannot open %s"</span>, filename)</div>
+
+            <h3>Returning Errors</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">divide</span>(a, b <span class="type">int</span>) (<span class="type">int</span>, <span class="type">error</span>) {
+    <span class="keyword">if</span> b == <span class="number">0</span> {
+        <span class="keyword">return</span> <span class="number">0</span>, errors.<span class="function">New</span>(<span class="string">"cannot divide by zero"</span>)
+    }
+    <span class="keyword">return</span> a / b, <span class="keyword">nil</span>
+}
+
+<span class="comment">// Always check!</span>
+result, err := <span class="function">divide</span>(<span class="number">10</span>, <span class="number">0</span>)
+<span class="keyword">if</span> err != <span class="keyword">nil</span> {
+    fmt.<span class="function">Println</span>(<span class="string">"Error:"</span>, err)
+}</div>
+        </div>
+
+        <!-- Section 50: Sentinel Errors -->
+        <div class="section" id="sentinel-errors">
+            <div class="section-number">50</div>
+            <h2><span class="emoji">🚨</span> Sentinel Errors</h2>
+
+            <div class="code-block">
+<span class="keyword">var</span> ErrNotFound = errors.<span class="function">New</span>(<span class="string">"not found"</span>)
+<span class="keyword">var</span> ErrInvalid = errors.<span class="function">New</span>(<span class="string">"invalid"</span>)
+
+<span class="keyword">if</span> err == ErrNotFound {
+    <span class="comment">// handle not found</span>
+}</div>
+
+            <div class="info-box cyan">
+                Sentinel errors are predefined error values you can compare against.
+            </div>
+        </div>
+
+        <!-- Section 51: Custom Error Types -->
+        <div class="section" id="custom-errors">
+            <div class="section-number">51</div>
+            <h2><span class="emoji">🏗️</span> Custom Error Types</h2>
+
+            <div class="code-block">
+<span class="keyword">type</span> MyError <span class="keyword">struct</span> {
+    Code <span class="type">int</span>
+    Msg  <span class="type">string</span>
+}
+
+<span class="keyword">func</span> (e MyError) <span class="function">Error</span>() <span class="type">string</span> {
+    <span class="keyword">return</span> fmt.<span class="function">Sprintf</span>(<span class="string">"code %d: %s"</span>, e.Code, e.Msg)
+}</div>
+
+            <div class="info-box green">
+                Any type with an <code>Error() string</code> method satisfies the <code>error</code> interface.
+            </div>
+        </div>
+
+        <!-- Section 52: Wrapping Errors -->
+        <div class="section" id="wrapping-errors">
+            <div class="section-number">52</div>
+            <h2><span class="emoji">🎁</span> Wrapping Errors<span class="fire-badge">🔥 Important</span></h2>
+
+            <div class="code-block">
+<span class="comment">// %w keeps original error inside</span>
+<span class="keyword">return</span> fmt.<span class="function">Errorf</span>(<span class="string">"in myFunc: %w"</span>, err)</div>
+
+            <div class="info-box orange">
+                Use <code>%w</code> to wrap errors - this preserves the original error for checking later.
+            </div>
+        </div>
+
+        <!-- Section 53: errors.Is & errors.As -->
+        <div class="section" id="errors-is-as">
+            <div class="section-number">53</div>
+            <h2><span class="emoji">🔍</span> errors.Is & errors.As<span class="fire-badge">🔥 Must Know</span></h2>
+
+            <h3>errors.Is (Check Value)</h3>
+            <div class="code-block">
+<span class="keyword">if</span> errors.<span class="function">Is</span>(err, os.ErrNotExist) {
+    fmt.<span class="function">Println</span>(<span class="string">"File not found!"</span>)
+}</div>
+
+            <h3>errors.As (Check Type)</h3>
+            <div class="code-block">
+<span class="keyword">var</span> myErr *MyError
+<span class="keyword">if</span> errors.<span class="function">As</span>(err, &myErr) {
+    fmt.<span class="function">Println</span>(<span class="string">"Code:"</span>, myErr.Code)
+}</div>
+
+            <table class="data-table">
+                <tr>
+                    <th>Function</th>
+                    <th>Use For</th>
+                </tr>
+                <tr><td><code>errors.Is(err, target)</code></td><td>Check if error <strong>equals</strong> a value</td></tr>
+                <tr><td><code>errors.As(err, &target)</code></td><td>Check if error <strong>is of type</strong></td></tr>
+            </table>
+        </div>
+
+        <!-- Section 54: panic & recover -->
+        <div class="section" id="panic-recover">
+            <div class="section-number">54</div>
+            <h2><span class="emoji">💥</span> panic & recover</h2>
+
+            <div class="code-block">
+<span class="comment">// panic = crash program</span>
+<span class="function">panic</span>(<span class="string">"fatal error!"</span>)
+
+<span class="comment">// recover = catch panic (must be in defer)</span>
+<span class="keyword">defer</span> <span class="keyword">func</span>() {
+    <span class="keyword">if</span> r := <span class="function">recover</span>(); r != <span class="keyword">nil</span> {
+        fmt.<span class="function">Println</span>(<span class="string">"Recovered:"</span>, r)
+    }
+}()</div>
+
+            <div class="info-box red">
+                <strong>Avoid panic!</strong> Use errors for expected failures. panic is only for truly fatal situations.
+            </div>
+        </div>
+
+        <!-- Chapter 9 Key Takeaways -->
+        <div class="section" id="ch9-takeaways">
+            <div class="section-number">🎯</div>
+            <h2><span class="emoji">📝</span> Chapter 9 Key Takeaways</h2>
+
+            <div class="info-box yellow">
+                <strong>Remember:</strong><br><br>
+                1. <strong><code>errors.New()</code></strong> for simple errors<br><br>
+                2. <strong><code>fmt.Errorf("%w", err)</code></strong> to wrap errors<br><br>
+                3. <strong><code>errors.Is()</code></strong> to check error value<br><br>
+                4. <strong><code>errors.As()</code></strong> to check error type<br><br>
+                5. <strong>Always check <code>if err != nil</code></strong><br><br>
+                6. <strong>Error is always last return value</strong><br><br>
+                7. <strong>panic</strong> = fatal only, avoid it<br><br>
+                8. <strong>recover</strong> = catch panic, must be in defer
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CHAPTER 10: Modules, Packages, and Imports -->
+        <!-- ============================================ -->
+
+        <div style="text-align: center; padding: 30px 20px; margin: 40px 0 20px 0;">
+            <h2 style="color: #00ADD8; font-size: 1.8rem;">Chapter 10: Modules, Packages & Imports</h2>
+        </div>
+
+        <!-- Section 55: Modules & Packages -->
+        <div class="section" id="modules-basics">
+            <div class="section-number">55</div>
+            <h2><span class="emoji">📦</span> Modules & Packages</h2>
+
+            <table class="data-table">
+                <tr>
+                    <th>Term</th>
+                    <th>What It Is</th>
+                </tr>
+                <tr><td>Repository</td><td>Where code is stored (GitHub)</td></tr>
+                <tr><td>Module</td><td>One project (has go.mod)</td></tr>
+                <tr><td>Package</td><td>Folder with .go files</td></tr>
+            </table>
+        </div>
+
+        <!-- Section 56: go.mod File -->
+        <div class="section" id="go-mod">
+            <div class="section-number">56</div>
+            <h2><span class="emoji">📄</span> go.mod File</h2>
+
+            <div class="code-block">
+<span class="comment"># Create module</span>
+go mod init &lt;module-name&gt;</div>
+
+            <div class="code-block">
+<span class="keyword">module</span> myproject
+
+<span class="keyword">go</span> <span class="number">1.21</span>
+
+<span class="keyword">require</span> (
+    github.com/some/pkg v1.2.3
+)</div>
+
+            <h3>Directives</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Directive</th>
+                    <th>Use</th>
+                </tr>
+                <tr><td><code>replace</code></td><td>Use fork/local copy</td></tr>
+                <tr><td><code>exclude</code></td><td>Block a version</td></tr>
+                <tr><td><code>retract</code></td><td>Mark your version as bad</td></tr>
+            </table>
+        </div>
+
+        <!-- Section 57: Exports -->
+        <div class="section" id="exports">
+            <div class="section-number">57</div>
+            <h2><span class="emoji">🔓</span> Exports (Uppercase)<span class="fire-badge">🔥 Key Rule</span></h2>
+
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">Double</span>(x <span class="type">int</span>) <span class="type">int</span> { }  <span class="comment">// ✅ Exported (Uppercase)</span>
+<span class="keyword">func</span> helper(x <span class="type">int</span>) <span class="type">int</span> { }  <span class="comment">// ❌ Not exported (lowercase)</span></div>
+
+            <div class="info-box green">
+                <strong>Uppercase = Public</strong> (exported, visible outside package)<br>
+                <strong>lowercase = Private</strong> (only inside package)
+            </div>
+        </div>
+
+        <!-- Section 58: Project Structure -->
+        <div class="section" id="project-structure">
+            <div class="section-number">58</div>
+            <h2><span class="emoji">📁</span> Project Structure</h2>
+
+            <div class="code-block">
+myproject/
+├── go.mod
+├── main.go          <span class="comment">(package main)</span>
+├── math/
+│   └── math.go      <span class="comment">(package math)</span>
+└── utils/
+    └── utils.go     <span class="comment">(package utils)</span></div>
+
+            <h3>Import & Use</h3>
+            <div class="code-block">
+<span class="keyword">import</span> (
+    <span class="string">"fmt"</span>              <span class="comment">// Standard library</span>
+    <span class="string">"myproject/math"</span>   <span class="comment">// Local package</span>
+)
+
+<span class="keyword">func</span> <span class="function">main</span>() {
+    math.<span class="function">Double</span>(<span class="number">5</span>)     <span class="comment">// package.Function()</span>
+}</div>
+
+            <div class="info-box cyan">
+                <strong>Import path = module name + package folder</strong>
+            </div>
+        </div>
+
+        <!-- Chapter 10 Key Takeaways -->
+        <div class="section" id="ch10-takeaways">
+            <div class="section-number">🎯</div>
+            <h2><span class="emoji">📝</span> Chapter 10 Key Takeaways</h2>
+
+            <div class="info-box yellow">
+                <strong>Remember:</strong><br><br>
+                1. <strong><code>go mod init</code></strong> creates module<br><br>
+                2. <strong>Uppercase = Exported</strong> (public)<br><br>
+                3. <strong>lowercase = Not exported</strong> (private)<br><br>
+                4. <strong>Import path = module + package</strong><br><br>
+                5. <strong>Must use what you import</strong>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CHAPTER 11: Go Tooling -->
+        <!-- ============================================ -->
+
+        <div style="text-align: center; padding: 30px 20px; margin: 40px 0 20px 0;">
+            <h2 style="color: #00ADD8; font-size: 1.8rem;">Chapter 11: Go Tooling</h2>
+        </div>
+
+        <!-- Section 59: Key Commands -->
+        <div class="section" id="go-commands">
+            <div class="section-number">59</div>
+            <h2><span class="emoji">⚙️</span> Key Commands</h2>
+
+            <table class="data-table">
+                <tr>
+                    <th>Command</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr><td><code>go build</code></td><td>Compile</td></tr>
+                <tr><td><code>go generate ./...</code></td><td>Auto-generate code</td></tr>
+                <tr><td><code>go version -m app</code></td><td>See build info</td></tr>
+                <tr><td><code>govulncheck ./...</code></td><td>Security scan</td></tr>
+                <tr><td><code>staticcheck ./...</code></td><td>Find bugs</td></tr>
+            </table>
+        </div>
+
+        <!-- Section 60: Cross-Compilation -->
+        <div class="section" id="cross-compile">
+            <div class="section-number">60</div>
+            <h2><span class="emoji">🌍</span> Cross-Compilation<span class="fire-badge">🔥 Useful</span></h2>
+
+            <div class="code-block">
+<span class="comment"># Linux 64-bit</span>
+GOOS=linux GOARCH=amd64 go build
+
+<span class="comment"># Windows</span>
+GOOS=windows GOARCH=amd64 go build
+
+<span class="comment"># Mac ARM (M1/M2)</span>
+GOOS=darwin GOARCH=arm64 go build</div>
+
+            <table class="data-table">
+                <tr>
+                    <th>GOOS</th>
+                    <th>OS</th>
+                </tr>
+                <tr><td><code>linux</code></td><td>Linux</td></tr>
+                <tr><td><code>windows</code></td><td>Windows</td></tr>
+                <tr><td><code>darwin</code></td><td>macOS</td></tr>
+            </table>
+
+            <table class="data-table" style="margin-top: 15px;">
+                <tr>
+                    <th>GOARCH</th>
+                    <th>CPU</th>
+                </tr>
+                <tr><td><code>amd64</code></td><td>64-bit Intel</td></tr>
+                <tr><td><code>arm64</code></td><td>ARM 64-bit</td></tr>
+                <tr><td><code>386</code></td><td>32-bit</td></tr>
+            </table>
+        </div>
+
+        <!-- Section 61: Build Tags -->
+        <div class="section" id="build-tags">
+            <div class="section-number">61</div>
+            <h2><span class="emoji">🏷️</span> Build Tags</h2>
+
+            <div class="code-block">
+<span class="comment">//go:build linux</span>
+<span class="keyword">package</span> main
+<span class="comment">// Only compiles on Linux</span></div>
+
+            <div class="code-block">
+<span class="comment">//go:build windows && amd64</span>
+<span class="comment">// Only Windows 64-bit</span></div>
+
+            <div class="code-block">
+<span class="comment">//go:build ignore</span>
+<span class="comment">// Never compiles</span></div>
+        </div>
+
+        <!-- Section 62: go generate -->
+        <div class="section" id="go-generate">
+            <div class="section-number">62</div>
+            <h2><span class="emoji">🔄</span> go generate</h2>
+
+            <div class="code-block">
+<span class="comment">//go:generate stringer -type=Direction</span>
+
+<span class="keyword">type</span> Direction <span class="type">int</span>
+<span class="keyword">const</span> (
+    North Direction = <span class="keyword">iota</span>
+    South
+)</div>
+
+            <div class="code-block">
+<span class="comment"># Install stringer</span>
+go install golang.org/x/tools/cmd/stringer@latest
+
+<span class="comment"># Run all generate directives</span>
+go generate ./...</div>
+        </div>
+
+        <!-- Chapter 11 Key Takeaways -->
+        <div class="section" id="ch11-takeaways">
+            <div class="section-number">🎯</div>
+            <h2><span class="emoji">📝</span> Chapter 11 Key Takeaways</h2>
+
+            <div class="info-box yellow">
+                <strong>Remember:</strong><br><br>
+                1. <strong><code>go build</code></strong> compiles your code<br><br>
+                2. <strong><code>GOOS=linux go build</code></strong> cross-compiles<br><br>
+                3. <strong><code>//go:build linux</code></strong> for platform-specific code<br><br>
+                4. <strong><code>go generate</code></strong> runs code generation<br><br>
+                5. <strong><code>govulncheck</code></strong> for security scanning
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CHAPTER 12: Concurrency -->
+        <!-- ============================================ -->
+
+        <div style="text-align: center; padding: 30px 20px; margin: 40px 0 20px 0;">
+            <h2 style="color: #00ADD8; font-size: 1.8rem;">Chapter 12: Concurrency</h2>
+        </div>
+
+        <!-- Section 63: Goroutines -->
+        <div class="section" id="goroutines">
+            <div class="section-number">63</div>
+            <h2><span class="emoji">🚀</span> Goroutines<span class="fire-badge">🔥 Key Concept</span></h2>
+
+            <div class="info-box green">
+                <strong>Goroutine = Run function in background</strong>
+            </div>
+
+            <div class="code-block">
+<span class="comment">// Normal (waits)</span>
+<span class="function">doWork</span>()
+
+<span class="comment">// Goroutine (runs in background)</span>
+<span class="keyword">go</span> <span class="function">doWork</span>()</div>
+        </div>
+
+        <!-- Section 64: Channels -->
+        <div class="section" id="channels">
+            <div class="section-number">64</div>
+            <h2><span class="emoji">📡</span> Channels<span class="fire-badge">🔥 Must Know</span></h2>
+
+            <div class="info-box cyan">
+                <strong>Channel = Send data between goroutines</strong>
+            </div>
+
+            <div class="code-block">
+ch := <span class="function">make</span>(<span class="keyword">chan</span> <span class="type">string</span>)   <span class="comment">// Create</span>
+
+ch <- <span class="string">"hello"</span>             <span class="comment">// Send</span>
+msg := <-ch               <span class="comment">// Receive</span></div>
+
+            <h3>Buffered Channel</h3>
+            <div class="code-block">
+ch := <span class="function">make</span>(<span class="keyword">chan</span> <span class="type">int</span>, <span class="number">3</span>)   <span class="comment">// Can hold 3 values</span>
+
+ch <- <span class="number">1</span>  <span class="comment">// OK</span>
+ch <- <span class="number">2</span>  <span class="comment">// OK</span>
+ch <- <span class="number">3</span>  <span class="comment">// OK</span>
+<span class="comment">// ch <- 4  // Blocks! Buffer full</span></div>
+
+            <h3>Close Channel</h3>
+            <div class="code-block">
+<span class="function">close</span>(ch)                 <span class="comment">// Close channel</span>
+
+<span class="keyword">for</span> val := <span class="keyword">range</span> ch {     <span class="comment">// Loop until closed</span>
+    fmt.<span class="function">Println</span>(val)
+}</div>
+        </div>
+
+        <!-- Section 65: Select -->
+        <div class="section" id="select">
+            <div class="section-number">65</div>
+            <h2><span class="emoji">🔀</span> Select</h2>
+
+            <div class="info-box green">
+                <strong>Select = Listen to multiple channels</strong>
+            </div>
+
+            <div class="code-block">
+<span class="keyword">select</span> {
+<span class="keyword">case</span> msg := <-ch1:
+    fmt.<span class="function">Println</span>(msg)
+<span class="keyword">case</span> msg := <-ch2:
+    fmt.<span class="function">Println</span>(msg)
+<span class="keyword">case</span> <-time.<span class="function">After</span>(time.Second):
+    fmt.<span class="function">Println</span>(<span class="string">"Timeout!"</span>)
+}</div>
+        </div>
+
+        <!-- Section 66: Mutex & WaitGroup -->
+        <div class="section" id="mutex">
+            <div class="section-number">66</div>
+            <h2><span class="emoji">🔒</span> Mutex & WaitGroup</h2>
+
+            <h3>Mutex - Protect shared data</h3>
+            <div class="code-block">
+<span class="keyword">var</span> mu sync.Mutex
+<span class="keyword">var</span> counter <span class="type">int</span>
+
+mu.<span class="function">Lock</span>()
+counter++
+mu.<span class="function">Unlock</span>()</div>
+
+            <h3>WaitGroup - Wait for goroutines</h3>
+            <div class="code-block">
+<span class="keyword">var</span> wg sync.WaitGroup
+
+wg.<span class="function">Add</span>(<span class="number">1</span>)          <span class="comment">// Add task</span>
+<span class="keyword">go</span> <span class="keyword">func</span>() {
+    <span class="keyword">defer</span> wg.<span class="function">Done</span>() <span class="comment">// Mark done</span>
+    <span class="comment">// work</span>
+}()
+wg.<span class="function">Wait</span>()          <span class="comment">// Wait for all</span></div>
+
+            <h3>Quick Reference</h3>
+            <table class="data-table">
+                <tr>
+                    <th>What</th>
+                    <th>Code</th>
+                </tr>
+                <tr><td>Goroutine</td><td><code>go func()</code></td></tr>
+                <tr><td>Create channel</td><td><code>make(chan int)</code></td></tr>
+                <tr><td>Send</td><td><code>ch <- value</code></td></tr>
+                <tr><td>Receive</td><td><code><-ch</code></td></tr>
+                <tr><td>Buffered</td><td><code>make(chan int, 5)</code></td></tr>
+                <tr><td>Select</td><td><code>select { case... }</code></td></tr>
+                <tr><td>Mutex</td><td><code>mu.Lock()</code> / <code>mu.Unlock()</code></td></tr>
+                <tr><td>WaitGroup</td><td><code>Add()</code> / <code>Done()</code> / <code>Wait()</code></td></tr>
+            </table>
+        </div>
+
+        <!-- Chapter 12 Key Takeaways -->
+        <div class="section" id="ch12-takeaways">
+            <div class="section-number">🎯</div>
+            <h2><span class="emoji">📝</span> Chapter 12 Key Takeaways</h2>
+
+            <div class="info-box yellow">
+                <strong>Remember:</strong><br><br>
+                1. <strong><code>go func()</code></strong> runs in background<br><br>
+                2. <strong>Channels</strong> send data between goroutines<br><br>
+                3. <strong>Channels block</strong> until send/receive<br><br>
+                4. <strong>Close channels from sender</strong><br><br>
+                5. <strong>Use <code>defer mu.Unlock()</code></strong> after Lock<br><br>
+                6. <strong>Prefer channels over mutex</strong><br><br>
+                7. <strong>WaitGroup</strong> waits for goroutines to finish
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CHAPTER 13: The Standard Library -->
+        <!-- ============================================ -->
+
+        <div style="text-align: center; padding: 30px 20px; margin: 40px 0 20px 0;">
+            <h2 style="color: #00ADD8; font-size: 1.8rem;">Chapter 13: The Standard Library</h2>
+        </div>
+
+        <!-- Section 67: io Package -->
+        <div class="section" id="io">
+            <div class="section-number">67</div>
+            <h2><span class="emoji">📥</span> io Package</h2>
+
+            <div class="info-box cyan">
+                <strong>Read from anywhere, Write to anywhere</strong>
+            </div>
+
+            <div class="code-block">
+<span class="comment">// Read from file</span>
+file, _ := os.<span class="function">Open</span>(<span class="string">"data.txt"</span>)
+data, _ := io.<span class="function">ReadAll</span>(file)
+
+<span class="comment">// Read from string (same way!)</span>
+reader := strings.<span class="function">NewReader</span>(<span class="string">"hello"</span>)
+data, _ := io.<span class="function">ReadAll</span>(reader)</div>
+
+            <table class="data-table">
+                <tr>
+                    <th>Function</th>
+                    <th>What it does</th>
+                </tr>
+                <tr><td><code>io.ReadAll(r)</code></td><td>Read everything</td></tr>
+                <tr><td><code>io.Copy(dst, src)</code></td><td>Copy data</td></tr>
+                <tr><td><code>io.WriteString(w, s)</code></td><td>Write string</td></tr>
+            </table>
+        </div>
+
+        <!-- Section 68: time Package -->
+        <div class="section" id="time">
+            <div class="section-number">68</div>
+            <h2><span class="emoji">⏰</span> time Package</h2>
+
+            <div class="code-block">
+time.<span class="function">Now</span>()                    <span class="comment">// Current time</span>
+time.<span class="function">Sleep</span>(<span class="number">2</span> * time.Second)   <span class="comment">// Wait 2 seconds</span>
+time.<span class="function">Since</span>(start)             <span class="comment">// Duration since start</span></div>
+
+            <h3>Format (use reference: 2006-01-02 15:04:05)</h3>
+            <div class="code-block">
+now.<span class="function">Format</span>(<span class="string">"2006-01-02"</span>)      <span class="comment">// 2024-08-16</span>
+now.<span class="function">Format</span>(<span class="string">"15:04:05"</span>)        <span class="comment">// 14:30:45</span></div>
+
+            <div class="info-box orange">
+                <strong>Remember:</strong> Go uses the reference date <code>2006-01-02 15:04:05</code> for formatting!
+            </div>
+        </div>
+
+        <!-- Section 69: JSON -->
+        <div class="section" id="json">
+            <div class="section-number">69</div>
+            <h2><span class="emoji">📋</span> JSON<span class="fire-badge">🔥 Important</span></h2>
+
+            <h3>Go → JSON (Marshal)</h3>
+            <div class="code-block">
+<span class="keyword">type</span> Person <span class="keyword">struct</span> {
+    Name <span class="type">string</span> <span class="string">`json:"name"`</span>
+    Age  <span class="type">int</span>    <span class="string">`json:"age"`</span>
+}
+
+p := Person{Name: <span class="string">"John"</span>, Age: <span class="number">25</span|}
+jsonData, _ := json.<span class="function">Marshal</span>(p)
+<span class="comment">// {"name":"John","age":25}</span></div>
+
+            <h3>JSON → Go (Unmarshal)</h3>
+            <div class="code-block">
+jsonStr := <span class="string">`{"name":"Jane","age":30}`</span>
+<span class="keyword">var</span> p Person
+json.<span class="function">Unmarshal</span>([]<span class="type">byte</span>(jsonStr), &p)</div>
+
+            <h3>Struct Tags</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Tag</th>
+                    <th>Effect</th>
+                </tr>
+                <tr><td><code>`json:"name"`</code></td><td>Rename field</td></tr>
+                <tr><td><code>`json:"-"`</code></td><td>Hide field</td></tr>
+                <tr><td><code>`json:",omitempty"`</code></td><td>Skip if empty</td></tr>
+            </table>
+        </div>
+
+        <!-- Section 70: HTTP Client & Server -->
+        <div class="section" id="http">
+            <div class="section-number">70</div>
+            <h2><span class="emoji">🌐</span> HTTP Client & Server<span class="fire-badge">🔥 Must Know</span></h2>
+
+            <h3>HTTP Client</h3>
+            <div class="code-block">
+<span class="comment">// GET request</span>
+resp, _ := http.<span class="function">Get</span>(<span class="string">"https://api.example.com"</span>)
+body, _ := io.<span class="function">ReadAll</span>(resp.Body)
+resp.Body.<span class="function">Close</span>()
+
+<span class="comment">// With timeout</span>
+client := &http.Client{Timeout: <span class="number">10</span> * time.Second}
+resp, _ := client.<span class="function">Get</span>(<span class="string">"https://api.example.com"</span>)</div>
+
+            <h3>HTTP Server</h3>
+            <div class="code-block">
+http.<span class="function">HandleFunc</span>(<span class="string">"/hello"</span>, <span class="keyword">func</span>(w http.ResponseWriter, r *http.Request) {
+    w.<span class="function">Write</span>([]<span class="type">byte</span>(<span class="string">"Hello!"</span>))
+})
+http.<span class="function">ListenAndServe</span>(<span class="string">":8080"</span>, <span class="keyword">nil</span>)</div>
+
+            <h3>Request Info</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Property</th>
+                    <th>Value</th>
+                </tr>
+                <tr><td><code>r.Method</code></td><td>GET, POST</td></tr>
+                <tr><td><code>r.URL.Path</code></td><td>/hello</td></tr>
+                <tr><td><code>r.URL.Query()</code></td><td>?name=john</td></tr>
+                <tr><td><code>r.Header</code></td><td>Headers</td></tr>
+                <tr><td><code>r.Body</code></td><td>Body (io.Reader)</td></tr>
+            </table>
+
+            <h3>Middleware</h3>
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">Logger</span>(next http.Handler) http.Handler {
+    <span class="keyword">return</span> http.<span class="function">HandlerFunc</span>(<span class="keyword">func</span>(w http.ResponseWriter, r *http.Request) {
+        fmt.<span class="function">Println</span>(<span class="string">"Request:"</span>, r.URL.Path)
+        next.<span class="function">ServeHTTP</span>(w, r)  <span class="comment">// Call actual handler</span>
+    })
+}</div>
+        </div>
+
+        <!-- Chapter 13 Key Takeaways -->
+        <div class="section" id="ch13-takeaways">
+            <div class="section-number">🎯</div>
+            <h2><span class="emoji">📝</span> Chapter 13 Key Takeaways</h2>
+
+            <div class="info-box yellow">
+                <strong>Remember:</strong><br><br>
+                1. <strong><code>io.ReadAll()</code></strong> reads everything<br><br>
+                2. <strong>Time format</strong> uses reference <code>2006-01-02 15:04:05</code><br><br>
+                3. <strong><code>json.Marshal()</code></strong> Go → JSON<br><br>
+                4. <strong><code>json.Unmarshal()</code></strong> JSON → Go<br><br>
+                5. <strong>Use struct tags</strong> for JSON field names<br><br>
+                6. <strong>Always close</strong> <code>resp.Body</code>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CHAPTER 14: Context -->
+        <!-- ============================================ -->
+
+        <div style="text-align: center; padding: 30px 20px; margin: 40px 0 20px 0;">
+            <h2 style="color: #00ADD8; font-size: 1.8rem;">Chapter 14: Context</h2>
+        </div>
+
+        <!-- Section 71: Context Basics -->
+        <div class="section" id="context-basics">
+            <div class="section-number">71</div>
+            <h2><span class="emoji">🎮</span> Context Basics</h2>
+
+            <div class="info-box green">
+                <strong>Context = Remote control for goroutines</strong><br>
+                Stop tasks, set timeouts, pass data
+            </div>
+
+            <div class="code-block">
+ctx := context.<span class="function">Background</span>()  <span class="comment">// Starting point (empty)</span></div>
+
+            <table class="data-table">
+                <tr>
+                    <th>Function</th>
+                    <th>What it does</th>
+                </tr>
+                <tr><td><code>context.Background()</code></td><td>Create empty context</td></tr>
+                <tr><td><code>context.WithCancel(ctx)</code></td><td>Add manual cancel</td></tr>
+                <tr><td><code>context.WithTimeout(ctx, dur)</code></td><td>Add timeout</td></tr>
+                <tr><td><code>context.WithDeadline(ctx, time)</code></td><td>Add deadline</td></tr>
+                <tr><td><code>context.WithValue(ctx, k, v)</code></td><td>Add value</td></tr>
+            </table>
+        </div>
+
+        <!-- Section 72: Cancel & Timeout -->
+        <div class="section" id="context-cancel">
+            <div class="section-number">72</div>
+            <h2><span class="emoji">⏱️</span> Cancel & Timeout<span class="fire-badge">🔥 Must Know</span></h2>
+
+            <h3>Manual Cancel</h3>
+            <div class="code-block">
+ctx, cancel := context.<span class="function">WithCancel</span>(context.<span class="function">Background</span>())
+
+<span class="keyword">go</span> <span class="keyword">func</span>() {
+    <span class="keyword">for</span> {
+        <span class="keyword">select</span> {
+        <span class="keyword">case</span> <-ctx.<span class="function">Done</span>():  <span class="comment">// Cancelled?</span>
+            <span class="keyword">return</span>          <span class="comment">// Stop!</span>
+        <span class="keyword">default</span>:
+            <span class="comment">// Keep working...</span>
+        }
+    }
+}()
+
+<span class="function">cancel</span>()  <span class="comment">// Stop the goroutine!</span></div>
+
+            <h3>Timeout (Auto Cancel)</h3>
+            <div class="code-block">
+<span class="comment">// Cancel after 5 seconds</span>
+ctx, cancel := context.<span class="function">WithTimeout</span>(context.<span class="function">Background</span>(), <span class="number">5</span>*time.Second)
+<span class="keyword">defer</span> <span class="function">cancel</span>()  <span class="comment">// Always call!</span>
+
+<span class="keyword">select</span> {
+<span class="keyword">case</span> result := <-<span class="function">doWork</span>():
+    fmt.<span class="function">Println</span>(result)
+<span class="keyword">case</span> <-ctx.<span class="function">Done</span>():
+    fmt.<span class="function">Println</span>(<span class="string">"Timeout!"</span>)
+}</div>
+
+            <h3>HTTP Request with Timeout</h3>
+            <div class="code-block">
+ctx, cancel := context.<span class="function">WithTimeout</span>(context.<span class="function">Background</span>(), <span class="number">5</span>*time.Second)
+<span class="keyword">defer</span> <span class="function">cancel</span>()
+
+req, _ := http.<span class="function">NewRequestWithContext</span>(ctx, <span class="string">"GET"</span>, <span class="string">"https://api.com"</span>, <span class="keyword">nil</span>)
+resp, err := http.DefaultClient.<span class="function">Do</span>(req)</div>
+        </div>
+
+        <!-- Section 73: Context Values -->
+        <div class="section" id="context-values">
+            <div class="section-number">73</div>
+            <h2><span class="emoji">📦</span> Context Values</h2>
+
+            <div class="code-block">
+<span class="comment">// Store</span>
+ctx := context.<span class="function">WithValue</span>(context.<span class="function">Background</span>(), <span class="string">"userID"</span>, <span class="number">123</span>)
+
+<span class="comment">// Get</span>
+userID := ctx.<span class="function">Value</span>(<span class="string">"userID"</span>).(<span class="type">int</span>)</div>
+
+            <h3>Check Why Cancelled</h3>
+            <div class="code-block">
+err := ctx.<span class="function">Err</span>()
+
+<span class="keyword">if</span> err == context.Canceled {
+    <span class="comment">// Someone called cancel()</span>
+}
+
+<span class="keyword">if</span> err == context.DeadlineExceeded {
+    <span class="comment">// Timeout happened</span>
+}</div>
+
+            <div class="info-box orange">
+                <strong>Rules:</strong><br>
+                1. Context is <strong>first parameter</strong>: <code>func foo(ctx context.Context, ...)</code><br>
+                2. Always call <code>cancel()</code> (use <code>defer cancel()</code>)<br>
+                3. Check <code>ctx.Done()</code> in long loops
+            </div>
+        </div>
+
+        <!-- Chapter 14 Key Takeaways -->
+        <div class="section" id="ch14-takeaways">
+            <div class="section-number">🎯</div>
+            <h2><span class="emoji">📝</span> Chapter 14 Key Takeaways</h2>
+
+            <div class="info-box yellow">
+                <strong>Remember:</strong><br><br>
+                1. <strong>Context</strong> = remote control for goroutines<br><br>
+                2. <strong><code>WithCancel</code></strong> = manual stop<br><br>
+                3. <strong><code>WithTimeout</code></strong> = auto stop after duration<br><br>
+                4. <strong>Always <code>defer cancel()</code></strong><br><br>
+                5. <strong>Check <code>ctx.Done()</code></strong> in loops<br><br>
+                6. <strong>Context is first parameter</strong>
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CHAPTER 15: Testing -->
+        <!-- ============================================ -->
+
+        <div style="text-align: center; padding: 30px 20px; margin: 40px 0 20px 0;">
+            <h2 style="color: #00ADD8; font-size: 1.8rem;">Chapter 15: Writing Tests</h2>
+        </div>
+
+        <!-- Section 74: Basic Tests -->
+        <div class="section" id="test-basics">
+            <div class="section-number">74</div>
+            <h2><span class="emoji">🧪</span> Basic Tests</h2>
+
+            <div class="info-box cyan">
+                <strong>File:</strong> <code>xxx_test.go</code><br>
+                <strong>Function:</strong> <code>TestXxx(t *testing.T)</code>
+            </div>
+
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">TestAdd</span>(t *testing.T) {
+    result := <span class="function">Add</span>(<span class="number">2</span>, <span class="number">3</span>)
+    <span class="keyword">if</span> result != <span class="number">5</span> {
+        t.<span class="function">Error</span>(<span class="string">"Expected 5, got"</span>, result)
+    }
+}</div>
+
+            <h3>Error Methods</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Method</th>
+                    <th>Does</th>
+                </tr>
+                <tr><td><code>t.Error()</code></td><td>Log error, continue</td></tr>
+                <tr><td><code>t.Errorf()</code></td><td>Log formatted, continue</td></tr>
+                <tr><td><code>t.Fatal()</code></td><td>Log error, STOP</td></tr>
+                <tr><td><code>t.Fatalf()</code></td><td>Log formatted, STOP</td></tr>
+            </table>
+        </div>
+
+        <!-- Section 75: Table Tests -->
+        <div class="section" id="table-tests">
+            <div class="section-number">75</div>
+            <h2><span class="emoji">📊</span> Table Tests<span class="fire-badge">🔥 Best Practice</span></h2>
+
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">TestAdd</span>(t *testing.T) {
+    tests := []<span class="keyword">struct</span> {
+        a, b     <span class="type">int</span>
+        expected <span class="type">int</span>
+    |}{{<span class="number">1</span>, <span class="number">1</span>, <span class="number">2</span>},
+        {<span class="number">2</span>, <span class="number">3</span>, <span class="number">5</span>},
+    }
+
+    <span class="keyword">for</span> _, tc := <span class="keyword">range</span> tests {
+        <span class="keyword">if</span> <span class="function">Add</span>(tc.a, tc.b) != tc.expected {
+            t.<span class="function">Error</span>(<span class="string">"wrong result"</span>)
+        }
+    }
+}</div>
+
+            <h3>Subtests</h3>
+            <div class="code-block">
+t.<span class="function">Run</span>(<span class="string">"test name"</span>, <span class="keyword">func</span>(t *testing.T) {
+    <span class="comment">// test code</span>
+})</div>
+        </div>
+
+        <!-- Section 76: HTTP Tests -->
+        <div class="section" id="http-tests">
+            <div class="section-number">76</div>
+            <h2><span class="emoji">🌐</span> HTTP Tests</h2>
+
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">TestHandler</span>(t *testing.T) {
+    req := httptest.<span class="function">NewRequest</span>(<span class="string">"GET"</span>, <span class="string">"/path"</span>, <span class="keyword">nil</span>)
+    rr := httptest.<span class="function">NewRecorder</span>()
+
+    <span class="function">MyHandler</span>(rr, req)
+
+    <span class="keyword">if</span> rr.Code != <span class="number">200</span> {
+        t.<span class="function">Error</span>(<span class="string">"bad status"</span>)
+    }
+}</div>
+        </div>
+
+        <!-- Section 77: Benchmarks -->
+        <div class="section" id="benchmarks">
+            <div class="section-number">77</div>
+            <h2><span class="emoji">⚡</span> Benchmarks</h2>
+
+            <div class="code-block">
+<span class="keyword">func</span> <span class="function">BenchmarkAdd</span>(b *testing.B) {
+    <span class="keyword">for</span> i := <span class="number">0</span>; i < b.N; i++ {
+        <span class="function">Add</span>(<span class="number">2</span>, <span class="number">3</span>)
+    }
+}</div>
+
+            <h3>Test Commands</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Command</th>
+                    <th>What it does</th>
+                </tr>
+                <tr><td><code>go test</code></td><td>Run tests</td></tr>
+                <tr><td><code>go test -v</code></td><td>Verbose</td></tr>
+                <tr><td><code>go test -cover</code></td><td>Coverage %</td></tr>
+                <tr><td><code>go test -race</code></td><td>Find race bugs</td></tr>
+                <tr><td><code>go test -bench=.</code></td><td>Benchmarks</td></tr>
+                <tr><td><code>go test -run TestAdd</code></td><td>Run specific test</td></tr>
+            </table>
+        </div>
+
+        <!-- Chapter 15 Key Takeaways -->
+        <div class="section" id="ch15-takeaways">
+            <div class="section-number">🎯</div>
+            <h2><span class="emoji">📝</span> Chapter 15 Key Takeaways</h2>
+
+            <div class="info-box yellow">
+                <strong>Remember:</strong><br><br>
+                1. <strong>File ends with <code>_test.go</code></strong><br><br>
+                2. <strong>Function starts with <code>Test</code></strong><br><br>
+                3. <strong>Takes <code>*testing.T</code></strong><br><br>
+                4. <strong>Use table tests</strong> for multiple cases<br><br>
+                5. <strong>Benchmark starts with <code>Benchmark</code></strong><br><br>
+                6. <strong><code>go test -cover</code></strong> for coverage
+            </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- CHAPTER 16: Reflect, Unsafe, Cgo -->
+        <!-- ============================================ -->
+
+        <div style="text-align: center; padding: 30px 20px; margin: 40px 0 20px 0;">
+            <h2 style="color: #00ADD8; font-size: 1.8rem;">Chapter 16: Reflect, Unsafe & Cgo</h2>
+            <p style="color: #f87171;">⚠️ Advanced topics. Avoid unless necessary!</p>
+        </div>
+
+        <!-- Section 78: Reflect -->
+        <div class="section" id="reflect">
+            <div class="section-number">78</div>
+            <h2><span class="emoji">🔍</span> Reflect</h2>
+
+            <div class="info-box cyan">
+                <strong>Reflect = Inspect types at runtime</strong>
+            </div>
+
+            <div class="code-block">
+<span class="keyword">import</span> <span class="string">"reflect"</span>
+
+x := <span class="number">42</span>
+reflect.<span class="function">TypeOf</span>(x)   <span class="comment">// int</span>
+reflect.<span class="function">ValueOf</span>(x)  <span class="comment">// 42</span>
+reflect.<span class="function">TypeOf</span>(x).<span class="function">Kind</span>()  <span class="comment">// int</span></div>
+
+            <h3>Inspect Struct</h3>
+            <div class="code-block">
+t := reflect.<span class="function">TypeOf</span>(myStruct)
+t.<span class="function">NumField</span>()         <span class="comment">// Number of fields</span>
+t.<span class="function">Field</span>(<span class="number">0</span>).Name      <span class="comment">// Field name</span>
+t.<span class="function">Field</span>(<span class="number">0</span>).Type      <span class="comment">// Field type</span>
+t.<span class="function">Field</span>(<span class="number">0</span>).Tag.<span class="function">Get</span>(<span class="string">"json"</span>)  <span class="comment">// Struct tag</span></div>
+
+            <h3>Modify Value</h3>
+            <div class="code-block">
+<span class="keyword">var</span> x <span class="type">int</span> = <span class="number">10</span>
+v := reflect.<span class="function">ValueOf</span>(&x)  <span class="comment">// Must use pointer!</span>
+v.<span class="function">Elem</span>().<span class="function">SetInt</span>(<span class="number">100</span>)      <span class="comment">// x is now 100</span></div>
+        </div>
+
+        <!-- Section 79: Unsafe -->
+        <div class="section" id="unsafe">
+            <div class="section-number">79</div>
+            <h2><span class="emoji">⚠️</span> Unsafe</h2>
+
+            <div class="info-box red">
+                <strong>Break Go's type safety - use with extreme caution!</strong>
+            </div>
+
+            <div class="code-block">
+<span class="keyword">import</span> <span class="string">"unsafe"</span>
+
+<span class="comment">// Size of type</span>
+unsafe.<span class="function">Sizeof</span>(<span class="type">int</span>(<span class="number">0</span>))     <span class="comment">// 8 (on 64-bit)</span>
+unsafe.<span class="function">Sizeof</span>(<span class="type">string</span>(<span class="string">""</span>)) <span class="comment">// 16</span>
+
+<span class="comment">// Offset in struct</span>
+unsafe.<span class="function">Offsetof</span>(myStruct.field)
+
+<span class="comment">// Raw pointer</span>
+ptr := unsafe.<span class="function">Pointer</span>(&x)</div>
+        </div>
+
+        <!-- Section 80: Cgo -->
+        <div class="section" id="cgo">
+            <div class="section-number">80</div>
+            <h2><span class="emoji">🔗</span> Cgo</h2>
+
+            <div class="info-box orange">
+                <strong>Call C code from Go</strong>
+            </div>
+
+            <div class="code-block">
+<span class="comment">// #include &lt;math.h&gt;</span>
+<span class="keyword">import</span> <span class="string">"C"</span>
+
+<span class="keyword">func</span> <span class="function">main</span>() {
+    result := C.<span class="function">sqrt</span>(<span class="number">16</span>)  <span class="comment">// Call C function</span>
+}</div>
+
+            <h3>When to Use?</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Topic</th>
+                    <th>Use When</th>
+                </tr>
+                <tr><td>Reflect</td><td>Building JSON/ORM libraries</td></tr>
+                <tr><td>Unsafe</td><td>Extreme performance needs</td></tr>
+                <tr><td>Cgo</td><td>Must use C library</td></tr>
+            </table>
+
+            <div class="info-box red">
+                <strong>When NOT to Use:</strong><br>
+                • Normal application code ❌<br>
+                • When Go alternative exists ❌<br>
+                • When you're learning ❌
+            </div>
+        </div>
+
+        <!-- Chapter 16 Key Takeaways -->
+        <div class="section" id="ch16-takeaways">
+            <div class="section-number">🎯</div>
+            <h2><span class="emoji">📝</span> Chapter 16 Key Takeaways</h2>
+
+            <div class="info-box yellow">
+                <strong>Remember:</strong><br><br>
+                1. <strong>Reflect</strong> = runtime type inspection<br><br>
+                2. <strong>Unsafe</strong> = break safety rules<br><br>
+                3. <strong>Cgo</strong> = call C code<br><br>
+                4. <strong>All three: USE SPARINGLY!</strong> ⚠️<br><br>
+                5. <strong>Prefer Go alternatives</strong> when possible
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; padding: 40px 20px; margin-top: 20px;">
+            <p style="color: #94a3b8; font-size: 1.1rem;">🐹 Go - Simple, Fast, Reliable!</p>
+            <p style="color: #666; margin-top: 10px;">All 16 Chapters Complete! 🚀🎉</p>
+        </div>
+
+    </div>
+</body>
+</html>
